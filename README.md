@@ -1,6 +1,6 @@
 # Riwaq Landing Page
 
-Create a minimal blank page with only the word "Riwaq" centered. No other sections, no components, no styling. I will build the site later via GitHub.
+Marketing website for **Riwaq**, white-label hotel operations for Gulf hotels and resorts. Start with `CLAUDE.md`, `CHANGELOG.md` and `docs/`.
 
 This project was built with [Lovable](https://lovable.dev).
 

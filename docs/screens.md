@@ -1,0 +1,31 @@
+# Screens on the site
+
+Every product picture on the site is a real screenshot of the product, in `public/screens/`. When the dashboard, the housekeeper app or the guest page changes, re-capture the screens it touches and check the copy next to them.
+
+How to refresh: see the header of `scripts/capture-screens.cjs` (run both product apps locally, then `node scripts/capture-screens.cjs`, or `ONLY=dashboard-front-desk node scripts/capture-screens.cjs` for one).
+
+| File | Captured from | Used in (landing.tsx) |
+|---|---|---|
+| `dashboard-live-board.webp` | riwaq-hotel `/app/board` | Hero, AI (Ask Ai), og:image |
+| `dashboard-3d-map.webp` | riwaq-hotel `/app/board` → Map | (spare) |
+| `dashboard-3d-map-wing.webp` | riwaq-hotel `/app/board` → Map → Lagoon Wing | Live Board |
+| `dashboard-room-drawer.webp` | riwaq-hotel `/app/board` → room 105 | White label |
+| `dashboard-front-desk.webp` | riwaq-hotel `/app/front-desk` | Products, Front Desk |
+| `dashboard-assignments.webp` | riwaq-hotel `/app/assign` | AI (Ai Autopilot) |
+| `dashboard-team.webp` | riwaq-hotel `/app/team` | Team & reports |
+| `dashboard-reports.webp` | riwaq-hotel `/app/reports` | Team & reports |
+| `app-rooms.webp` | hotel-hearth-ops `/housekeeper` (Rooms tab) | Hero phone |
+| `app-wristband-pairing.webp` | hotel-hearth-ops sign-in → band paired | Wristbands & safety |
+| `app-guest-requests.webp` | hotel-hearth-ops Requests tab | Guest requests |
+| `app-me-sos.webp` | hotel-hearth-ops Me tab | Wristbands & safety |
+| `app-room-ai-inspection.webp` | hotel-hearth-ops room 316 | Products, AI (Ai Vision) |
+| `guest-room-page.webp` | hotel-hearth-ops `/guest/r105` | Products, Guest requests |
+| `guest-items.webp` | hotel-hearth-ops `/guest/r105` → Housekeeping | Guest requests |
+
+## Claims to keep in step with the products
+- Housekeeper app languages (today: English + Hindi).
+- Sign-in: job → photo → 4-digit PIN; shared Android phones.
+- AI names: Ai Autopilot (assignments, moves a room once per shift, manager can undo), Ai Vision (4 guided photos), Ask Ai (assistant + morning briefing).
+- Guest page categories: Housekeeping, Something not working, Front desk, Emergency (manager + security only). No in-room dining.
+- Items are Included or Paid; paid items post to the room bill; the housekeeper never sees prices.
+- Status dimensions: housekeeping, occupancy, maintenance, availability are separate.

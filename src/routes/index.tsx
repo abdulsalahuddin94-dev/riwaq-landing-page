@@ -1,14 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Riwaq" }] }),
-  component: Index,
-});
+import { Landing } from "@/components/site/landing";
 
-function Index() {
-  return (
-    <div style={{ display: "flex", minHeight: "100vh", alignItems: "center", justifyContent: "center" }}>
-      Riwaq
-    </div>
-  );
-}
+const TITLE = "Riwaq · Hotel operations under your hotel's name";
+const DESCRIPTION =
+  "Riwaq runs housekeeping, guest requests and the front desk board for Gulf hotels and resorts: a live 3D dashboard, a housekeeper phone app, an in-room guest page and AI that assigns and inspects rooms. White label.";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:image", content: "/screens/dashboard-live-board.webp" },
+      { name: "twitter:image", content: "/screens/dashboard-live-board.webp" },
+    ],
+  }),
+  component: Landing,
+});
