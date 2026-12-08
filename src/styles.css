@@ -588,7 +588,7 @@ html:not([dir="rtl"]) .x-hero-band { inset-inline-start: auto; inset-inline-end:
 @media (min-width: 768px) {
   [dir="rtl"] .x-hero-band {
     inset-inline-start: auto;
-    inset-inline-end: calc(100% - 1.1 * clamp(200px, 25vw, 380px) - 4.22 * clamp(56px, 11vw, 168px));
+    inset-inline-end: calc(100% - 1.1 * clamp(200px, 25vw, 380px) - 4.0 * clamp(56px, 11vw, 168px));
     top: 50%;
     width: clamp(200px, 25vw, 380px);
     translate: 0 -50%;

@@ -1,5 +1,8 @@
 # Changelog
 
+## Arabic hero: band nudged left to cross the ك edge and the ق tail (Abdul)
+
+
 ## 2026-12-08 · Arabic hero: the band crosses the «ك», like the English one crosses the «t» · @abdulsalahuddin94-dev
 - **What:** On tablet and desktop the Arabic hero band moved back onto the title, to the left, so its drawn edge runs through the «ك» of «أدِر منتجعك» and its body sits over the end of «بلا ورق.» — the mirror of the English hero, where the band's edge hides the «t» of "resort". Measured: it covers 80% of the ك (the English band covers 82% of the t), and it holds at 1024, 1280 and 1590 wide.
 - **Why:** Abdul asked for the band to sit at the ك and the ق on the left, exactly where it sits in English, and then for it to cross the ك the way the English band crosses the t.
