@@ -580,18 +580,12 @@ html:not([dir="rtl"]) .x-hero-band { inset-inline-start: auto; inset-inline-end:
   html:not([dir="rtl"]) .x-hero-title { max-width: none; }
   html:not([dir="rtl"]) .x-hero-band { inset-inline-end: -4%; width: 40vw; top: 18%; }
 }
-/* Arabic hero (tablet/desktop): the band is the same size as the English one (same feel), and is
-   placed where the end of the «ك» of «منتجعك» above meets the «ق» of «ورق» below (Abdul,
-   2026-12-08: move it, never shrink it). The centre sits 5.893 × font-size in from the right edge,
-   at the gap between those two letters. Re-measure if the wording or the type size changes. */
+/* Arabic hero (tablet/desktop): the exact mirror of the English one — same title width and the
+   band at the end of the lines, on the left instead of the right (inset-inline-end flips in RTL),
+   so switching language sends the band to the other side (Abdul, 2026-12-08). */
 @media (min-width: 768px) {
-  [dir="rtl"] .x-hero-band {
-    inset-inline-start: auto;
-    inset-inline-end: calc(100% - 6.9 * var(--ar-hero-fs) - 0.5 * clamp(200px, 25vw, 380px));
-    top: 50%;
-    width: clamp(200px, 25vw, 380px);
-    translate: 0 -50%;
-  }
+  [dir="rtl"] .x-hero-title { max-width: 86%; }
+  [dir="rtl"] .x-hero-band { inset-inline-start: auto; inset-inline-end: -16%; width: clamp(200px, 25vw, 380px); translate: 0 -50%; }
 }
 /* Phones: the band stands above the title instead of over it, and the title grows */
 @media (max-width: 767px) {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 · Arabic hero mirrors English exactly; line 2 is «بدون أي أوراق.» · @abdulsalahuddin94-dev
+- **What:** Arabic hero line 2 changed from «بلا ورق.» to «بدون أي أوراق.», and on tablet/desktop the Arabic title and band now use the same rules as English (86% title width, band at the end of the lines, full size), mirrored to the left.
+- **Why:** Abdul wanted the Arabic lines to match the English ones in size, and the band to jump to the other side when switching language.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Arabic hero: the band is back to full size, moved left; Arabic title a step smaller · @abdulsalahuddin94-dev
 - **What:** The Arabic hero band is the same size as the English one again (25vw, not 8vw) and moved left so it stands where the end of the «ك» meets the «ق»: its edge just crosses the end of the ك and its body runs between the two lines. The Arabic hero title is a step smaller (`--ar-hero-fs`: up to 136px instead of 168px).
 - **Why:** Abdul wanted the band moved, not shrunk, so it has the same feel as the English site, and asked for slightly smaller Arabic type.
