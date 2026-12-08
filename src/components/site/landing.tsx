@@ -276,10 +276,10 @@ function SystemPillars({ t }: { t: Copy }) {
     end: 0.6,
     onProgress: (p) => setStretch(p),
   });
-  // Arabic stretches with kashida (tatweel), the way a calligrapher widens a word; English widens its tracking.
+  // Arabic stretches with kashida (tatweel), eased and in small steps (up to 10) so it grows smoothly, the way a calligrapher widens a word; English widens its tracking.
   const word =
     t.lang === "ar"
-      ? t.system.stretch[0] + "ـ".repeat(Math.round(stretch * 6)) + t.system.stretch[1]
+      ? t.system.stretch[0] + "ـ".repeat(Math.round((1 - Math.pow(1 - stretch, 2)) * 10)) + t.system.stretch[1]
       : t.system.word;
   const total =
     t.lang === "ar"
