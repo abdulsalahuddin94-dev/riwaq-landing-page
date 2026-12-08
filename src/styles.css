@@ -430,41 +430,48 @@ html:not([dir="rtl"]) .x-giant-stretch span { letter-spacing: calc(-0.05em + var
 .x-tabs-list.x-tabs-list { height: auto; padding: var(--space-half); border-radius: var(--radius-pill); background: var(--muted); flex-wrap: wrap; }
 .x-tabs-trigger.x-tabs-trigger { border-radius: var(--radius-pill); padding: var(--space-1) var(--space-2); font-size: var(--fs-caption); }
 .x-tabs-trigger.x-tabs-trigger[data-state="active"] { background: var(--ink); color: oklch(1 0 0); box-shadow: none; }
-.x-tabs-panel { margin-top: var(--space-3); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-3); align-items: center; }
+/* Panel: the screens large on top, title and text underneath. --mh is the height of the screens. */
+.x-products { --mh: clamp(280px, 42vw, 520px); }
+.x-products.is-pinned { --mh: max(240px, calc(100svh - 72px - 400px)); }
+@media (max-height: 860px) { .x-products.is-pinned .x-products-lead { display: none; } .x-products.is-pinned { --mh: max(220px, calc(100svh - 72px - 320px)); } }
+.x-tabs-panel { margin-top: var(--space-2); display: grid; gap: var(--space-2); }
 .x-tabs-panel[data-state="inactive"] { display: none; }
 @media (prefers-reduced-motion: no-preference) { .x-tabs-panel[data-state="active"] { animation: x-rise 600ms cubic-bezier(.2,.8,.2,1) both; } }
-.x-tabs-copy { display: grid; gap: var(--space-1); align-content: start; }
-.x-tabs-copy .x-lead { margin: 0; }
 .x-tabs-media { min-width: 0; }
-/* Browser frame: a real bar with three dots, screenshots cropped to one 16:10 frame so both cards match */
-.browser-bar { display: flex; align-items: center; gap: var(--space-half); padding: var(--space-1) var(--space-2); background: var(--muted); border-bottom: 1px solid var(--border); }
+.x-tabs-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3); align-items: baseline; }
+.x-tabs-copy .x-h2 { margin: 0; }
+.x-tabs-copy .x-lead { margin: 0; }
+/* Browser frame: a real bar with three dots; the screenshot fills the frame, cropped from the top */
+.browser-bar { display: flex; align-items: center; gap: var(--space-half); padding: var(--space-1) var(--space-2); background: var(--muted); border-bottom: 1px solid var(--border); flex: none; }
 .browser-bar i { width: 10px; height: 10px; border-radius: var(--radius-pill); background: var(--border); flex: none; }
 .browser-bar span { margin-inline: auto; font-size: var(--fs-eyebrow); color: var(--muted-foreground); direction: ltr; }
 .shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
 .phone-shot { display: block; width: 100%; height: auto; filter: drop-shadow(0 20px 32px rgb(1 41 71 / .22)); }
-.x-duo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-2); align-items: start; }
-.x-duo > :nth-child(2) { margin-top: var(--space-3); }
-.x-phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); max-width: 640px; margin-inline: auto; align-items: end; }
-.x-phones > :nth-child(2) { transform: translateY(calc(var(--space-3) * -1)); }
-.x-phones-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
-.x-phones-2 > :nth-child(2) { transform: none; }
-/* Phones must fit the pinned stage height */
-.x-products.is-pinned .x-phones { max-width: min(640px, calc((100svh - 72px - 260px) * 1.45)); }
-.x-products.is-pinned .x-phones-2 { max-width: min(440px, calc((100svh - 72px - 260px) * 0.97)); }
+/* Dashboard: two frames of the same height, the Live Board wider */
+.x-duo { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-2); height: var(--mh); }
+.x-duo > .ds-card { display: flex; flex-direction: column; min-height: 0; }
+.x-duo .shot { flex: 1; min-height: 0; height: 100%; aspect-ratio: auto; }
+/* Phones: as tall as the stage allows */
+.x-phones { display: flex; justify-content: center; align-items: flex-end; gap: var(--space-3); height: var(--mh); }
+.x-phones .phone-shot { height: 100%; width: auto; }
 @media (max-width: 960px) {
   .x-products-top { grid-template-columns: 1fr; gap: var(--space-1); margin-bottom: var(--space-2); }
-  .x-tabs-panel { grid-template-columns: 1fr; gap: var(--space-2); margin-top: var(--space-2); }
-  .x-duo { grid-template-columns: 1fr; }
+  .x-duo { grid-template-columns: 1fr; height: auto; }
+  .x-duo .shot { height: auto; aspect-ratio: 16 / 10; }
   .x-duo > :nth-child(2) { display: none; }
+  .x-tabs-copy { grid-template-columns: 1fr; gap: var(--space-1); }
 }
 @media (max-width: 767px) {
+  .x-products.is-pinned { --mh: max(220px, calc(100svh - 72px - 280px)); }
   .x-products.is-pinned .x-products-lead, .x-products.is-pinned .x-tabs-copy .x-lead { display: none; }
   .x-products.is-pinned .x-tabs-bar { flex-direction: column; align-items: stretch; gap: var(--space-1); }
   .x-products.is-pinned .x-tabs-progress { flex: none; }
   .x-tabs-list.x-tabs-list { flex-wrap: nowrap; }
   .x-tabs-trigger.x-tabs-trigger { padding: var(--space-1); font-size: var(--fs-eyebrow); }
+  .x-phones { gap: var(--space-2); height: auto; }
+  .x-phones .phone-shot { height: auto; width: min(46%, calc(var(--mh) * 0.47)); }
+  .x-phones > :nth-child(3) { display: none; }
 }
-@media (max-width: 640px) { .x-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); } .x-phones > :nth-child(3) { display: none; } .x-phones > :nth-child(2) { transform: none; } }
 
 /* ── Your name ── */
 .x-name-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-section); align-items: center; }

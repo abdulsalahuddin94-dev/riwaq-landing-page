@@ -392,10 +392,6 @@ function Products({ t }: { t: Copy }) {
             </div>
             {tabs.map((tab) => (
               <TabsContent key={tab.id} value={tab.id} className="x-tabs-panel">
-                <div className="x-tabs-copy">
-                  <h3 className="x-h2">{tab.title}</h3>
-                  <p className="x-lead">{tab.text}</p>
-                </div>
                 <div className="x-tabs-media">
                   {tab.id === "dashboard" ? (
                     <div className="x-duo">
@@ -414,6 +410,10 @@ function Products({ t }: { t: Copy }) {
                       <PhoneShot src="/screens/guest-items.webp" alt={t.alt.guestItems} />
                     </div>
                   )}
+                </div>
+                <div className="x-tabs-copy">
+                  <h3 className="x-h2">{tab.title}</h3>
+                  <p className="x-lead">{tab.text}</p>
                 </div>
               </TabsContent>
             ))}

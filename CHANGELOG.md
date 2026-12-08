@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 · Products section: big screens, text underneath · @abdulsalahuddin94-dev
+- **What:** In the pinned "Three screens" section the screenshots now fill the width and as much height as the screen allows (`--mh`), with the tab's title and text underneath instead of beside them. Both dashboard frames share one height; phones are sized by height.
+- **Why:** Abdul: the images were too small; make them big with the text under them.
+- **Decisions:** On short laptop screens (under 860px tall) the section lead is hidden to give the screens room; on phones two phones show, side by side.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · New "The system" photos from Google Flow · @abdulsalahuddin94-dev
 - **What:** The six cards in "The system" now use images made for the site instead of hotel photography: wristbands docked at the staff entrance, the resort from above with glowing geofences, a scale model turning into a 3D twin, a housekeeper with her phone, Ai Vision checking a bed, a guest scanning the room QR (`public/photos/sys-*.webp`, 1376×768).
 - **Why:** Abdul asked to use Google Flow images.
