@@ -416,18 +416,54 @@ html:not([dir="rtl"]) .x-giant-stretch span { letter-spacing: calc(-0.05em + var
 
 /* ── Products ── */
 .x-products { background: oklch(1 0 0); }
+/* Pinned products: the section is three screens tall, the stage sticks under the 72px header and the tab follows the scroll (--p). */
+.x-products.is-pinned { height: calc(300svh); padding-block: 0; }
+.x-products.is-pinned .x-products-stage { position: sticky; top: 72px; height: calc(100svh - 72px); display: flex; align-items: center; overflow: hidden; }
+.x-products.is-pinned .x-products-inner { width: 100%; }
+.x-products-top { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-3); align-items: end; margin-bottom: var(--space-3); }
+.x-products-top .x-head { margin-bottom: 0; }
+.x-products-lead { margin: 0; }
+.x-products.is-pinned .x-h1 { font-size: clamp(1.75rem, 3.4vw, 3rem); }
+.x-tabs-bar { display: flex; align-items: center; gap: var(--space-2); }
+.x-tabs-progress { flex: 1; height: 2px; background: var(--border); position: relative; overflow: hidden; border-radius: var(--radius-pill); }
+.x-tabs-progress::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: calc(var(--p, 0) * 100%); background: var(--ink); }
 .x-tabs-list.x-tabs-list { height: auto; padding: var(--space-half); border-radius: var(--radius-pill); background: var(--muted); flex-wrap: wrap; }
 .x-tabs-trigger.x-tabs-trigger { border-radius: var(--radius-pill); padding: var(--space-1) var(--space-2); font-size: var(--fs-caption); }
 .x-tabs-trigger.x-tabs-trigger[data-state="active"] { background: var(--ink); color: oklch(1 0 0); box-shadow: none; }
-.x-tabs-panel { margin-top: var(--space-3); display: grid; gap: var(--space-3); }
+.x-tabs-panel { margin-top: var(--space-3); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-3); align-items: center; }
+.x-tabs-panel[data-state="inactive"] { display: none; }
 @media (prefers-reduced-motion: no-preference) { .x-tabs-panel[data-state="active"] { animation: x-rise 600ms cubic-bezier(.2,.8,.2,1) both; } }
-.x-tabs-copy { display: grid; gap: var(--space-1); max-width: 640px; }
-.x-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
-@media (max-width: 900px) { .x-duo { grid-template-columns: 1fr; } }
-.x-phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); max-width: 960px; margin-inline: auto; align-items: end; }
+.x-tabs-copy { display: grid; gap: var(--space-1); align-content: start; }
+.x-tabs-copy .x-lead { margin: 0; }
+.x-tabs-media { min-width: 0; }
+/* Browser frame: a real bar with three dots, screenshots cropped to one 16:10 frame so both cards match */
+.browser-bar { display: flex; align-items: center; gap: var(--space-half); padding: var(--space-1) var(--space-2); background: var(--muted); border-bottom: 1px solid var(--border); }
+.browser-bar i { width: 10px; height: 10px; border-radius: var(--radius-pill); background: var(--border); flex: none; }
+.browser-bar span { margin-inline: auto; font-size: var(--fs-eyebrow); color: var(--muted-foreground); direction: ltr; }
+.shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+.phone-shot { display: block; width: 100%; height: auto; filter: drop-shadow(0 20px 32px rgb(1 41 71 / .22)); }
+.x-duo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-2); align-items: start; }
+.x-duo > :nth-child(2) { margin-top: var(--space-3); }
+.x-phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); max-width: 640px; margin-inline: auto; align-items: end; }
 .x-phones > :nth-child(2) { transform: translateY(calc(var(--space-3) * -1)); }
-.x-phones-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
+.x-phones-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
 .x-phones-2 > :nth-child(2) { transform: none; }
+/* Phones must fit the pinned stage height */
+.x-products.is-pinned .x-phones { max-width: min(640px, calc((100svh - 72px - 260px) * 1.45)); }
+.x-products.is-pinned .x-phones-2 { max-width: min(440px, calc((100svh - 72px - 260px) * 0.97)); }
+@media (max-width: 960px) {
+  .x-products-top { grid-template-columns: 1fr; gap: var(--space-1); margin-bottom: var(--space-2); }
+  .x-tabs-panel { grid-template-columns: 1fr; gap: var(--space-2); margin-top: var(--space-2); }
+  .x-duo { grid-template-columns: 1fr; }
+  .x-duo > :nth-child(2) { display: none; }
+}
+@media (max-width: 767px) {
+  .x-products.is-pinned .x-products-lead, .x-products.is-pinned .x-tabs-copy .x-lead { display: none; }
+  .x-products.is-pinned .x-tabs-bar { flex-direction: column; align-items: stretch; gap: var(--space-1); }
+  .x-products.is-pinned .x-tabs-progress { flex: none; }
+  .x-tabs-list.x-tabs-list { flex-wrap: nowrap; }
+  .x-tabs-trigger.x-tabs-trigger { padding: var(--space-1); font-size: var(--fs-eyebrow); }
+}
 @media (max-width: 640px) { .x-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); } .x-phones > :nth-child(3) { display: none; } .x-phones > :nth-child(2) { transform: none; } }
 
 /* ── Your name ── */

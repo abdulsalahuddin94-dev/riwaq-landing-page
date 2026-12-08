@@ -345,48 +345,80 @@ function SwapRow({ from, to, t }: { from: string; to: string; t: Copy }) {
 
 /* ───────────────────────── Products: the three screens ───────────────────────── */
 function Products({ t }: { t: Copy }) {
+  const tabs = t.products.tabs;
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(tabs[0]!.id);
+  // The section is tall; the stage pins under the header and the tab follows the scroll.
+  const ref = useScrollVar<HTMLElement>({
+    start: 0,
+    end: 1,
+    rest: 0,
+    onProgress: (p) => {
+      const i = Math.min(tabs.length - 1, Math.floor(p * tabs.length));
+      const id = tabs[i]!.id;
+      setActive((cur) => (cur === id ? cur : id));
+    },
+  });
+  const pick = (id: string) => {
+    setActive(id);
+    const el = ref.current;
+    if (!el || reduce) return;
+    const i = tabs.findIndex((tab) => tab.id === id);
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const travel = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + travel * ((i + 0.5) / tabs.length), behavior: "smooth" });
+  };
   return (
-    <section className="x-section x-products" id="products">
-      <div className="x-container">
-        <div className="x-head">
-          <p className="x-eyebrow">{t.products.eyebrow}</p>
-          <h2 className="x-h1">{t.products.title}</h2>
-          <p className="x-lead">{t.products.lead}</p>
-        </div>
-        <Tabs defaultValue="dashboard" dir={t.dir} className="x-tabs">
-          <TabsList className="x-tabs-list">
-            {t.products.tabs.map((tab) => (
-              <TabsTrigger key={tab.id} value={tab.id} className="x-tabs-trigger">
-                {tab.label}
-              </TabsTrigger>
+    <section ref={ref} className={cn("x-section x-products", !reduce && "is-pinned")} id="products">
+      <div className="x-products-stage">
+        <div className="x-container x-products-inner">
+          <div className="x-products-top">
+            <div className="x-head">
+              <p className="x-eyebrow">{t.products.eyebrow}</p>
+              <h2 className="x-h1">{t.products.title}</h2>
+            </div>
+            <p className="x-lead x-products-lead">{t.products.lead}</p>
+          </div>
+          <Tabs value={active} onValueChange={pick} dir={t.dir} className="x-tabs">
+            <div className="x-tabs-bar">
+              <TabsList className="x-tabs-list">
+                {tabs.map((tab) => (
+                  <TabsTrigger key={tab.id} value={tab.id} className="x-tabs-trigger">
+                    {tab.label}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+              {!reduce && <span className="x-tabs-progress" aria-hidden="true" />}
+            </div>
+            {tabs.map((tab) => (
+              <TabsContent key={tab.id} value={tab.id} className="x-tabs-panel">
+                <div className="x-tabs-copy">
+                  <h3 className="x-h2">{tab.title}</h3>
+                  <p className="x-lead">{tab.text}</p>
+                </div>
+                <div className="x-tabs-media">
+                  {tab.id === "dashboard" ? (
+                    <div className="x-duo">
+                      <BrowserShot src="/screens/dashboard-live-board.webp" alt={t.alt.dashboard} />
+                      <BrowserShot src="/screens/dashboard-3d-map-wing.webp" alt={t.alt.map} />
+                    </div>
+                  ) : tab.id === "app" ? (
+                    <div className="x-phones">
+                      <PhoneShot src="/screens/app-wristband-pairing.webp" alt={t.alt.appBand} />
+                      <PhoneShot src="/screens/app-rooms.webp" alt={t.alt.appRooms} />
+                      <PhoneShot src="/screens/app-room-ai-inspection.webp" alt={t.alt.appRoom} />
+                    </div>
+                  ) : (
+                    <div className="x-phones x-phones-2">
+                      <PhoneShot src="/screens/guest-room-page.webp" alt={t.alt.guest} />
+                      <PhoneShot src="/screens/guest-items.webp" alt={t.alt.guestItems} />
+                    </div>
+                  )}
+                </div>
+              </TabsContent>
             ))}
-          </TabsList>
-          {t.products.tabs.map((tab) => (
-            <TabsContent key={tab.id} value={tab.id} className="x-tabs-panel">
-              <div className="x-tabs-copy">
-                <h3 className="x-h2">{tab.title}</h3>
-                <p className="x-lead">{tab.text}</p>
-              </div>
-              {tab.id === "dashboard" ? (
-                <div className="x-duo">
-                  <BrowserShot src="/screens/dashboard-live-board.webp" alt={t.alt.dashboard} />
-                  <BrowserShot src="/screens/dashboard-3d-map-wing.webp" alt={t.alt.map} />
-                </div>
-              ) : tab.id === "app" ? (
-                <div className="x-phones">
-                  <PhoneShot src="/screens/app-wristband-pairing.webp" alt={t.alt.appBand} />
-                  <PhoneShot src="/screens/app-rooms.webp" alt={t.alt.appRooms} />
-                  <PhoneShot src="/screens/app-room-ai-inspection.webp" alt={t.alt.appRoom} />
-                </div>
-              ) : (
-                <div className="x-phones x-phones-2">
-                  <PhoneShot src="/screens/guest-room-page.webp" alt={t.alt.guest} />
-                  <PhoneShot src="/screens/guest-items.webp" alt={t.alt.guestItems} />
-                </div>
-              )}
-            </TabsContent>
-          ))}
-        </Tabs>
+          </Tabs>
+        </div>
       </div>
     </section>
   );

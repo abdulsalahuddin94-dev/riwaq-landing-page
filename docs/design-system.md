@@ -30,7 +30,7 @@ Scroll-linked through `useScrollVar` (writes `--p` 0→1 on the element) and `us
 | Phone screenshot | `PhoneShot` (the capture already includes the phone frame) |
 | Button / link button | `Button` (`src/components/ui/button.tsx`) with `.btn-pill` |
 | Page sections | `src/components/site/landing.tsx` (`x-*` classes); copy in `copy.ts` |
-| Tabs | `Tabs` (`src/components/ui/tabs.tsx`) |
+| Tabs | `Tabs` (`src/components/ui/tabs.tsx`); the Products section drives it from scroll (`.x-products.is-pinned`, sticky stage, `--p` progress line) |
 | FAQ | `Accordion` (`src/components/ui/accordion.tsx`) |
 | Text input | `TextField` (`src/components/site/fields.tsx`, `.ds-input`) |
 | Multi-line input | `TextAreaField` (same file) |
