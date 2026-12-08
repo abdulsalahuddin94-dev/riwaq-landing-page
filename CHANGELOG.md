@@ -1,6 +1,6 @@
 # Changelog
 
-## Arabic hero: band nudged left to cross the ك edge and the ق tail (Abdul)
+## Arabic hero: band nudged left (factor 4.22 → 4.45) to cross the ك edge and the ق tail (Abdul)
 
 
 ## 2026-12-08 · Arabic hero: the band crosses the «ك», like the English one crosses the «t» · @abdulsalahuddin94-dev
