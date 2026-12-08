@@ -613,7 +613,7 @@ html:not([dir="rtl"]) .x-giant-stretch span { letter-spacing: calc(-0.05em + var
 .x-footer-tagline { margin: 0; font-size: var(--fs-body-lg); color: oklch(1 0 0); }
 .x-footer-switch.x-footer-switch { color: oklch(1 0 0); }
 .x-footer-switch.x-footer-switch:hover { background: oklch(1 0 0 / 0.1); color: oklch(1 0 0); }
-.x-footer-word { margin: var(--space-3) 0; font-family: var(--font-display); font-weight: 900; font-size: clamp(4rem, 17vw, 15rem); line-height: 0.8; letter-spacing: -0.06em; color: var(--orange); text-align: center; user-select: none; }
+.x-footer-word { margin: var(--space-3) 0; font-family: var(--font-display); font-weight: 900; font-size: clamp(4rem, 17vw, 15rem); line-height: 0.8; letter-spacing: -0.06em; text-align: center; user-select: none; color: transparent; background-image: linear-gradient(to bottom, var(--orange) 0%, color-mix(in oklab, var(--orange) 20%, transparent) 100%); -webkit-background-clip: text; background-clip: text; }
 :lang(ar) .x-footer-word { line-height: 1.4; }
 .x-footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); border-top: 1px solid oklch(1 0 0 / 0.12); padding-top: var(--space-2); }
 

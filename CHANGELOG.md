@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 · Footer wordmark fades out towards the bottom · @abdulsalahuddin94-dev
+- **What:** The big «RIWAQ» / «رواق» in the footer is now painted with a vertical gradient clipped to the letters: full orange at the top, 20% orange at the bottom (`src/styles.css`, `.x-footer-word`).
+- **Why:** Abdul wanted the wordmark to sink into the footer instead of sitting at full strength.
+- **Decisions:** `color-mix(in oklab, var(--orange) 20%, transparent)` for the faint end, so the token stays the single source of colour; `background-clip: text` keeps it one gradient over both languages.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · New Riwaq logo · @abdulsalahuddin94-dev
 - **What:** A new mark: a portico of three pointed arches receding into depth, with the last one lit in orange. Abdul picked direction B2 from a Google Flow round, and it was redrawn by hand as a clean SVG (`public/riwaq-mark.svg`). It is used in the site header, `favicon.svg` (which turns light in a dark browser theme), `favicon.ico` and the new `apple-touch-icon.png`. Lockups and app icons are in the project files.
 - **Why:** Abdul wanted a more professional logo than the crenellated arch.
