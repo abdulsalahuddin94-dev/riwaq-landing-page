@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-08 · Mobile layout pass · @abdulsalahuddin94-dev
+- **What:** Phones (≤767px) reviewed section by section at 390 and 360 px, English and Arabic.
+  - **Hero:** fills the screen; the 3D band now stands behind the first line, in the empty space at the end of the words. Line 1 is drawn with `mix-blend-mode: difference`, so it stays dark on paper and turns light where it crosses the band: no letter is ever hidden (Arabic included). Line 2 keeps its highlighter and stays clear of the band. Buttons go full width.
+  - **Manifesto:** 22px instead of 28px display type, one section gap of padding (it was five screens long).
+  - **Desktop section:** the window is cropped square and zoomed to the sidebar and first column, so the screenshot can be read; the sidebar ring scales with it.
+  - **Products → dashboard:** the Live Board fills the stage height (cropped top-left) instead of a small 16:10 thumbnail with empty space under it.
+- **Why:** Abdul: «ظبط نسخة الـ mobile علشان شكلها عشوائي جداً… البريسلت في نسخة الموبيل ممكن تظهر في ضهر الكلام».
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Logo: B2 overlay-matched · @abdulsalahuddin94-dev
 - **What:** A second, tighter trace of `riwaq-mark.svg`, made by laying the SVG over Abdul's B2 image until the strokes coincide.
   - The orange arch now emerges right against the front arch's shoulder and bends as in B2.
