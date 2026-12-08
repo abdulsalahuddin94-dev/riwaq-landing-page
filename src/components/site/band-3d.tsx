@@ -7,8 +7,104 @@ import { cn } from "@/lib/utils";
  * It spins slowly, leans toward the mouse, and can be dragged round. Until the model has loaded,
  * or if WebGL or the file is missing, the studio clip (band-spin.mp4) shows instead.
  * Under prefers-reduced-motion it does not spin or lean on its own; dragging still works.
+ *
+ * Click (or tap) the band: it spins round and settles facing you, and the Wi-Fi mark on its
+ * screen is redrawn as "offline" in red. Click again to reconnect and let it spin on.
+ * The screen is the mesh named "Screen" in the GLB (a canvas texture is drawn on it); older
+ * models without it just shift the icon's glow from orange to red.
  */
 const MODEL_URL = "/models/riwaq-band.glb";
+const ORANGE = "#ff9a2e";
+const RED = "#ff3b30";
+const TAU = Math.PI * 2;
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
+/** Progress of a sub-phase [a, b] inside an overall 0..1 transition. */
+const phase = (t: number, a: number, b: number) => clamp01((t - a) / (b - a));
+
+type Link = "online" | "offline";
+
+/**
+ * Draws the band's screen: a Wi-Fi mark (dot + three arcs). `t` runs 0→1 through the change
+ * to `link`: the old arcs wind back, the new ones are drawn on one by one, and for offline a
+ * slash is drawn through. `time` drives the idle "broadcast" shimmer while online.
+ */
+export function drawScreen(ctx: CanvasRenderingContext2D, link: Link, t: number, time: number) {
+  const { width: w, height: h } = ctx.canvas;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#05070b";
+  ctx.fillRect(0, 0, w, h);
+
+  const s = Math.min(w, h);
+  const cx = w / 2;
+  const cy = h / 2 + s * 0.2;
+  const radii = [0.17, 0.3, 0.43].map((r) => r * s);
+  const line = s * 0.075;
+  const start = -Math.PI * 0.75;
+  const sweep = Math.PI * 0.5;
+
+  const from: Link = link === "offline" ? "online" : "offline";
+  const out = easeInOut(phase(t, 0, 0.3)); // old mark winds back
+  const colour = t < 0.3 ? (from === "online" ? ORANGE : RED) : link === "online" ? ORANGE : RED;
+
+  ctx.lineCap = "round";
+  ctx.lineWidth = line;
+  ctx.strokeStyle = colour;
+  ctx.fillStyle = colour;
+  ctx.shadowColor = colour;
+  ctx.shadowBlur = s * 0.08;
+
+  // Dot
+  ctx.beginPath();
+  ctx.arc(cx, cy, line * 0.75, 0, TAU);
+  ctx.fill();
+
+  radii.forEach((r, i) => {
+    let p: number;
+    if (t < 0.3) p = 1 - out; // erase all together, outer first feels the same at this size
+    else p = easeInOut(phase(t, 0.3 + i * 0.14, 0.58 + i * 0.14));
+    if (p <= 0.04) return; // too short to read as an arc
+    let alpha = 1;
+    if (link === "online" && t >= 1) {
+      // Broadcast shimmer: each ring brightens in turn.
+      const wave = (time * 1.4 - i * 0.35) % 1.6;
+      alpha = 0.55 + 0.45 * Math.max(0, Math.sin(Math.min(wave, 1) * Math.PI));
+    } else if (link === "offline" && t >= 0.3) {
+      alpha = i === 0 ? 1 : 0.42; // offline: outer rings dim, as if signal lost
+    }
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    const a0 = start + (sweep * (1 - p)) / 2;
+    ctx.arc(cx, cy, r, a0, a0 + sweep * p);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  });
+
+  // Slash through the mark (drawn on when going offline, wound back when reconnecting).
+  const slash = link === "offline" ? easeInOut(phase(t, 0.72, 1)) : from === "offline" ? 1 - out : 0;
+  if (slash > 0.001) {
+    const x0 = cx - s * 0.36;
+    const y0 = cy - s * 0.5;
+    const x1 = x0 + s * 0.72 * slash;
+    const y1 = y0 + s * 0.62 * slash;
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = "#05070b";
+    ctx.lineWidth = line * 2.2; // cut a gap through the arcs
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, y1);
+    ctx.stroke();
+    ctx.strokeStyle = RED;
+    ctx.shadowColor = RED;
+    ctx.shadowBlur = s * 0.08;
+    ctx.lineWidth = line;
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, y1);
+    ctx.stroke();
+  }
+  ctx.shadowBlur = 0;
+}
 
 export function Band3D({ className, reduce }: { className?: string; reduce: boolean }) {
   const host = useRef<HTMLDivElement>(null);
@@ -96,6 +192,43 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
       camera.far = dist * 10;
       camera.updateProjectionMatrix();
 
+      // The screen: draw on the "Screen" mesh if the model has one; else tint the old icon.
+      let screenCtx: CanvasRenderingContext2D | null = null;
+      let screenTex: InstanceType<typeof THREE.CanvasTexture> | null = null;
+      let iconMat: InstanceType<typeof THREE.MeshStandardMaterial> | null = null;
+      model.traverse((o) => {
+        const mesh = o as InstanceType<typeof THREE.Mesh>;
+        if (!mesh.isMesh) return;
+        const mat = mesh.material as InstanceType<typeof THREE.MeshStandardMaterial>;
+        const name = `${mesh.name} ${mat?.name ?? ""}`;
+        if (/screen/i.test(name) && !screenCtx) {
+          const sb = new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3());
+          const ratio = sb.y > 0 && sb.x > 0 ? sb.y / sb.x : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = 512;
+          canvas.height = Math.round(512 * THREE.MathUtils.clamp(ratio, 0.5, 2.5));
+          screenCtx = canvas.getContext("2d");
+          screenTex = new THREE.CanvasTexture(canvas);
+          screenTex.colorSpace = THREE.SRGBColorSpace;
+          screenTex.anisotropy = 4;
+          mesh.material = new THREE.MeshStandardMaterial({
+            map: screenTex,
+            emissiveMap: screenTex,
+            emissive: new THREE.Color(0xffffff),
+            emissiveIntensity: 1.6,
+            roughness: 0.18,
+            metalness: 0,
+          });
+        } else if (/nfc|icon/i.test(name) && mat && "emissive" in mat) {
+          iconMat = mat.clone();
+          mesh.material = iconMat;
+        }
+      });
+      let link: Link = "online";
+      let linkT = 1; // progress of the current link change
+      const iconOrange = new THREE.Color(ORANGE);
+      const iconRed = new THREE.Color(RED);
+
       const resize = () => {
         const w = el.clientWidth || 1;
         const h = el.clientHeight || 1;
@@ -119,7 +252,32 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
       let dragging = false;
       let lastX = 0;
       let lastY = 0;
+      let downX = 0;
+      let downY = 0;
+      let downAt = 0;
+      // Click → spin round and settle facing the viewer (module faces +Z, camera sits on +Z).
+      let focus: { from: number; to: number; pitchFrom: number; t: number; dur: number } | null = null;
+      let focused = false;
+      let resumeAt = 0;
       const canvas = renderer.domElement;
+
+      const toggle = () => {
+        const still = reduceRef.current;
+        if (!focused) {
+          const extra = still ? 0 : TAU; // one full turn for show, then land facing you
+          const to = Math.ceil(yaw / TAU) * TAU + extra;
+          focus = { from: yaw, to, pitchFrom: pitch, t: 0, dur: still ? 0.01 : 1.5 };
+          focused = true;
+          velocity = 0;
+          link = "offline";
+          linkT = still ? 1 : -0.9; // starts once the band has nearly landed
+        } else {
+          focused = false;
+          link = "online";
+          linkT = still ? 1 : 0;
+          resumeAt = performance.now() + (still ? 0 : 1400);
+        }
+      };
 
       const onMove = (e: PointerEvent) => {
         const r = el.getBoundingClientRect();
@@ -130,14 +288,16 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
         const dy = e.clientY - lastY;
         lastX = e.clientX;
         lastY = e.clientY;
+        focus = null;
         yaw += dx * 0.01;
         pitch = THREE.MathUtils.clamp(pitch + dy * 0.006, -0.9, 0.9);
         velocity = dx * 0.6;
       };
       const onDown = (e: PointerEvent) => {
         dragging = true;
-        lastX = e.clientX;
-        lastY = e.clientY;
+        lastX = downX = e.clientX;
+        lastY = downY = e.clientY;
+        downAt = performance.now();
         canvas.setPointerCapture(e.pointerId);
         el.classList.add("is-dragging");
       };
@@ -145,6 +305,8 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
         dragging = false;
         if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
         el.classList.remove("is-dragging");
+        const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+        if (moved < 6 && performance.now() - downAt < 500) toggle();
       };
       window.addEventListener("pointermove", onMove, { passive: true });
       canvas.addEventListener("pointerdown", onDown);
@@ -165,14 +327,33 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
         const dt = Math.min(clock.getDelta(), 0.05);
         if (!visible) return;
         const still = reduceRef.current;
-        if (!dragging) {
+        if (focus) {
+          focus.t = Math.min(1, focus.t + dt / focus.dur);
+          const k = 1 - Math.pow(1 - focus.t, 4); // fast spin, soft landing
+          yaw = focus.from + (focus.to - focus.from) * k;
+          pitch = focus.pitchFrom * (1 - k);
+          if (focus.t >= 1) focus = null;
+        } else if (!dragging) {
           velocity *= 0.94;
-          yaw += (still ? 0 : spin) * dt + velocity * dt;
+          const spinning = !still && !focused && performance.now() >= resumeAt;
+          yaw += (spinning ? spin : 0) * dt + velocity * dt;
         }
-        const lean = still ? 0 : 1;
+        const lean = still ? 0 : focused ? 0.25 : 1;
         leanX += (targetLeanX * lean - leanX) * 0.06;
         leanY += (targetLeanY * lean - leanY) * 0.06;
         pivot.rotation.set(pitch + leanX, yaw + leanY, 0);
+
+        if (linkT < 1) linkT = Math.min(1, linkT + dt / 1.6);
+        const shown = clamp01(linkT);
+        if (screenCtx && screenTex) {
+          drawScreen(screenCtx, link, shown, clock.elapsedTime);
+          screenTex.needsUpdate = true;
+        }
+        if (iconMat) {
+          const k = link === "offline" ? easeInOut(shown) : 1 - easeInOut(shown);
+          iconMat.emissive.copy(iconOrange).lerp(iconRed, k);
+          iconMat.color.copy(iconOrange).lerp(iconRed, k);
+        }
         renderer.render(scene, camera);
       };
       frame();
@@ -186,6 +367,7 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
         canvas.removeEventListener("pointerdown", onDown);
         canvas.removeEventListener("pointerup", onUp);
         canvas.removeEventListener("pointercancel", onUp);
+        screenTex?.dispose();
         draco.dispose();
         pmrem.dispose();
         renderer.dispose();

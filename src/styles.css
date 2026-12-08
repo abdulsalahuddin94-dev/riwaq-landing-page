@@ -303,7 +303,7 @@ textarea.ds-input { padding: var(--space-1) var(--space-2); min-height: 96px; }
 .x-hero-inner > .x-eyebrow { margin: 0; color: var(--ink); }
 .x-hero-title { position: relative; margin: 0; display: grid; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.5rem, 7.4vw, 7.5rem); line-height: 1.02; letter-spacing: -0.05em; }
 :lang(ar) .x-hero-title { font-weight: 900; line-height: 1.5; font-size: clamp(3.5rem, 11vw, 10.5rem); }
-.x-hero-line { display: block; position: relative; z-index: 1; will-change: transform; }
+.x-hero-line { display: block; position: relative; z-index: 1; will-change: transform; pointer-events: none; } /* clicks fall through to the 3D band */
 .x-hero-line-1 { transform: translateX(calc(var(--p, 0) * -12%)); }
 .x-hero-line-2 { justify-self: end; z-index: 3; transform: translateX(calc(var(--p, 0) * 12%)); }
 [dir="rtl"] .x-hero-line-1 { transform: translateX(calc(var(--p, 0) * 12%)); }

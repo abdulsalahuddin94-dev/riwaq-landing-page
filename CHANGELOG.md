@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 · Click the wristband: it turns to face you and goes offline · @abdulsalahuddin94-dev
+- **What:** Clicking or tapping the hero wristband spins it round once and lands it facing the viewer. The Wi-Fi mark on its screen is then redrawn with an animation as "offline": the orange arcs wind back, come back red one by one, and a red slash is drawn through. Click again to reconnect (orange, with a soft broadcast shimmer) and the band spins on. The screen is a canvas texture drawn on the GLB's `Screen` mesh (coming in the next Blender pass); with the current model the icon's glow shifts from orange to red instead. The hero title lines no longer catch clicks, so the band can be clicked where the words overlap it.
+- **Why:** Abdul wants the band to react like the card in his reference video.
+- **Decisions:** Dragging still turns the band; only a short click (under 6px, under 0.5s) toggles. Under reduced motion it turns straight to face you and the icon changes without the drawing animation. No text on the band's screen, so it reads the same on `/` and `/ar`.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Wristband 3D model added · @abdulsalahuddin94-dev
 - **What:** `public/models/riwaq-band.glb`, the staff wristband rebuilt in Blender from `docs/references/band-reference.png`, so the hero's `Band3D` now shows the live model instead of the clip. Preview renders: `docs/references/band-blender-front.png` and `band-blender-back.png`.
 - **Model:** real scale in metres, Y up, module facing +Z, origin at the loop centre. 18.4k triangles, Draco-compressed, 187 KB. Materials: `Strap`, `Module_Metal` (spun-aluminium texture baked to 1024 px JPEG), `Module_Rim`, `NFC_Icon`, `Sensor_Back`, `Sensor_Window`, `Strap_Hole`. Principled BSDF only; no text or logos.
