@@ -227,7 +227,7 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
       studio.children.slice().forEach((c) => studio.remove(c));
       const room = new THREE.Mesh(
         new THREE.BoxGeometry(20, 20, 20),
-        new THREE.MeshBasicMaterial({ color: new THREE.Color(0.06, 0.065, 0.075), side: THREE.BackSide }),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(0.3, 0.31, 0.33), side: THREE.BackSide }),
       );
       const panel = (w: number, h: number, power: number, x: number, y: number, z: number) => {
         const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color().setScalar(power), side: THREE.DoubleSide }));

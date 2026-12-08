@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-08 · Wristband model v3: looks like the band film · @abdulsalahuddin94-dev
+- **What:** New `public/models/riwaq-band.glb` (512 KB, Draco, 16.8k triangles), modelled after `public/media/band-spin.mp4`.
+  - The module is a rounded rectangle (19.6 × 35 mm, 7 mm corners) instead of a pill. It has a bright polished chrome bevel (roughness 0.07).
+  - The face is gunmetal spun aluminium. Fine concentric brushing is baked into normal and roughness maps (0.24–0.36), and there is no clearcoat, so the rings catch the light.
+  - The strap is a darker navy-charcoal (`#2A3241`) satin silicone with a faint navy sheen.
+  - The `Screen` material is now transparent (alpha blend), so the drawn mark sits straight on the metal.
+- **Site:** the reflection room in `band-3d.tsx` is lifted from near-black to mid-grey. In the dark room the metal face mirrored black at most angles.
+- **Why:** Abdul asked for the band to look exactly like the video frame, with light reflecting on the metal and no black screen.
+- **Decisions:** The face colour is `#6A7078` rather than the darker `#3A3F47`, because the darker value read as black in three.js. The slim keeper stays, so the video's buckle "ears" on the strap edges are left out (Abdul found the wide keeper too wide).
+- **Renders:** `docs/references/band-blender-front.png`, `band-blender-materials.png` (dark studio, key light top-left).
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Wristband: mark on the metal, calm spin, top-left key light, no video · @abdulsalahuddin94-dev
 - **What:**
   - The hero no longer shows the band video first: the 3D model starts loading at once (in parallel with three.js) and fades in. A still photo shows only if WebGL or the model fails.
