@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 8 122 148" role="img" aria-label="Riwaq">
-  <!-- Riwaq mark: a portico of pointed arches receding into depth; the last one is lit (orange). -->
-  <style>.ink{stroke:#0B1220}@media (prefers-color-scheme: dark){.ink{stroke:#F4F6FA}}</style>
-  <g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
-    <path class="ink" d="M30 150 V70 C30 35.3 57.3 20.7 69.0 14 C80.7 20.7 108 35.3 108 70 V78"/>
-    <path class="ink" d="M54 150 V80 C54 56.4 64.5 46.6 69.0 42 C73.5 46.6 84 56.4 84 80 V150"/>
-    <path stroke="#E8892B" d="M108 150 V80 C108 52.7 119.2 41.3 124.0 36 C128.8 41.3 140 52.7 140 80 V150"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 4 128 160" role="img" aria-label="Riwaq">
+  <!-- Riwaq mark (Abdul's pick B2): a pointed arch in ink with a lit orange arch stepping out behind it, like a portico in depth. -->
+  <style>@media (prefers-color-scheme: dark){.ink{stroke:#F4F6FA}}</style>
+  <g fill="none" stroke-width="11" stroke-linejoin="round">
+    <path class="ink" stroke="#0C1526" d="M25 161 V66 C25 44 44 26 68 12 C92 26 109 44 109 66 V161"/>
+    <path class="ink" stroke="#0C1526" d="M56 153 V68 C56 53 65 42 81 33"/>
+    <path stroke="#D6681A" d="M83 141 V82 C83 70 87 62 93 55"/>
+    <path stroke="#E3801F" d="M110 32 C122 42 136 56 136 76 V141"/>
   </g>
 </svg>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 · Logo traced to match B2 exactly · @abdulsalahuddin94-dev
+- **What:** `riwaq-mark.svg` was redrawn from Abdul's B2 crop by measuring each stroke. It is an ink pointed arch with its inner line, plus an orange arch stepping out behind it on the right, in the two oranges sampled from the image. The favicons, apple touch icon and lockups were regenerated from it.
+- **Why:** Abdul said the first redraw wasn't a 100% match.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · New Riwaq logo · @abdulsalahuddin94-dev
 - **What:** A new mark: a portico of three pointed arches receding into depth, with the last one lit in orange. Abdul picked direction B2 from a Google Flow round, and it was redrawn by hand as a clean SVG (`public/riwaq-mark.svg`). It is used in the site header, `favicon.svg` (which turns light in a dark browser theme), `favicon.ico` and the new `apple-touch-icon.png`. Lockups and app icons are in the project files.
 - **Why:** Abdul wanted a more professional logo than the crenellated arch.

@@ -121,7 +121,7 @@ function Header({ t }: { t: Copy }) {
       <div className="x-container">
         <div className="x-header-bar">
           <a className="x-brand" href="#top" aria-label={home}>
-            <img src="/riwaq-mark.svg" alt="" width={25} height={30} />
+            <img src="/riwaq-mark.svg" alt="" width={24} height={30} />
             <span className="x-brand-word">{t.lang === "ar" ? "رِواق" : "Riwaq"}</span>
           </a>
           <nav className="x-nav" aria-label={t.lang === "ar" ? "الرئيسية" : "Main"}>
