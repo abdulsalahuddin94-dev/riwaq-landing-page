@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 · Arabic hero: the band no longer hides «منتجعك» · @abdulsalahuddin94-dev
+- **What:** On tablet and desktop, the Arabic hero band moved from the middle of the title into the empty corner under «أدر», beside «بلا ورق.». Every letter of «أدر منتجعك» is visible now.
+- **Why:** Abdul pointed out that the ج in «منتجعك» was hidden behind the band, so the word couldn't be read.
+- **Decisions:** The English hero is unchanged; the band there sits at the end of the lines and only touches the last letters. Phones are unchanged; the band stands above the title.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Band: top-left highlight on the spun metal · @abdulsalahuddin94-dev
 - **What:** Added a softbox to the band's reflection studio, near the viewer and up to the left. With model v3 (`5748548`), the spun face now catches a bright top-left highlight, as in the band film, instead of reading flat.
 - **Why:** Abdul asked for a light reflection on the metal like the film, with the light coming from the top left.
