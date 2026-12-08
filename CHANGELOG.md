@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 · impeccable skill installed in the repo · @abdulsalahuddin94-dev
+- **What:** Added the impeccable design skill (v4.13.1, Apache-2.0, from github.com/pbakaus/impeccable `plugin/skills/impeccable`) to `.claude/skills/impeccable`, so every Claude Code session on this repo, cloud or local, has `/impeccable critique|audit|polish…`. First critique run: 17/32 ("acceptable"); report in the project files (`riwaq-website/impeccable-critique-2026-12-08.md`).
+- **Why:** Abdul asked for `npx impeccable install` and suggestions to improve the interface.
+- **Decisions:** `npx impeccable install` can't download its bundle from cloud sessions (impeccable.style is blocked by the proxy), so the skill files are vendored from the GitHub source instead. Its runtime binary downloads to `~/.impeccable/bin` on first use and is not committed. Update later with `npx impeccable update` on a local machine, or by re-copying from GitHub.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Products section: big screens, text underneath · @abdulsalahuddin94-dev
 - **What:** In the pinned "Three screens" section the screenshots now fill the width and as much height as the screen allows (`--mh`), with the tab's title and text underneath instead of beside them. Both dashboard frames share one height; phones are sized by height.
 - **Why:** Abdul: the images were too small; make them big with the text under them.

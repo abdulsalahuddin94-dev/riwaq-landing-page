@@ -29,6 +29,7 @@ This site is what sells the service, so **any change to the dashboard, the house
 - No inline `style={{}}` in components: add a class in `src/styles.css`.
 - Status is never colour alone. Decoration (reveal-on-scroll) stops under `prefers-reduced-motion`.
 - See `docs/design-system.md`.
+- The impeccable skill is vendored in `.claude/skills/impeccable` (Abdul, 2026-12-08). Run `/impeccable critique` or `/impeccable polish` on a section before pushing UI changes.
 
 ## Every change you finish must
 - Update `docs/` if it touches them, and add an entry at the top of `CHANGELOG.md` (what, why, who asked).
