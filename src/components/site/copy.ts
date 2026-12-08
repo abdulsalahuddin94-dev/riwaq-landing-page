@@ -12,27 +12,26 @@ export type Pillar = { no: string; kicker: string; title: string; text: string; 
 export type Swap = { from: string; to: string };
 export type Step = { title: string; text: string };
 export type QA = { q: string; a: string };
+export type Reason = { icon: "spread" | "people" | "heat" | "heritage"; title: string; text: string };
 
 export interface Copy {
   lang: Lang;
   dir: "ltr" | "rtl";
   meta: { title: string; description: string };
-  nav: { system: string; twin: string; paper: string; products: string; brand: string; faq: string; demo: string; switchLabel: string; switchHref: string; switchShort: string };
-  hero: { eyebrow: string; line1: string; line2: string; lead: string; cta: string; cta2: string; chips: string[] };
-  marquee: string[];
+  nav: { system: string; twin: string; gulf: string; products: string; brand: string; faq: string; demo: string; switchLabel: string; switchHref: string; switchShort: string };
+  hero: { eyebrow: string; line1: string; line2: string; lead: string; cta: string; cta2: string; chips: string[]; proof: string; proofLink: string };
   manifesto: { eyebrow: string; text: string };
   system: { word: string; stretch: [string, string]; lead: string; pillars: Pillar[] };
-  twin: { eyebrow: string; title1: string; title2: string; lead: string; hud: string[]; showcase: string; tags: string[] };
+  twin: { title1: string; title2: string; lead: string; hud: string[]; showcase: string };
+  gulf: { title1: string; title2: string; lead: string; reasons: Reason[]; alt: string };
   paper: { word: string; lead: string; rows: Swap[]; fromLabel: string; toLabel: string };
   products: {
     screensNote: string;
-    eyebrow: string;
     title: string;
     lead: string;
     tabs: { id: string; label: string; title: string; text: string }[];
   };
   brand: {
-    eyebrow: string;
     title1: string;
     title2: string;
     lead: string;
@@ -48,10 +47,9 @@ export interface Copy {
     ready: string;
     note: string;
   };
-  journey: { eyebrow: string; title: string; steps: Step[] };
-  faq: { eyebrow: string; title: string; items: QA[] };
+  journey: { title: string; steps: Step[] };
+  faq: { title: string; items: QA[] };
   contact: {
-    eyebrow: string;
     title: string;
     lead: string;
     name: string;
@@ -60,10 +58,12 @@ export interface Copy {
     phone: string;
     message: string;
     submit: string;
-    sent: string;
     notConnected: string;
+    errRequired: string;
+    errEmail: string;
+    privacy: string;
   };
-  footer: { tagline: string; fictional: string; rights: string };
+  footer: { tagline: string; fictional: string; rights: string; whiteLabel: string };
   alt: Record<"band" | "dashboard" | "map" | "appRooms" | "appRoom" | "appBand" | "guest" | "guestItems" | "twin", string>;
 }
 
@@ -78,9 +78,9 @@ const en: Copy = {
   nav: {
     system: "The system",
     twin: "3D twin",
-    paper: "No paper",
-    products: "Products",
-    brand: "Your name",
+    gulf: "Why the Gulf",
+    products: "Screens",
+    brand: "White label",
     faq: "FAQ",
     demo: "Book a demo",
     switchLabel: "اقرأ بالعربية",
@@ -94,20 +94,10 @@ const en: Copy = {
     lead: "IoT wristbands, room sensors, geofenced zones, a living 3D twin of your property and AI that runs the shift. We install it, model it, brand it and run it with you.",
     cta: "Book a demo",
     cta2: "See the system",
-    chips: ["IoT", "Geofencing", "3D digital twin", "Employee management", "AI"],
+    chips: ["Know where every housekeeper is", "Rooms checked by AI", "Every request tracked", "Your resort in 3D"],
+    proof: "Your resort, as a live 3D twin",
+    proofLink: "See the twin",
   },
-  marquee: [
-    "IoT wristbands",
-    "Geofencing",
-    "3D digital twin",
-    "Ai Vision",
-    "Ai Autopilot",
-    "Room sensors",
-    "Employee management",
-    "Guest QR requests",
-    "Silent SOS",
-    "Zero paperwork",
-  ],
   manifesto: {
     eyebrow: "Why Riwaq",
     text: "We don't sell you an app and walk away. We wire your resort. A wristband on every shift, a sensor in every room, a fence around every zone and a 3D twin of every building. Then AI runs the day, your team runs the guests, and paper leaves the building for good.",
@@ -115,7 +105,7 @@ const en: Copy = {
   system: {
     word: "The system",
     stretch: ["The sys", "tem"],
-    lead: "Six layers, one platform, installed and run by us.",
+    lead: "Four layers, one system, installed and run by us.",
     pillars: [
       {
         no: "01",
@@ -143,38 +133,48 @@ const en: Copy = {
       },
       {
         no: "04",
-        kicker: "Employee management",
+        kicker: "Your team + AI",
         title: "Your team, run by the minute",
-        text: "Staff sign in with their photo and a PIN on shared phones. Every room, every minute and every request is tracked, and nobody waits for a printed list.",
-        points: ["Photo + PIN on shared phones", "Live progress per housekeeper", "Personal performance, no league tables"],
-        photo: "/photos/sys-housekeeper.webp",
-      },
-      {
-        no: "05",
-        kicker: "Artificial intelligence",
-        title: "AI that does the checking",
-        text: "Ai Autopilot shares out the rooms and rebalances the shift. Ai Vision inspects the cleaning from four photos and releases the room. Ask Ai briefs the manager every morning.",
-        points: ["Ai Autopilot assignments", "Ai Vision photo inspection", "Ask Ai and the morning briefing"],
+        text: "Staff sign in on shared phones with their photo and a PIN. Ai Autopilot shares out the rooms, Ai Vision checks the cleaning from four photos and releases the room, and Ask Ai briefs the manager every morning.",
+        points: ["Photo + PIN on shared phones", "Ai Autopilot assignments", "Ai Vision photo inspection", "Ask Ai morning briefing"],
         photo: "/photos/sys-ai-vision.webp",
-      },
-      {
-        no: "06",
-        kicker: "Guest experience",
-        title: "Guests ask. Rooms answer.",
-        text: "A QR in every room opens a page in your brand. Towels, a repair or a taxi go straight to the right person, and paid items land on the bill.",
-        points: ["No app for guests", "Straight to the housekeeper", "Extras on the folio"],
-        photo: "/photos/sys-guest-qr.webp",
       },
     ],
   },
   twin: {
-    eyebrow: "3D digital twin",
     title1: "Your resort.",
     title2: "Rebuilt in 3D.",
     lead: "We turn your property into a living 3D twin. Wings, rooms, people and requests move on it in real time.",
-    hud: ["LIVE", "97 rooms", "13 on shift", "2 guest requests"],
+    hud: ["Simulated showcase", "97 rooms", "13 on shift", "2 guest requests"],
     showcase: "Showcase property: Marsa Dhahab (fictional)",
-    tags: ["B-24 · Room 316", "B-06 · Lagoon Wing", "Request · Room 105"],
+  },
+  gulf: {
+    title1: "Built for",
+    title2: "Gulf resorts.",
+    lead: "Most hotel software is made for a city tower. Gulf resorts are different: spread across beach and desert, run in the heat by teams from a dozen countries, often in heritage buildings. Riwaq is built for exactly that.",
+    reasons: [
+      {
+        icon: "spread",
+        title: "Resorts, not towers",
+        text: "Villas, wings and lagoons spread over hectares, where radios and paper lists break down. Geofenced zones and a 3D twin show the whole property on one screen.",
+      },
+      {
+        icon: "people",
+        title: "Teams from many countries",
+        text: "Housekeepers sign in with a photo and a PIN, and the app is picture-first with one language per screen: English and Hindi today, more set up per hotel.",
+      },
+      {
+        icon: "heat",
+        title: "Fewer walks in the heat",
+        text: "Ai Autopilot counts the walk between rooms when it shares out the shift, and wristband locations end the search for who is where.",
+      },
+      {
+        icon: "heritage",
+        title: "Heritage, handled with care",
+        text: "Coral stone, carved wood and wind towers are modelled in the twin. Heritage items are flagged for specialist approval, so staff report and never improvise a treatment.",
+      },
+    ],
+    alt: "A housekeeper with a wristband checks her room list on a phone in an arched coral-stone corridor",
   },
   paper: {
     word: "No more paperwork.",
@@ -191,7 +191,6 @@ const en: Copy = {
     ],
   },
   products: {
-    eyebrow: "What your team touches",
     title: "Three screens. One truth.",
     lead: "Managers, housekeepers and guests each get the screen made for them, all running on the same live system.",
     screensNote: "",
@@ -217,7 +216,6 @@ const en: Copy = {
     ],
   },
   brand: {
-    eyebrow: "White label",
     title1: "Your name.",
     title2: "On everything.",
     lead: "Riwaq never shows its own name to your team or your guests. Type your hotel's name and see it.",
@@ -234,7 +232,6 @@ const en: Copy = {
     note: "Logo, colours, domain and room list are set up for you too.",
   },
   journey: {
-    eyebrow: "Digital transformation",
     title: "Your first step. We take the rest with you.",
     steps: [
       { title: "Walk-through", text: "We survey the property: wings, rooms, shifts, standards and the paper you use today." },
@@ -245,7 +242,6 @@ const en: Copy = {
     ],
   },
   faq: {
-    eyebrow: "FAQ",
     title: "Questions resorts ask us",
     items: [
       {
@@ -272,10 +268,25 @@ const en: Copy = {
         q: "Do we still need inspection rounds?",
         a: "Ai Vision checks every room from four guided photos and releases it when it passes, so supervisors can spend their time on guests and training.",
       },
+      {
+        q: "How long does it take to go live?",
+        a: "It depends on the size of the property. We plan it with you after the walk-through, and many resorts start with one wing before rolling out to the rest.",
+      },
+      {
+        q: "Who supplies and maintains the wristbands and sensors?",
+        a: "We do. Wristbands, docks and room sensors are part of the system: we supply, install and maintain them, and replace them when needed.",
+      },
+      {
+        q: "What does the property need?",
+        a: "Wi-Fi where your team works and shared Android phones for housekeepers. The walk-through checks coverage and tells you if anything is missing.",
+      },
+      {
+        q: "What about staff location and data?",
+        a: "Staff locations are used for operations and safety during the shift. Who sees what, and how long data is kept, is set up with you to match your policies and local rules.",
+      },
     ],
   },
   contact: {
-    eyebrow: "Book a demo",
     title: "Ready to go paperless?",
     lead: "We'll show you the full system running on our showcase resort, then talk about yours.",
     name: "Your name",
@@ -284,13 +295,16 @@ const en: Copy = {
     phone: "Phone (optional)",
     message: "Rooms, wings, anything we should know (optional)",
     submit: "Request a demo",
-    sent: "Request noted",
-    notConnected: "Thanks. This form isn't connected to an inbox yet, so nothing was sent.",
+    notConnected: "This form isn't connected to an inbox yet, so nothing was sent.",
+    errRequired: "Please fill this in.",
+    errEmail: "Please enter a valid email address.",
+    privacy: "We use your details only to contact you about Riwaq.",
   },
   footer: {
     tagline: "The operating system for paperless resorts.",
     fictional: "Marsa Dhahab is a fictional showcase property.",
     rights: "Riwaq",
+    whiteLabel: "Riwaq builds it. Your brand runs it.",
   },
   alt: {
     band: "",
@@ -316,9 +330,9 @@ const ar: Copy = {
   nav: {
     system: "المنظومة",
     twin: "التوأم الرقمي",
-    paper: "بلا ورق",
+    gulf: "لماذا الخليج",
     products: "الشاشات",
-    brand: "باسمك",
+    brand: "بعلامتك",
     faq: "أسئلة",
     demo: "اطلب عرضاً",
     switchLabel: "Read in English",
@@ -332,20 +346,10 @@ const ar: Copy = {
     lead: "أساور ذكية، حساسات في الغرف، مناطق بسياج جغرافي، نسخة ثلاثية الأبعاد حيّة من منتجعك، وذكاء اصطناعي يدير الوردية. نحن نركّبها، ونبنيها، ونضع عليها اسمك، ونشغّلها معك.",
     cta: "اطلب عرضاً",
     cta2: "اكتشف المنظومة",
-    chips: ["إنترنت الأشياء", "السياج الجغرافي", "توأم رقمي ثلاثي الأبعاد", "إدارة الموظفين", "ذكاء اصطناعي"],
+    chips: ["اعرف مكان كل عاملة نظافة", "غرف يفحصها الذكاء الاصطناعي", "كل طلب مسجّل", "منتجعك ثلاثي الأبعاد"],
+    proof: "منتجعك، توأماً رقمياً حيّاً",
+    proofLink: "شاهد التوأم",
   },
-  marquee: [
-    "أساور ذكية",
-    "سياج جغرافي",
-    "توأم رقمي ثلاثي الأبعاد",
-    "Ai Vision",
-    "Ai Autopilot",
-    "حساسات الغرف",
-    "إدارة الموظفين",
-    "طلبات الضيوف عبر QR",
-    "استغاثة صامتة",
-    "صفر ورق",
-  ],
   manifesto: {
     eyebrow: "لماذا رِواق",
     text: "لا نبيعك تطبيقاً ونمضي. نحن نوصّل منتجعك بالكامل: سوار في كل وردية، وحساس في كل غرفة، وسياج حول كل منطقة، ونسخة ثلاثية الأبعاد من كل مبنى. ثم يدير الذكاء الاصطناعي اليوم، ويتفرّغ فريقك للضيوف، ويغادر الورق المبنى إلى الأبد.",
@@ -353,7 +357,7 @@ const ar: Copy = {
   system: {
     word: "المنظومة",
     stretch: ["المن", "ظومة"],
-    lead: "ست طبقات، منصة واحدة، نركّبها ونشغّلها معك.",
+    lead: "أربع طبقات، منظومة واحدة، نركّبها ونشغّلها معك.",
     pillars: [
       {
         no: "٠١",
@@ -381,38 +385,48 @@ const ar: Copy = {
       },
       {
         no: "٠٤",
-        kicker: "إدارة الموظفين",
+        kicker: "فريقك والذكاء الاصطناعي",
         title: "فريقك يُدار بالدقيقة",
-        text: "يدخل الموظف بصورته ورمز سري على هواتف مشتركة. كل غرفة وكل دقيقة وكل طلب مسجّل، ولا أحد ينتظر قائمة مطبوعة.",
-        points: ["صورة ورمز سري على هواتف مشتركة", "تقدّم كل عاملة نظافة لحظياً", "أداء شخصي بلا ترتيب علني"],
-        photo: "/photos/sys-housekeeper.webp",
-      },
-      {
-        no: "٠٥",
-        kicker: "الذكاء الاصطناعي",
-        title: "ذكاء يقوم بالتدقيق عنك",
-        text: "‏Ai Autopilot يوزّع الغرف ويوازن الوردية. ‏Ai Vision يفحص التنظيف من أربع صور ويسلّم الغرفة. و‏Ask Ai يقدّم للمدير ملخّص كل صباح.",
-        points: ["توزيع الغرف بـ Ai Autopilot", "فحص بالصور بـ Ai Vision", "‏Ask Ai وملخّص الصباح"],
+        text: "يدخل الموظف على هاتف مشترك بصورته ورمز سري. ‏Ai Autopilot يوزّع الغرف، و‏Ai Vision يفحص التنظيف من أربع صور ويسلّم الغرفة، و‏Ask Ai يقدّم للمدير ملخّص كل صباح.",
+        points: ["صورة ورمز سري على هواتف مشتركة", "توزيع الغرف بـ Ai Autopilot", "فحص بالصور بـ Ai Vision", "‏Ask Ai وملخّص الصباح"],
         photo: "/photos/sys-ai-vision.webp",
-      },
-      {
-        no: "٠٦",
-        kicker: "تجربة الضيف",
-        title: "الضيف يطلب. الغرفة تستجيب.",
-        text: "رمز QR في كل غرفة يفتح صفحة باسم فندقك. المناشف أو الإصلاح أو التاكسي تصل مباشرة للشخص المناسب، والمدفوع منها يُضاف للفاتورة.",
-        points: ["بلا تطبيق للضيف", "مباشرة لعاملة النظافة", "الإضافات على فاتورة الغرفة"],
-        photo: "/photos/sys-guest-qr.webp",
       },
     ],
   },
   twin: {
-    eyebrow: "التوأم الرقمي",
     title1: "منتجعك.",
     title2: "بنسخة ثلاثية الأبعاد.",
     lead: "نحوّل منتجعك إلى توأم رقمي حيّ. الأجنحة والغرف والفريق والطلبات تتحرك عليه لحظة بلحظة.",
-    hud: ["مباشر", "٩٧ غرفة", "١٣ في الوردية", "طلبان من الضيوف"],
+    hud: ["عرض توضيحي بالمحاكاة", "٩٧ غرفة", "١٣ في الوردية", "طلبان من الضيوف"],
     showcase: "منتجع العرض: مرسى ذهب (افتراضي)",
-    tags: ["B-24 · غرفة ٣١٦", "B-06 · جناح البحيرة", "طلب · غرفة ١٠٥"],
+  },
+  gulf: {
+    title1: "صُمّمت",
+    title2: "لمنتجعات الخليج.",
+    lead: "معظم أنظمة الفنادق مصممة لبرج في وسط المدينة. منتجعات الخليج مختلفة: ممتدة بين الشاطئ والصحراء، تعمل في الحرّ، بفرق من جنسيات كثيرة، وكثيراً في مبانٍ تراثية. رِواق بُني لهذا بالضبط.",
+    reasons: [
+      {
+        icon: "spread",
+        title: "منتجعات، لا أبراج",
+        text: "فلل وأجنحة وبحيرات على مساحات واسعة، حيث يعجز اللاسلكي والقوائم الورقية. المناطق بسياج جغرافي والتوأم الرقمي يعرضان المنتجع كله على شاشة واحدة.",
+      },
+      {
+        icon: "people",
+        title: "فرق من جنسيات كثيرة",
+        text: "تدخل عاملة النظافة بصورتها ورمز سري، والتطبيق يعتمد على الصور بلغة واحدة في كل شاشة: الإنجليزية والهندية اليوم، ولغات أخرى لكل فندق.",
+      },
+      {
+        icon: "heat",
+        title: "مشي أقل في الحرّ",
+        text: "‏Ai Autopilot يحسب المسافة بين الغرف عند توزيع الوردية، ومواقع الأساور تنهي البحث عن مكان كل موظف.",
+      },
+      {
+        icon: "heritage",
+        title: "تراث يُعامل بعناية",
+        text: "الحجر المرجاني والخشب المنقوش والبراجيل ضمن التوأم الرقمي. والقطع التراثية تُعلَّم بانتظار موافقة المختص، فيبلّغ الفريق ولا يجتهد في المعالجة.",
+      },
+    ],
+    alt: "عاملة نظافة بسوار ذكي تراجع قائمة غرفها على الهاتف في رواق من الحجر المرجاني",
   },
   paper: {
     word: "وداعاً للورق.",
@@ -429,7 +443,6 @@ const ar: Copy = {
     ],
   },
   products: {
-    eyebrow: "ما يلمسه فريقك",
     title: "ثلاث شاشات. حقيقة واحدة.",
     lead: "المدير وعاملة النظافة والضيف، لكلٍّ شاشته، وكلها تعمل على المنظومة الحيّة نفسها.",
     screensNote: "الشاشات معروضة بالإنجليزية كما تعمل في فندق العرض التجريبي.",
@@ -440,7 +453,6 @@ const ar: Copy = {
     ],
   },
   brand: {
-    eyebrow: "علامتك أنت",
     title1: "اسمك أنت.",
     title2: "على كل شيء.",
     lead: "رِواق لا يُظهر اسمه لفريقك أو ضيوفك أبداً. اكتب اسم فندقك وشاهده.",
@@ -457,7 +469,6 @@ const ar: Copy = {
     note: "الشعار والألوان والنطاق وقائمة الغرف نجهّزها لك أيضاً.",
   },
   journey: {
-    eyebrow: "التحوّل الرقمي",
     title: "أنت تخطو الخطوة الأولى. ونكمل الطريق معك.",
     steps: [
       { title: "جولة ميدانية", text: "ندرس المنتجع: الأجنحة والغرف والورديات والمعايير والورق الذي تستخدمه اليوم." },
@@ -468,7 +479,6 @@ const ar: Copy = {
     ],
   },
   faq: {
-    eyebrow: "أسئلة",
     title: "أسئلة تطرحها المنتجعات علينا",
     items: [
       { q: "هل رِواق تطبيق نثبّته؟", a: "لا. رِواق منظومة متكاملة: أساور وحساسات، مناطق بسياج جغرافي، نسخة ثلاثية الأبعاد من منتجعك، لوحة التشغيل وتطبيق الموظفين وصفحة الضيف، وفوقها الذكاء الاصطناعي. نحن نركّبها ونجهّزها ونبقى معك." },
@@ -477,10 +487,13 @@ const ar: Copy = {
       { q: "من يبني النموذج ثلاثي الأبعاد لمنتجعنا؟", a: "نحن. نبني مبانيك ومسابحك وممراتك من موقعك ومخططاتك، ونحدّثه عند أي بناء أو تجديد." },
       { q: "ماذا تحتاج عاملة النظافة؟", a: "هاتف أندرويد مشترك وسوار من محطة مدخل الموظفين. تدخل بصورتها ورمز من ٤ أرقام. التطبيق اليوم بالإنجليزية والهندية، ونضيف لغات أخرى لكل فندق." },
       { q: "هل ما زلنا نحتاج جولات التفتيش؟", a: "‏Ai Vision يفحص كل غرفة من أربع صور موجّهة ويسلّمها عند النجاح، فيتفرّغ المشرفون للضيوف والتدريب." },
+      { q: "كم يستغرق التشغيل؟", a: "يعتمد على حجم المنتجع. نخطّط له معك بعد الجولة الميدانية، وكثير من المنتجعات تبدأ بجناح واحد ثم تكمل الباقي." },
+      { q: "من يوفّر الأساور والحساسات ويصونها؟", a: "نحن. الأساور ومحطات الشحن وحساسات الغرف جزء من المنظومة: نوفّرها ونركّبها ونصونها ونستبدلها عند الحاجة." },
+      { q: "ماذا يحتاج المنتجع؟", a: "شبكة Wi-Fi في أماكن عمل الفريق، وهواتف أندرويد مشتركة لعاملات النظافة. الجولة الميدانية تفحص التغطية وتخبرك بما ينقص." },
+      { q: "ماذا عن مواقع الموظفين وبياناتهم؟", a: "مواقع الموظفين تُستخدم للتشغيل والسلامة أثناء الوردية. من يرى ماذا، ومدة حفظ البيانات، نضبطها معك بما يوافق سياساتك والأنظمة المحلية." },
     ],
   },
   contact: {
-    eyebrow: "اطلب عرضاً",
     title: "جاهز لتودّع الورق؟",
     lead: "نعرض لك المنظومة كاملة تعمل على منتجع العرض، ثم نتحدث عن منتجعك.",
     name: "اسمك",
@@ -489,13 +502,16 @@ const ar: Copy = {
     phone: "الهاتف (اختياري)",
     message: "عدد الغرف والأجنحة وأي شيء يهمّنا معرفته (اختياري)",
     submit: "اطلب عرضاً",
-    sent: "تم تسجيل الطلب",
-    notConnected: "شكراً. هذا النموذج غير متصل ببريد بعد، لذلك لم يُرسل شيء.",
+    notConnected: "هذا النموذج غير متصل ببريد بعد، لذلك لم يُرسل شيء.",
+    errRequired: "من فضلك املأ هذا الحقل.",
+    errEmail: "من فضلك اكتب بريداً إلكترونياً صحيحاً.",
+    privacy: "نستخدم بياناتك فقط للتواصل معك بخصوص رِواق.",
   },
   footer: {
     tagline: "منظومة تشغيل المنتجعات بلا ورق.",
     fictional: "مرسى ذهب منتجع عرض افتراضي.",
     rights: "رِواق",
+    whiteLabel: "رِواق يبنيها. وعلامتك تشغّلها.",
   },
   alt: {
     band: "",

@@ -1,14 +1,32 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowLeft, ArrowRight, Check, Languages, X } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Landmark,
+  Languages,
+  Map as MapIcon,
+  Menu,
+  SunMedium,
+  Users,
+  X,
+} from "lucide-react";
 import { toast } from "sonner";
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
-import { COPY, type Copy, type Lang } from "./copy";
+import { COPY, type Copy, type Lang, type Reason } from "./copy";
 import { TextAreaField, TextField } from "./fields";
 import { useInView, useReducedMotion, useScrollVar } from "./motion";
 import { BrowserShot, PhoneShot } from "./screens";
@@ -30,10 +48,10 @@ export function Landing({ lang }: { lang: Lang }) {
       <Header t={t} />
       <main id="main">
         <Hero t={t} />
-        <Marquee items={t.marquee} />
         <Manifesto t={t} />
         <SystemPillars t={t} />
         <Twin t={t} />
+        <Gulf t={t} />
         <Paperless t={t} />
         <Products t={t} />
         <YourName t={t} />
@@ -49,47 +67,129 @@ export function Landing({ lang }: { lang: Lang }) {
 const Forward = ({ t }: { t: Copy }) => (t.dir === "rtl" ? <ArrowLeft /> : <ArrowRight />);
 const arDigits = (n: number) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)] ?? d);
 
-/* ───────────────────────── Header ───────────────────────── */
+/* ───────────────────────── Header: a floating glass bar; the current section is marked; phones get a menu sheet ───────────────────────── */
 function Header({ t }: { t: Copy }) {
   const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
+  const [current, setCurrent] = useState("");
+  const [open, setOpen] = useState(false);
   const links = [
-    ["#system", t.nav.system],
-    ["#twin", t.nav.twin],
-    ["#paperless", t.nav.paper],
-    ["#products", t.nav.products],
-    ["#your-name", t.nav.brand],
-    ["#faq", t.nav.faq],
+    ["system", t.nav.system],
+    ["twin", t.nav.twin],
+    ["gulf", t.nav.gulf],
+    ["products", t.nav.products],
+    ["your-name", t.nav.brand],
+    ["faq", t.nav.faq],
   ] as const;
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      raf = 0;
+      setScrolled(window.scrollY > 24);
+      // The section whose top has passed a third of the screen is the current one.
+      const line = window.innerHeight / 3;
+      let found = "";
+      for (const [id] of links) {
+        const el = document.getElementById(id);
+        if (
+          el &&
+          el.getBoundingClientRect().top <= line &&
+          el.getBoundingClientRect().bottom > line
+        )
+          found = id;
+      }
+      setCurrent(found);
+    };
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    tick();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+      if (raf) cancelAnimationFrame(raf);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [t.lang]);
+  const home = t.lang === "ar" ? "رِواق، الرئيسية" : "Riwaq home";
+  const menu = t.lang === "ar" ? "القائمة" : "Menu";
   return (
     <header className={cn("x-header", scrolled && "is-scrolled")}>
-      <div className="x-container x-header-inner">
-        <a className="x-brand" href="#top" aria-label={t.lang === "ar" ? "رِواق، الرئيسية" : "Riwaq home"}>
-          <img src="/riwaq-mark.svg" alt="" width={26} height={30} />
-          <span className="x-brand-word">{t.lang === "ar" ? "رِواق" : "Riwaq"}</span>
-        </a>
-        <nav className="x-nav" aria-label={t.lang === "ar" ? "الرئيسية" : "Main"}>
-          {links.map(([href, label]) => (
-            <a key={href} href={href}>
-              {label}
-            </a>
-          ))}
-        </nav>
-        <div className="x-header-actions">
-          <Button asChild variant="ghost" size="sm" className="btn-pill">
-            <Link to={t.nav.switchHref} aria-label={t.nav.switchLabel} hrefLang={t.lang === "ar" ? "en" : "ar"}>
-              <Languages />
-              <span>{t.nav.switchShort}</span>
-            </Link>
-          </Button>
-          <Button asChild size="sm" className="btn-pill">
-            <a href="#contact">{t.nav.demo}</a>
-          </Button>
+      <div className="x-container">
+        <div className="x-header-bar">
+          <a className="x-brand" href="#top" aria-label={home}>
+            <img src="/riwaq-mark.svg" alt="" width={26} height={30} />
+            <span className="x-brand-word">{t.lang === "ar" ? "رِواق" : "Riwaq"}</span>
+          </a>
+          <nav className="x-nav" aria-label={t.lang === "ar" ? "الرئيسية" : "Main"}>
+            {links.map(([id, label]) => (
+              <a key={id} href={`#${id}`} aria-current={current === id ? "true" : undefined}>
+                {label}
+              </a>
+            ))}
+          </nav>
+          <div className="x-header-actions">
+            <Button asChild variant="ghost" size="sm" className="btn-pill x-header-lang">
+              <Link
+                to={t.nav.switchHref}
+                aria-label={t.nav.switchLabel}
+                hrefLang={t.lang === "ar" ? "en" : "ar"}
+              >
+                <Languages />
+                <span>{t.nav.switchShort}</span>
+              </Link>
+            </Button>
+            <Button asChild size="sm" className="btn-pill x-header-cta">
+              <a href="#contact">{t.nav.demo}</a>
+            </Button>
+            <Sheet open={open} onOpenChange={setOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="btn-pill x-menu-button"
+                  aria-label={menu}
+                >
+                  <Menu />
+                </Button>
+              </SheetTrigger>
+              <SheetContent
+                side={t.dir === "rtl" ? "left" : "right"}
+                className="x-menu"
+                dir={t.dir}
+              >
+                <SheetTitle className="x-menu-title">{menu}</SheetTitle>
+                <nav className="x-menu-nav" aria-label={menu}>
+                  {links.map(([id, label], i) => (
+                    <a
+                      key={id}
+                      href={`#${id}`}
+                      onClick={() => setOpen(false)}
+                      aria-current={current === id ? "true" : undefined}
+                    >
+                      <span className="x-menu-no">
+                        {t.lang === "ar" ? arDigits(i + 1) : String(i + 1).padStart(2, "0")}
+                      </span>
+                      {label}
+                    </a>
+                  ))}
+                </nav>
+                <div className="x-menu-foot">
+                  <Button asChild size="lg" className="btn-pill">
+                    <a href="#contact" onClick={() => setOpen(false)}>
+                      {t.nav.demo} <Forward t={t} />
+                    </a>
+                  </Button>
+                  <Button asChild variant="outline" size="lg" className="btn-pill">
+                    <Link to={t.nav.switchHref} hrefLang={t.lang === "ar" ? "en" : "ar"}>
+                      <Languages /> {t.nav.switchLabel}
+                    </Link>
+                  </Button>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </div>
     </header>
@@ -109,12 +209,8 @@ function Hero({ t }: { t: Copy }) {
   }, [reduce]);
   return (
     <section className="x-hero" id="top" ref={ref}>
-      <div className="x-hero-grid" aria-hidden="true" />
       <div className="x-container x-hero-inner">
-        <p className="x-eyebrow x-rise">
-          <span className="x-live-dot" />
-          {t.hero.eyebrow}
-        </p>
+        <p className="x-eyebrow x-rise">{t.hero.eyebrow}</p>
         <h1 className="x-hero-title">
           <span className="x-hero-line x-hero-line-1">{t.hero.line1}</span>{" "}
           <span className="x-hero-band" aria-hidden="true">
@@ -135,49 +231,43 @@ function Hero({ t }: { t: Copy }) {
           </span>
         </h1>
         <div className="x-hero-foot">
-          <p className="x-lead x-rise x-rise-2">{t.hero.lead}</p>
-          <div className="x-hero-actions x-rise x-rise-3">
-            <Button asChild size="lg" className="btn-pill">
-              <a href="#contact">
-                {t.hero.cta} <Forward t={t} />
-              </a>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="btn-pill">
-              <a href="#system">
-                {t.hero.cta2} <ArrowDown />
-              </a>
-            </Button>
+          <div className="x-hero-copy">
+            <p className="x-lead x-rise x-rise-2">{t.hero.lead}</p>
+            <div className="x-hero-actions x-rise x-rise-3">
+              <Button asChild size="lg" className="btn-pill">
+                <a href="#contact">
+                  {t.hero.cta} <Forward t={t} />
+                </a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="btn-pill">
+                <a href="#system">
+                  {t.hero.cta2} <ArrowDown />
+                </a>
+              </Button>
+            </div>
+            <ul className="x-chips x-rise x-rise-3">
+              {t.hero.chips.map((c) => (
+                <li key={c}>
+                  <Check aria-hidden="true" />
+                  {c}
+                </li>
+              ))}
+            </ul>
           </div>
+          <a className="x-hero-proof x-rise x-rise-3" href="#twin">
+            <Card tone="photo" padding="none" className="x-hero-proof-card">
+              <img src="/photos/sys-geofence.webp" alt="" loading="eager" />
+              <span className="x-hero-proof-label">
+                <strong>{t.hero.proof}</strong>
+                <span>
+                  {t.hero.proofLink} <Forward t={t} />
+                </span>
+              </span>
+            </Card>
+          </a>
         </div>
-        <ul className="x-chips x-rise x-rise-3">
-          {t.hero.chips.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
       </div>
     </section>
-  );
-}
-
-/* ───────────────────────── Marquee ───────────────────────── */
-function Marquee({ items }: { items: string[] }) {
-  const row = (hidden: boolean) => (
-    <ul className="x-marquee-row" aria-hidden={hidden || undefined}>
-      {items.map((it) => (
-        <li key={it}>
-          <span dir="auto">{it}</span>
-          <i aria-hidden="true" />
-        </li>
-      ))}
-    </ul>
-  );
-  return (
-    <div className="x-marquee">
-      <div className="x-marquee-track">
-        {row(false)}
-        {row(true)}
-      </div>
-    </div>
   );
 }
 
@@ -185,7 +275,11 @@ function Marquee({ items }: { items: string[] }) {
 function Manifesto({ t }: { t: Copy }) {
   const words = t.manifesto.text.split(" ");
   const [lit, setLit] = useState(words.length);
-  const ref = useScrollVar<HTMLElement>({ start: 0.85, end: 0.55, onProgress: (p) => setLit(Math.round(p * words.length)) });
+  const ref = useScrollVar<HTMLElement>({
+    start: 0.85,
+    end: 0.55,
+    onProgress: (p) => setLit(Math.round(p * words.length)),
+  });
   return (
     <section className="x-section x-manifesto" ref={ref}>
       <div className="x-container">
@@ -205,11 +299,20 @@ function Manifesto({ t }: { t: Copy }) {
 /* ───────────────────────── The system: giant word + stacked sticky cards ───────────────────────── */
 function SystemPillars({ t }: { t: Copy }) {
   const [stretch, setStretch] = useState(1);
-  const ref = useScrollVar<HTMLDivElement>({ start: 1, end: 0.6, onProgress: (p) => setStretch(p) });
+  const ref = useScrollVar<HTMLDivElement>({
+    start: 1,
+    end: 0.6,
+    onProgress: (p) => setStretch(p),
+  });
   // Arabic stretches with kashida (tatweel), the way a calligrapher widens a word; English widens its tracking.
   const word =
-    t.lang === "ar" ? t.system.stretch[0] + "ـ".repeat(Math.round(stretch * 6)) + t.system.stretch[1] : t.system.word;
-  const total = t.lang === "ar" ? arDigits(t.system.pillars.length).padStart(2, "٠") : String(t.system.pillars.length).padStart(2, "0");
+    t.lang === "ar"
+      ? t.system.stretch[0] + "ـ".repeat(Math.round(stretch * 6)) + t.system.stretch[1]
+      : t.system.word;
+  const total =
+    t.lang === "ar"
+      ? arDigits(t.system.pillars.length).padStart(2, "٠")
+      : String(t.system.pillars.length).padStart(2, "0");
   return (
     <section className="x-section x-system" id="system">
       <div className="x-container">
@@ -257,8 +360,18 @@ function Twin({ t }: { t: Copy }) {
   return (
     <section className="x-twin" id="twin" ref={ref}>
       <div className="x-twin-stage">
-        <img className="x-twin-img" src="/photos/resort-twin.webp" alt={t.alt.twin} loading="lazy" />
-        <svg className="x-twin-fx" viewBox="0 0 2400 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <img
+          className="x-twin-img"
+          src="/photos/resort-twin.webp"
+          alt={t.alt.twin}
+          loading="lazy"
+        />
+        <svg
+          className="x-twin-fx"
+          viewBox="0 0 2400 1000"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
           <g className="x-fences">
             <ellipse cx="1200" cy="420" rx="300" ry="78" />
             <rect x="960" y="225" width="480" height="135" rx="40" />
@@ -275,10 +388,8 @@ function Twin({ t }: { t: Copy }) {
         <div className="x-twin-veil" aria-hidden="true" />
       </div>
       <div className="x-container x-twin-copy">
-        <p className="x-eyebrow">{t.twin.eyebrow}</p>
         <h2 className="x-giant x-giant-light">
-          <span>{t.twin.title1}</span>{" "}
-          <span className="x-outline">{t.twin.title2}</span>
+          <span>{t.twin.title1}</span> <span className="x-outline">{t.twin.title2}</span>
         </h2>
         <p className="x-lead">{t.twin.lead}</p>
         <ul className="x-hud" aria-label={t.twin.showcase}>
@@ -289,12 +400,49 @@ function Twin({ t }: { t: Copy }) {
             </li>
           ))}
         </ul>
-        <ul className="x-twin-tags" aria-hidden="true">
-          {t.twin.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
         <p className="x-caption">{t.twin.showcase}</p>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────────────── Built for Gulf resorts: the reasons, with the team photo ───────────────────────── */
+const REASON_ICON: Record<Reason["icon"], typeof MapIcon> = {
+  spread: MapIcon,
+  people: Users,
+  heat: SunMedium,
+  heritage: Landmark,
+};
+
+function Gulf({ t }: { t: Copy }) {
+  return (
+    <section className="x-section x-gulf" id="gulf">
+      <div className="x-container x-gulf-grid">
+        <div className="x-gulf-copy">
+          <h2 className="x-giant">
+            <span>{t.gulf.title1}</span> <mark className="x-highlight">{t.gulf.title2}</mark>
+          </h2>
+          <p className="x-lead">{t.gulf.lead}</p>
+          <Card tone="photo" padding="none" className="x-gulf-photo">
+            <img src="/photos/sys-housekeeper.webp" alt={t.gulf.alt} loading="lazy" />
+          </Card>
+        </div>
+        <ol className="x-reasons">
+          {t.gulf.reasons.map((r) => {
+            const Icon = REASON_ICON[r.icon];
+            return (
+              <li key={r.title}>
+                <Card className="x-reason">
+                  <span className="x-reason-icon" aria-hidden="true">
+                    <Icon />
+                  </span>
+                  <h3 className="x-h3">{r.title}</h3>
+                  <p>{r.text}</p>
+                </Card>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
@@ -359,10 +507,14 @@ function Products({ t }: { t: Copy }) {
       setActive((cur) => (cur === id ? cur : id));
     },
   });
+  const pointer = useRef(false);
   const pick = (id: string) => {
     setActive(id);
     const el = ref.current;
-    if (!el || reduce) return;
+    const byPointer = pointer.current;
+    pointer.current = false;
+    // Only a click or tap moves the page; arrow keys just switch the panel.
+    if (!el || reduce || !byPointer) return;
     const i = tabs.findIndex((tab) => tab.id === id);
     const top = el.getBoundingClientRect().top + window.scrollY;
     const travel = el.offsetHeight - window.innerHeight;
@@ -374,7 +526,6 @@ function Products({ t }: { t: Copy }) {
         <div className="x-container x-products-inner">
           <div className="x-products-top">
             <div className="x-head">
-              <p className="x-eyebrow">{t.products.eyebrow}</p>
               <h2 className="x-h1">{t.products.title}</h2>
             </div>
             <p className="x-lead x-products-lead">{t.products.lead}</p>
@@ -382,7 +533,7 @@ function Products({ t }: { t: Copy }) {
           </div>
           <Tabs value={active} onValueChange={pick} dir={t.dir} className="x-tabs">
             <div className="x-tabs-bar">
-              <TabsList className="x-tabs-list">
+              <TabsList className="x-tabs-list" onPointerDown={() => (pointer.current = true)}>
                 {tabs.map((tab) => (
                   <TabsTrigger key={tab.id} value={tab.id} className="x-tabs-trigger">
                     {tab.label}
@@ -434,10 +585,8 @@ function YourName({ t }: { t: Copy }) {
     <section className="x-section x-name" id="your-name">
       <div className="x-container x-name-grid">
         <div className="x-name-copy">
-          <p className="x-eyebrow">{t.brand.eyebrow}</p>
           <h2 className="x-giant">
-            <span>{t.brand.title1}</span>{" "}
-            <span className="x-outline-dark">{t.brand.title2}</span>
+            <span>{t.brand.title1}</span> <span className="x-outline-dark">{t.brand.title2}</span>
           </h2>
           <p className="x-lead">{t.brand.lead}</p>
           <TextField
@@ -498,7 +647,6 @@ function Journey({ t }: { t: Copy }) {
     <section className="x-section x-journey">
       <div className="x-container">
         <div className="x-head">
-          <p className="x-eyebrow">{t.journey.eyebrow}</p>
           <h2 className="x-h1">{t.journey.title}</h2>
         </div>
         <ol className="x-steps" ref={ref}>
@@ -521,7 +669,6 @@ function Faq({ t }: { t: Copy }) {
     <section className="x-section x-faq" id="faq">
       <div className="x-container x-faq-grid">
         <div className="x-head">
-          <p className="x-eyebrow">{t.faq.eyebrow}</p>
           <h2 className="x-h1">{t.faq.title}</h2>
         </div>
         <Accordion type="single" collapsible className="x-accordion" dir={t.dir}>
@@ -539,17 +686,30 @@ function Faq({ t }: { t: Copy }) {
 
 /* ───────────────────────── Contact ───────────────────────── */
 function Contact({ t }: { t: Copy }) {
-  const [sent, setSent] = useState(false);
+  const [errors, setErrors] = useState<Partial<Record<"name" | "hotel" | "email", string>>>({});
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
+    const val = (k: string) => String(data.get(k) ?? "").trim();
+    const next: Partial<Record<"name" | "hotel" | "email", string>> = {};
+    if (!val("name")) next.name = t.contact.errRequired;
+    if (!val("hotel")) next.hotel = t.contact.errRequired;
+    if (!val("email")) next.email = t.contact.errRequired;
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("email"))) next.email = t.contact.errEmail;
+    setErrors(next);
+    const first = (["name", "hotel", "email"] as const).find((k) => next[k]);
+    if (first) {
+      document.getElementById(first)?.focus();
+      return;
+    }
     if (CONTACT_EMAIL) {
-      const body = ["name", "hotel", "email", "phone", "message"].map((k) => `${k}: ${data.get(k) ?? ""}`).join("\n");
+      const body = ["name", "hotel", "email", "phone", "message"]
+        .map((k) => `${k}: ${val(k)}`)
+        .join("\n");
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Riwaq demo request")}&body=${encodeURIComponent(body)}`;
     } else {
       toast(t.contact.notConnected);
     }
-    setSent(true);
   }
   return (
     <section className="x-contact" id="contact">
@@ -557,24 +717,50 @@ function Contact({ t }: { t: Copy }) {
       <div className="x-contact-veil" aria-hidden="true" />
       <div className="x-container x-contact-grid">
         <div className="x-contact-copy">
-          <p className="x-eyebrow">{t.contact.eyebrow}</p>
           <h2 className="x-giant x-giant-light">{t.contact.title}</h2>
           <p className="x-lead">{t.contact.lead}</p>
         </div>
         <Card padding="lg" className="x-contact-card">
-          <form className="x-form" onSubmit={submit}>
+          <form className="x-form" onSubmit={submit} noValidate>
             <div className="x-form-row">
-              <TextField id="name" label={t.contact.name} required autoComplete="name" />
-              <TextField id="hotel" label={t.contact.hotel} required autoComplete="organization" />
+              <TextField
+                id="name"
+                label={t.contact.name}
+                required
+                autoComplete="name"
+                error={errors.name}
+              />
+              <TextField
+                id="hotel"
+                label={t.contact.hotel}
+                required
+                autoComplete="organization"
+                error={errors.hotel}
+              />
             </div>
             <div className="x-form-row">
-              <TextField id="email" type="email" label={t.contact.email} required autoComplete="email" dir="ltr" />
-              <TextField id="phone" type="tel" label={t.contact.phone} autoComplete="tel" dir="ltr" />
+              <TextField
+                id="email"
+                type="email"
+                label={t.contact.email}
+                required
+                autoComplete="email"
+                dir="ltr"
+                error={errors.email}
+              />
+              <TextField
+                id="phone"
+                type="tel"
+                label={t.contact.phone}
+                autoComplete="tel"
+                dir="ltr"
+              />
             </div>
             <TextAreaField id="message" label={t.contact.message} />
-            <Button type="submit" size="lg" className="btn-pill" disabled={sent}>
-              {sent ? t.contact.sent : t.contact.submit}
+            <Button type="submit" size="lg" className="btn-pill">
+              {t.contact.submit}
             </Button>
+            <p className="x-form-privacy">{t.contact.privacy}</p>
           </form>
         </Card>
       </div>
@@ -586,7 +772,12 @@ function Contact({ t }: { t: Copy }) {
 function Footer({ t }: { t: Copy }) {
   return (
     <footer className="x-footer">
-      <svg className="x-footer-edge" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
+      <svg
+        className="x-footer-edge"
+        viewBox="0 0 1440 40"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
         <path d="M0 40V22l60-10 80 14 90-18 70 12 110-16 80 14 100-12 90 16 70-14 110 12 80-16 100 14 90-10 80 12 100-14 60 10V40Z" />
       </svg>
       <div className="x-container">
@@ -601,6 +792,7 @@ function Footer({ t }: { t: Copy }) {
         <p className="x-footer-word" aria-hidden="true">
           {t.lang === "ar" ? "رِواق" : "RIWAQ"}
         </p>
+        <p className="x-footer-whitelabel">{t.footer.whiteLabel}</p>
         <div className="x-footer-bottom">
           <span>
             © {new Date().getFullYear()} {t.footer.rights}

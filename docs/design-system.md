@@ -14,6 +14,8 @@ Same rules as the Riwaq product repos (PD-10 one component per job, PD-11 one se
 | `--signal` | Only for live / IoT things: geofences, wristbands, live dots |
 
 ## Type
+- Line height: Arabic display and headings use 1.45 (hero 1.5) because dots, hamzas and descenders collide at tight leading; English display 1.0–1.04. `text-wrap: pretty` on text, `balance` on headings.
+- `--header-h` (72px) is the header token; sticky things sit under it.
 Unbounded (`--font-display`) for display English; Alexandria, or Thmanyah Serif Display when installed (`--font-display-ar`), for display Arabic; Readex Pro (`--font-sans`) for all text in both languages. Arabic never uses outlined (stroked) text. Sizes: `--fs-*` plus `.x-giant` / `.x-h1` / `.x-h2` clamps in `src/styles.css`.
 
 ## Motion
@@ -32,6 +34,8 @@ Scroll-linked through `useScrollVar` (writes `--p` 0→1 on the element) and `us
 | Page sections | `src/components/site/landing.tsx` (`x-*` classes); copy in `copy.ts` |
 | Tabs | `Tabs` (`src/components/ui/tabs.tsx`); the Products section drives it from scroll (`.x-products.is-pinned`, sticky stage, `--p` progress line) |
 | FAQ | `Accordion` (`src/components/ui/accordion.tsx`) |
-| Text input | `TextField` (`src/components/site/fields.tsx`, `.ds-input`) |
+| Text input | `TextField` (`src/components/site/fields.tsx`, `.ds-input`); `error` shows inline `.ds-field-error` text in the page's language (forms use `noValidate`) |
 | Multi-line input | `TextAreaField` (same file) |
 | Toast | `sonner` `Toaster` in `__root.tsx` |
+| Header | Floating glass pill bar (`.x-header-bar`); links in one pill track, the section in view gets the ink pill (`aria-current`). Under 1100px a menu button opens a `Sheet` (`src/components/ui/sheet.tsx`, `.x-menu`) |
+| Reasons list | `Card` per reason with a round ink icon (`.x-reason`), used by "Built for Gulf resorts" |

@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-08 · Shorter page, Gulf section, modern header, phone menu, Arabic line spacing · @abdulsalahuddin94-dev
+- **What:**
+  - Shorter page: the marquee is gone, "The system" has 4 cards instead of 6 (team and AI merged; guests live in the Screens section), the small eyebrows above most headings are gone, and the products pin is 200svh instead of 300.
+  - Hero: actions now sit right under the lead. Outcome chips ("Know where every housekeeper is", …) replace the jargon. A 3D-twin card in the first screen links to the twin. The wristband stands at the end of the lines in Arabic too, so it no longer covers «منتجعك». The decorative grid and the pulsing dot are gone.
+  - New section "Built for Gulf resorts" with four reasons, all backed by the products: spread-out resorts (geofencing + twin), multinational teams (photo + PIN, picture-first, English + Hindi), heat (Ai Autopilot counts walking time between rooms), heritage (items flagged for specialist approval).
+  - Header: a floating glass pill bar that marks the section you're in. Under 1100px a menu button opens a sheet with numbered links, the demo button and the language switch.
+  - Arabic line spacing: headings, the hero and the pillar titles were touching top to bottom. They now use 1.45–1.5. English display type was loosened slightly.
+  - Twin: less zoom, so the image is sharper. The title is solid cyan instead of outlined. The meaningless floating tags are gone. The HUD says "Simulated showcase".
+  - FAQ: 4 more answers (time to go live, who supplies the hardware, what the property needs, staff location and data). Prices are deliberately not mentioned.
+  - Form: inline errors in the page's language, no false "Request noted", and a privacy line. Footer: "Riwaq builds it. Your brand runs it."
+  - Tokens and clean-up: `--header-h`, `--font-mono`, the duplicate base layer merged, `text-wrap: pretty/balance`, darker placeholder, manifesto floor at 45%.
+- **Why:** Abdul chose "all of it, plus shortening the page" after the impeccable critique. He also asked for no prices (B2B buyers get them on contact), a logical reason why the service is for Gulf hotels, a more modern nav, a proper phone version, and fixed Arabic line spacing.
+- **Decisions:** No price or cost wording anywhere (Abdul). Gulf reasons only claim what the product does today; gender-matched SOS routing is not claimed because it isn't built. impeccable detect went from 13/21/10/11 findings (EN desktop/phone, AR desktop/phone) to 3/3/0/0. The two left are the hero eyebrow pattern and manifesto words before they light up.
+- **Still open:** the demo form needs an inbox (email or WhatsApp) from Abdul.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Quick fixes from the first impeccable critique · @abdulsalahuddin94-dev
 - **What:** Headline parts now have spaces between them, so screen readers read "resort without", not "resortwithout". The manifesto's unlit words were 14% ink and are now 35%. The pillar number and kicker are white on the photo, since orange gave only 2.5:1. The Arabic white-label line uses a new `--orange-deep` token for 3:1 contrast. The language switch says «عربي» instead of a lone «ع». The Arabic products section notes that the screens are shown in English (`products.screensNote`).
 - **Why:** Findings F5, F10, F15 and F20 plus contrast findings from the impeccable critique (Abdul asked for improvement suggestions).
