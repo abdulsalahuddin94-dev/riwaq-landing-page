@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-08 · Wristband 3D model added · @abdulsalahuddin94-dev
+- **What:** `public/models/riwaq-band.glb`, the staff wristband rebuilt in Blender from `docs/references/band-reference.png`, so the hero's `Band3D` now shows the live model instead of the clip. Preview renders: `docs/references/band-blender-front.png` and `band-blender-back.png`.
+- **Model:** real scale in metres, Y up, module facing +Z, origin at the loop centre. 18.4k triangles, Draco-compressed, 187 KB. Materials: `Strap`, `Module_Metal` (spun-aluminium texture baked to 1024 px JPEG), `Module_Rim`, `NFC_Icon`, `Sensor_Back`, `Sensor_Window`, `Strap_Hole`. Principled BSDF only; no text or logos.
+- **Why:** Abdul asked for a model that matches the reference band, with auto-spin and drag to rotate on the site.
+- **Decisions:** The sensor pod sits on the inside behind the module, as in the reference photos. The keeper, buckle and strap holes are on the opposite side. Holes are dark inset plugs, not cut-outs, so the smooth strap has no shading artifacts. The source `.blend` and build scripts are kept outside the repo in `Riwaq-3D/wristband/`.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Interactive 3D wristband in the hero · @abdulsalahuddin94-dev
 - **What:** The hero wristband can now be a real 3D model (`public/models/riwaq-band.glb`, rebuilt in Blender with the same materials and colours as the band video). It spins on its own, leans toward the mouse, and can be dragged to turn it (with a little inertia). `src/components/site/band-3d.tsx` loads three.js only when the model exists, so the page stays light, and shows the band video until the model is ready.
 - **Why:** Abdul wants the band to spin and react to the mouse.
