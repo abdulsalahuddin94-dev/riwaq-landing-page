@@ -333,6 +333,52 @@ textarea.ds-input { padding: var(--space-1) var(--space-2); min-height: 96px; }
 
 }
 
+/* ── The manager's desktop: pinned while scroll walks the six sidebar pages ── */
+.x-desk { background: var(--paper); }
+.x-desk.is-pinned { height: 420svh; padding-block: 0; }
+.x-desk.is-pinned .x-desk-stage { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); display: flex; align-items: center; overflow: hidden; }
+.x-desk-inner { width: 100%; display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.6fr); gap: var(--space-3); align-items: center; }
+.x-desk-copy .x-h1 { font-size: clamp(1.75rem, 3.2vw, 2.9rem); }
+.x-desk-lead { margin: var(--space-2) 0 0; }
+.x-desk-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-half); border-inline-start: 2px solid var(--border); }
+.x-desk-item { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-2); width: 100%; padding: var(--space-1) var(--space-2); margin-inline-start: -2px; border-inline-start: 2px solid transparent; color: var(--muted-foreground); transition: color 300ms, border-color 300ms; }
+.x-desk-item:hover { color: var(--ink); }
+.x-desk-item:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: var(--radius-sm, 6px); }
+.x-desk-item[aria-current] { color: var(--ink); border-inline-start-color: var(--primary); }
+.x-desk-no { font-size: var(--fs-caption); font-variant-numeric: tabular-nums; padding-top: 0.2em; }
+.x-desk-name { font-weight: 700; font-size: clamp(1rem, 1.3vw, 1.2rem); display: flex; align-items: baseline; gap: var(--space-1); flex-wrap: wrap; }
+.x-desk-name small { font-weight: 500; font-size: var(--fs-eyebrow); color: var(--muted-foreground); }
+.x-desk-text { grid-column: 2; display: block; overflow: hidden; line-height: 1.5; color: var(--ink); opacity: 0; max-height: 0; transition: max-height 450ms cubic-bezier(.2,.8,.2,1), opacity 300ms, margin 300ms; }
+.x-desk-item[aria-current] .x-desk-text { max-height: 8em; opacity: 0.78; margin-top: var(--space-half); }
+.x-desk-media { min-width: 0; }
+.x-desk-window { max-width: calc((100svh - var(--header-h) - 120px) * 1.6); margin-inline: auto; }
+.x-desk-bar { position: relative; display: flex; align-items: center; gap: var(--space-half); padding: var(--space-1) var(--space-2); background: var(--muted); border-bottom: 1px solid var(--border); direction: ltr; }
+.x-desk-bar i { width: 10px; height: 10px; border-radius: var(--radius-pill); background: var(--border); flex: none; }
+.x-desk-bar i:nth-child(1) { background: oklch(0.7 0.17 25); } .x-desk-bar i:nth-child(2) { background: oklch(0.82 0.15 85); } .x-desk-bar i:nth-child(3) { background: oklch(0.75 0.15 150); }
+.x-desk-bar span { position: absolute; inset-inline: 0; text-align: center; font-size: var(--fs-eyebrow); font-weight: 600; color: var(--muted-foreground); pointer-events: none; }
+.x-desk-screen { position: relative; aspect-ratio: 2000 / 1250; overflow: hidden; direction: ltr; background: oklch(0.97 0.004 250); }
+.x-desk-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: 0; transform: scale(1.015); transition: opacity 500ms ease, transform 700ms cubic-bezier(.2,.8,.2,1); }
+.x-desk-shot.is-on { opacity: 1; transform: none; }
+/* a live ring on the sidebar item of the page being shown (positions match the 2000×1250 captures) */
+.x-desk-ring { position: absolute; left: 0.85%; width: 17.15%; height: 5.9%; top: 15.05%; border-radius: 1.2vw; border: 2px solid var(--signal); transition: top 500ms cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+.x-desk-ring[data-i="1"] { top: 21.75%; } .x-desk-ring[data-i="2"] { top: 28.4%; } .x-desk-ring[data-i="3"] { top: 35.1%; } .x-desk-ring[data-i="4"] { top: 41.75%; } .x-desk-ring[data-i="5"] { top: 48.4%; }
+@media (prefers-reduced-motion: no-preference) { .x-desk-ring { animation: x-pulse 1.8s ease-out infinite; } }
+@media (prefers-reduced-motion: reduce) { .x-desk-shot, .x-desk-ring, .x-desk-text, .x-desk-item { transition: none; } }
+.x-desk-caption { display: none; }
+@media (max-height: 820px) { .x-desk.is-pinned .x-desk-lead { display: none; } .x-desk-list { margin-top: var(--space-2); } }
+@media (max-width: 899px) {
+  .x-desk-inner { grid-template-columns: 1fr; gap: var(--space-2); }
+  .x-desk.is-pinned .x-desk-lead { display: none; }
+  .x-desk-list { display: flex; flex-wrap: wrap; gap: var(--space-half); border: 0; margin-top: var(--space-2); }
+  .x-desk-item { display: inline-flex; width: auto; margin: 0; padding: var(--space-half) var(--space-1); border: 1px solid var(--border); border-radius: var(--radius-pill); }
+  .x-desk-item[aria-current] { background: var(--ink); color: oklch(1 0 0); border-color: var(--ink); }
+  .x-desk-no, .x-desk-text, .x-desk-name small { display: none; }
+  .x-desk-name { font-size: var(--fs-caption); }
+  .x-desk-window { max-width: none; }
+  .x-desk-caption { display: block; margin: var(--space-2) 0 0; line-height: 1.5; min-height: 4.5em; }
+  .x-desk-caption strong { display: block; }
+}
+
 /* ── Manifesto ── */
 .x-manifesto { padding-block: calc(var(--space-section) * 1.5); }
 .x-manifesto-text { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.75rem, 4.2vw, 3.5rem); line-height: 1.18; letter-spacing: -0.03em; max-width: 44ch; }

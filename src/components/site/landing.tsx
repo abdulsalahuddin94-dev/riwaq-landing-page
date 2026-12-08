@@ -26,7 +26,7 @@ import { Card } from "@/components/ui/card";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
-import { COPY, type Copy, type Lang, type Reason } from "./copy";
+import { COPY, type Copy, type DeskPage, type Lang, type Reason } from "./copy";
 import { TextAreaField, TextField } from "./fields";
 import { useInView, useReducedMotion, useScrollVar } from "./motion";
 import { Band3D } from "./band-3d";
@@ -55,6 +55,7 @@ export function Landing({ lang }: { lang: Lang }) {
         <Gulf t={t} />
         <Paperless t={t} />
         <Products t={t} />
+        <Desk t={t} />
         <YourName t={t} />
         <Journey t={t} />
         <Faq t={t} />
@@ -541,6 +542,103 @@ function Products({ t }: { t: Copy }) {
               </TabsContent>
             ))}
           </Tabs>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────────────── The manager's desktop: the section pins and scroll walks the sidebar pages ───────────────────────── */
+const DESK_SHOT: Record<DeskPage, string> = {
+  board: "/screens/dashboard-live-board.webp",
+  "front-desk": "/screens/dashboard-front-desk.webp",
+  assign: "/screens/dashboard-assignments.webp",
+  team: "/screens/dashboard-team.webp",
+  reports: "/screens/dashboard-reports.webp",
+  users: "/screens/dashboard-users.webp",
+};
+
+function Desk({ t }: { t: Copy }) {
+  const pages = t.desk.pages;
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const ref = useScrollVar<HTMLElement>({
+    start: 0,
+    end: 1,
+    rest: 0,
+    onProgress: (p) => {
+      const i = Math.min(pages.length - 1, Math.floor(p * pages.length));
+      setActive((cur) => (cur === i ? cur : i));
+    },
+  });
+  // A click scrolls to that page's slice of the pinned section (or just switches when motion is reduced).
+  const pick = (i: number) => {
+    setActive(i);
+    const el = ref.current;
+    if (!el || reduce) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const travel = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + travel * ((i + 0.5) / pages.length), behavior: "smooth" });
+  };
+  const current = pages[active]!;
+  return (
+    <section ref={ref} className={cn("x-section x-desk", !reduce && "is-pinned")} id="desktop">
+      <div className="x-desk-stage">
+        <div className="x-container x-desk-inner">
+          <div className="x-desk-copy">
+            <p className="x-eyebrow">{t.desk.eyebrow}</p>
+            <h2 className="x-h1">{t.desk.title}</h2>
+            <p className="x-lead x-desk-lead">{t.desk.lead}</p>
+            <ol className="x-desk-list">
+              {pages.map((pg, i) => (
+                <li key={pg.id}>
+                  <button
+                    type="button"
+                    className="x-desk-item"
+                    aria-current={i === active ? "step" : undefined}
+                    onClick={() => pick(i)}
+                  >
+                    <span className="x-desk-no" aria-hidden="true">
+                      {t.lang === "ar" ? arDigits(i + 1) : String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="x-desk-name">
+                      {pg.label}
+                      {pg.label !== pg.app && <small lang="en">{pg.app}</small>}
+                    </span>
+                    <span className="x-desk-text">{pg.text}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="x-desk-media">
+            <Card tone="media" padding="none" className="x-desk-window">
+              <div className="x-desk-bar" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <span lang="en">{t.desk.window}</span>
+              </div>
+              <div className="x-desk-screen">
+                {pages.map((pg, i) => (
+                  <img
+                    key={pg.id}
+                    className={cn("x-desk-shot", i === active && "is-on")}
+                    src={DESK_SHOT[pg.id]}
+                    alt={i === active ? t.desk.shotAlt.replace("{page}", pg.label) : ""}
+                    aria-hidden={i === active ? undefined : true}
+                    loading="lazy"
+                    width={2000}
+                    height={1250}
+                  />
+                ))}
+                <span className="x-desk-ring" data-i={active} aria-hidden="true" />
+              </div>
+            </Card>
+            <p className="x-desk-caption" aria-live="polite">
+              <strong>{current.label}</strong> {current.text}
+            </p>
+          </div>
         </div>
       </div>
     </section>

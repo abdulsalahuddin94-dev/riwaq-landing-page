@@ -12,6 +12,7 @@ export type Pillar = { no: string; kicker: string; title: string; text: string; 
 export type Swap = { from: string; to: string };
 export type Step = { title: string; text: string };
 export type QA = { q: string; a: string };
+export type DeskPage = "board" | "front-desk" | "assign" | "team" | "reports" | "users";
 export type Reason = { icon: "spread" | "people" | "heat" | "heritage"; title: string; text: string };
 
 export interface Copy {
@@ -30,6 +31,15 @@ export interface Copy {
     title: string;
     lead: string;
     tabs: { id: string; label: string; title: string; text: string }[];
+  };
+  desk: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    window: string;
+    /** Alt text of each screenshot; {page} is the page name. */
+    shotAlt: string;
+    pages: { id: DeskPage; app: string; label: string; text: string }[];
   };
   brand: {
     title1: string;
@@ -211,6 +221,21 @@ const en: Copy = {
         title: "Scan, ask, done",
         text: "Housekeeping, something not working, front desk or emergency, in a few taps.",
       },
+    ],
+  },
+  desk: {
+    eyebrow: "The manager's desktop",
+    title: "One desk runs the whole resort.",
+    lead: "Six pages in the sidebar, open on any office computer. Scroll through them.",
+    window: "Marsa Dhahab · Operations",
+    shotAlt: "The {page} page of the manager dashboard, Marsa Dhahab showcase",
+    pages: [
+      { id: "board", app: "Live Board", label: "Live Board", text: "Every room's status, live. An Ai morning briefing, the readiness ring, and rooms by wing or on the 3D map." },
+      { id: "front-desk", app: "Front Desk", label: "Front Desk", text: "Book, change and check guests in and out on one calendar. Drag a booking onto a room; arrivals, departures and occupancy at a glance." },
+      { id: "assign", app: "Assignments", label: "Assignments", text: "Ai Autopilot balances rooms across housekeepers by workload and moves a room when someone falls behind. Drag to change it; lists update on their phones." },
+      { id: "team", app: "Team Progress", label: "Team Progress", text: "Each housekeeper's day, live from the wristband: where they are, rooms done, Ai Vision scores and the signals that need you." },
+      { id: "reports", app: "Reports", label: "Reports", text: "Ready rooms, clean times, rooms per hour and what guests asked for, against yesterday at the same time. Print or save as PDF." },
+      { id: "users", app: "Users", label: "Users", text: "Create accounts for the staff app and the dashboard. New people appear on the staff app sign-in straight away." },
     ],
   },
   brand: {
@@ -446,6 +471,21 @@ const ar: Copy = {
       { id: "dashboard", label: "لوحة المدير", title: "المنتجع كله، لحظياً", text: "جاهزية الغرف، الأجنحة أو الخريطة ثلاثية الأبعاد، تقويم الاستقبال، التوزيع، الفريق والتقارير." },
       { id: "app", label: "تطبيق النظافة", title: "الوردية في يد واحدة", text: "اقتران السوار، الغرف بالترتيب، فحص بالصور، طلبات الضيوف واستغاثة صامتة." },
       { id: "guest", label: "صفحة الضيف", title: "امسح، اطلب، انتهى", text: "النظافة، عطل في الغرفة، الاستقبال أو الطوارئ، بلمسات قليلة." },
+    ],
+  },
+  desk: {
+    eyebrow: "شاشة المدير على الكمبيوتر",
+    title: "مكتب واحد يدير المنتجع كله.",
+    lead: "ست صفحات في القائمة الجانبية، تفتح على أي كمبيوتر في المكتب. مرّر لتراها.",
+    window: "Marsa Dhahab · Operations",
+    shotAlt: "صفحة {page} في لوحة المدير، فندق العرض مرسى ذهب",
+    pages: [
+      { id: "board", app: "Live Board", label: "لوحة التشغيل", text: "حالة كل غرفة لحظة بلحظة: ملخّص الصباح من Ai، ونسبة الجاهزية، والغرف حسب الجناح أو على الخريطة ثلاثية الأبعاد." },
+      { id: "front-desk", app: "Front Desk", label: "الاستقبال", text: "احجز وعدّل وسجّل دخول الضيوف وخروجهم على تقويم واحد. اسحب الحجز إلى غرفة، والوصول والمغادرة والإشغال أمامك." },
+      { id: "assign", app: "Assignments", label: "توزيع الغرف", text: "‏Ai Autopilot يوزّع الغرف على عاملات النظافة حسب الحِمل، وينقل غرفة إذا تأخرت إحداهن. اسحب لتغيّر، والقوائم تتحدّث على هواتفهن." },
+      { id: "team", app: "Team Progress", label: "تقدّم الفريق", text: "يوم كل عاملة نظافة لحظياً من السوار: أين هي، وكم غرفة أنهت، ودرجات Ai Vision، والتنبيهات التي تحتاجك." },
+      { id: "reports", app: "Reports", label: "التقارير", text: "الغرف الجاهزة ومدة التنظيف والغرف في الساعة وطلبات الضيوف، مقارنةً بالأمس في الوقت نفسه. اطبعها أو احفظها PDF." },
+      { id: "users", app: "Users", label: "المستخدمون", text: "أنشئ حسابات تطبيق الموظفين ولوحة التشغيل. الموظف الجديد يظهر في شاشة الدخول على التطبيق فوراً." },
     ],
   },
   brand: {

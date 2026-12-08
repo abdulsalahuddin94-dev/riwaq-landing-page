@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-08 · New section: the manager's desktop, pinned while scroll walks the sidebar · @abdulsalahuddin94-dev
+- **What:** A new section after Screens, «One desk runs the whole resort» («مكتب واحد يدير المنتجع كله»).
+  - It pins under the header, and scrolling steps through the dashboard's six sidebar pages (Live Board, Front Desk, Assignments, Team Progress, Reports, Users) inside a desktop window.
+  - The list beside the window shows which page is on, with one line on what it does. A cyan live ring moves to that page's item in the screenshot's sidebar. Clicking a page jumps to it.
+  - On phones the list becomes chips with the text under the window.
+  - Under reduced motion it does not pin, and clicking switches pages.
+  - Copy is in English and Arabic.
+- **Screens:** I re-captured the five dashboard pages from the latest riwaq-hotel `main` and added `dashboard-users.webp`. `scripts/capture-screens.cjs` now also captures Users, accepts `CHROME_PATH` and `PYTHON`, and runs Python with `-E` (not `-I`) so a user-installed Pillow is found.
+- **Why:** Abdul asked for a section that shows the desktop app and stops on scroll to show the sidebar pages.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08
 - Arabic «المنظومة»: kashida up to 8, eased (a clipped-bar version broke the letters and was reverted) (Abdul).
 

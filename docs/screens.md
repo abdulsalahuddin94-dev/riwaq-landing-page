@@ -6,14 +6,15 @@ How to refresh: see the header of `scripts/capture-screens.cjs` (run both produc
 
 | File | Captured from | Used in (landing.tsx) |
 |---|---|---|
-| `dashboard-live-board.webp` | riwaq-hotel `/app/board` | Hero, AI (Ask Ai), og:image |
+| `dashboard-live-board.webp` | riwaq-hotel `/app/board` | Hero, AI (Ask Ai), Desktop, og:image |
 | `dashboard-3d-map.webp` | riwaq-hotel `/app/board` → Map | (spare) |
 | `dashboard-3d-map-wing.webp` | riwaq-hotel `/app/board` → Map → Lagoon Wing | Live Board |
 | `dashboard-room-drawer.webp` | riwaq-hotel `/app/board` → room 105 | White label |
-| `dashboard-front-desk.webp` | riwaq-hotel `/app/front-desk` | Products, Front Desk |
-| `dashboard-assignments.webp` | riwaq-hotel `/app/assign` | AI (Ai Autopilot) |
-| `dashboard-team.webp` | riwaq-hotel `/app/team` | Team & reports |
-| `dashboard-reports.webp` | riwaq-hotel `/app/reports` | Team & reports |
+| `dashboard-front-desk.webp` | riwaq-hotel `/app/front-desk` | Products, Front Desk, Desktop |
+| `dashboard-assignments.webp` | riwaq-hotel `/app/assign` | AI (Ai Autopilot), Desktop |
+| `dashboard-team.webp` | riwaq-hotel `/app/team` | Team & reports, Desktop |
+| `dashboard-reports.webp` | riwaq-hotel `/app/reports` | Team & reports, Desktop |
+| `dashboard-users.webp` | riwaq-hotel `/app/users` | Desktop |
 | `app-rooms.webp` | hotel-hearth-ops `/housekeeper` (Rooms tab) | Hero phone |
 | `app-wristband-pairing.webp` | hotel-hearth-ops sign-in → band paired | Wristbands & safety |
 | `app-guest-requests.webp` | hotel-hearth-ops Requests tab | Guest requests |
@@ -21,6 +22,8 @@ How to refresh: see the header of `scripts/capture-screens.cjs` (run both produc
 | `app-room-ai-inspection.webp` | hotel-hearth-ops room 316 | Products, AI (Ai Vision) |
 | `guest-room-page.webp` | hotel-hearth-ops `/guest/r105` | Products, Guest requests |
 | `guest-items.webp` | hotel-hearth-ops `/guest/r105` → Housekeeping | Guest requests |
+
+The **Desktop** section (`Desk` in landing.tsx) shows the six sidebar pages in a pinned window, in sidebar order. Its live ring sits on the sidebar item of each capture, so the positions in `.x-desk-ring` (styles.css) assume the 1440×900 captures above. If the dashboard sidebar gains, loses or reorders a page, update `t.desk.pages`, `DESK_SHOT` and the ring positions together.
 
 ## Claims to keep in step with the products
 - Housekeeper app languages (today: English + Hindi).

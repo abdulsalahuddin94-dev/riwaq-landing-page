@@ -5,7 +5,7 @@
  * 2. Run the staff app + guest page (EmG38/hotel-hearth-ops):   bunx vite dev --host 127.0.0.1 --port 5174
  * 3. From this repo:  node scripts/capture-screens.cjs   (needs Playwright + Chromium, and python3 with Pillow)
  *
- * Optional env: DASHBOARD_URL, STAFF_URL, LOGO_PNG (served for Lovable-hosted logo assets that
+ * Optional env: DASHBOARD_URL, STAFF_URL, CHROME_PATH (a Chromium to use instead of Playwright's own), LOGO_PNG (served for Lovable-hosted logo assets that
  * don't load outside Lovable), ONLY=name1,name2 to refresh some screens.
  * See docs/screens.md for which screen shows what and where it is used on the page.
  */
@@ -36,12 +36,12 @@ if kind == "phone":
 else:
     i = i.convert("RGB"); i.thumbnail((2000, 2000)); i.save(dst, quality=82)
 `;
-  execFileSync("python3", ["-I", "-c", py, src, path.join(OUT, name + ".webp"), kind]);
+  execFileSync(process.env.PYTHON || "python3", ["-E", "-c", py, src, path.join(OUT, name + ".webp"), kind]);
   console.log("saved", name);
 }
 
 (async () => {
-  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 
   // ── Dashboard (1440×900 @2x) ──
   const d = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
@@ -55,7 +55,7 @@ else:
     await d.locator('button:has-text("105")').first().click(); await d.waitForTimeout(2000);
     await shoot("dashboard-room-drawer");
   }
-  for (const [route, name] of [["front-desk", "dashboard-front-desk"], ["assign", "dashboard-assignments"], ["team", "dashboard-team"], ["reports", "dashboard-reports"]]) {
+  for (const [route, name] of [["front-desk", "dashboard-front-desk"], ["assign", "dashboard-assignments"], ["team", "dashboard-team"], ["reports", "dashboard-reports"], ["users", "dashboard-users"]]) {
     if (want(name)) { await go("/app/" + route); await shoot(name); }
   }
   if (want("dashboard-3d-map") || want("dashboard-3d-map-wing")) {
