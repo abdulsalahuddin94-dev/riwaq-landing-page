@@ -122,7 +122,7 @@ const en: Copy = {
         title: "Hardware that knows the shift",
         text: "Shared wristbands wait at the staff entrance and pair to a person when they sign in. Sensors tell you when a guest is in the room and what left the minibar.",
         points: ["Wristbands paired per shift", "Room presence sensors", "Minibar sensors post to the bill"],
-        photo: "/photos/najdi-walk.webp",
+        photo: "/photos/sys-wristband-dock.webp",
       },
       {
         no: "02",
@@ -130,7 +130,7 @@ const en: Copy = {
         title: "Every zone. Every person. Live.",
         text: "Wings, rooms and back-of-house are fenced. The system knows who is where, who is heading to which room, and where help is needed.",
         points: ["Live location by wing and room", "Silent SOS with exact location", "Guest emergency to security only"],
-        photo: "/photos/fort-tower.webp",
+        photo: "/photos/sys-geofence.webp",
       },
       {
         no: "03",
@@ -138,7 +138,7 @@ const en: Copy = {
         title: "We rebuild your resort in 3D",
         text: "Our team models your buildings, pools and paths. Your Live Board runs on that twin, so status sits on the real place, not on a list.",
         points: ["Modelled from your real site", "Fly to any wing or room", "Rooms light up with live status"],
-        photo: "/photos/courtyard-dusk.webp",
+        photo: "/photos/sys-digital-twin.webp",
       },
       {
         no: "04",
@@ -146,7 +146,7 @@ const en: Copy = {
         title: "Your team, run by the minute",
         text: "Staff sign in with their photo and a PIN on shared phones. Every room, every minute and every request is tracked, and nobody waits for a printed list.",
         points: ["Photo + PIN on shared phones", "Live progress per housekeeper", "Personal performance, no league tables"],
-        photo: "/photos/palm-garden.webp",
+        photo: "/photos/sys-housekeeper.webp",
       },
       {
         no: "05",
@@ -154,7 +154,7 @@ const en: Copy = {
         title: "AI that does the checking",
         text: "Ai Autopilot shares out the rooms and rebalances the shift. Ai Vision inspects the cleaning from four photos and releases the room. Ask Ai briefs the manager every morning.",
         points: ["Ai Autopilot assignments", "Ai Vision photo inspection", "Ask Ai and the morning briefing"],
-        photo: "/photos/room-heritage.webp",
+        photo: "/photos/sys-ai-vision.webp",
       },
       {
         no: "06",
@@ -162,7 +162,7 @@ const en: Copy = {
         title: "Guests ask. Rooms answer.",
         text: "A QR in every room opens a page in your brand. Towels, a repair or a taxi go straight to the right person, and paid items land on the bill.",
         points: ["No app for guests", "Straight to the housekeeper", "Extras on the folio"],
-        photo: "/photos/royal-terrace.webp",
+        photo: "/photos/sys-guest-qr.webp",
       },
     ],
   },
@@ -359,7 +359,7 @@ const ar: Copy = {
         title: "أجهزة تعرف الوردية",
         text: "أساور مشتركة تنتظر عند مدخل الموظفين وتقترن بصاحبها لحظة تسجيل الدخول. وحساسات تخبرك متى يكون الضيف في غرفته وما الذي خرج من الميني بار.",
         points: ["سوار يقترن مع كل وردية", "حساسات تواجد في الغرف", "حساسات الميني بار تُضاف للفاتورة"],
-        photo: "/photos/najdi-walk.webp",
+        photo: "/photos/sys-wristband-dock.webp",
       },
       {
         no: "٠٢",
@@ -367,7 +367,7 @@ const ar: Copy = {
         title: "كل منطقة. كل شخص. لحظياً.",
         text: "الأجنحة والغرف ومناطق الخدمة محاطة بسياج رقمي. المنظومة تعرف من أين، ومن في طريقه إلى أي غرفة، وأين تُحتاج المساعدة.",
         points: ["الموقع لحظياً حسب الجناح والغرفة", "استغاثة صامتة بالموقع الدقيق", "طوارئ الضيوف للأمن فقط"],
-        photo: "/photos/fort-tower.webp",
+        photo: "/photos/sys-geofence.webp",
       },
       {
         no: "٠٣",
@@ -375,7 +375,7 @@ const ar: Copy = {
         title: "نعيد بناء منتجعك ثلاثي الأبعاد",
         text: "فريقنا يبني نموذجاً لمبانيك ومسابحك وممراتك. لوحة التشغيل تعمل على هذا التوأم، فتظهر الحالة على المكان الحقيقي، لا في قائمة.",
         points: ["مبني من موقعك الحقيقي", "انتقل لأي جناح أو غرفة", "الغرف تضيء بحالتها اللحظية"],
-        photo: "/photos/courtyard-dusk.webp",
+        photo: "/photos/sys-digital-twin.webp",
       },
       {
         no: "٠٤",
@@ -383,7 +383,7 @@ const ar: Copy = {
         title: "فريقك يُدار بالدقيقة",
         text: "يدخل الموظف بصورته ورمز سري على هواتف مشتركة. كل غرفة وكل دقيقة وكل طلب مسجّل، ولا أحد ينتظر قائمة مطبوعة.",
         points: ["صورة ورمز سري على هواتف مشتركة", "تقدّم كل عاملة نظافة لحظياً", "أداء شخصي بلا ترتيب علني"],
-        photo: "/photos/palm-garden.webp",
+        photo: "/photos/sys-housekeeper.webp",
       },
       {
         no: "٠٥",
@@ -391,7 +391,7 @@ const ar: Copy = {
         title: "ذكاء يقوم بالتدقيق عنك",
         text: "‏Ai Autopilot يوزّع الغرف ويوازن الوردية. ‏Ai Vision يفحص التنظيف من أربع صور ويسلّم الغرفة. و‏Ask Ai يقدّم للمدير ملخّص كل صباح.",
         points: ["توزيع الغرف بـ Ai Autopilot", "فحص بالصور بـ Ai Vision", "‏Ask Ai وملخّص الصباح"],
-        photo: "/photos/room-heritage.webp",
+        photo: "/photos/sys-ai-vision.webp",
       },
       {
         no: "٠٦",
@@ -399,7 +399,7 @@ const ar: Copy = {
         title: "الضيف يطلب. الغرفة تستجيب.",
         text: "رمز QR في كل غرفة يفتح صفحة باسم فندقك. المناشف أو الإصلاح أو التاكسي تصل مباشرة للشخص المناسب، والمدفوع منها يُضاف للفاتورة.",
         points: ["بلا تطبيق للضيف", "مباشرة لعاملة النظافة", "الإضافات على فاتورة الغرفة"],
-        photo: "/photos/royal-terrace.webp",
+        photo: "/photos/sys-guest-qr.webp",
       },
     ],
   },

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 · New "The system" photos from Google Flow · @abdulsalahuddin94-dev
+- **What:** The six cards in "The system" now use images made for the site instead of hotel photography: wristbands docked at the staff entrance, the resort from above with glowing geofences, a scale model turning into a 3D twin, a housekeeper with her phone, Ai Vision checking a bed, a guest scanning the room QR (`public/photos/sys-*.webp`, 1376×768).
+- **Why:** Abdul asked to use Google Flow images.
+- **Decisions:** Generated in Abdul's Google Flow (project "Riwaq website images", Nano Banana 2.1, 16:9, 0 credits). The old photos stay in `public/photos/` but are no longer used by the page.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Products section pins on scroll, browser frames fixed · @abdulsalahuddin94-dev
 - **What:** The "Three screens. One truth." section now pins under the header while you scroll through it, and the tabs switch on their own (Manager dashboard → Housekeeper app → Guest page) with a progress line beside them; clicking a tab scrolls to its part. Fixed the broken screenshot frames: the browser bar (three dots + address) and screenshot styles had been lost in v2, and the two dashboard shots now share one 16:10 crop, so there is no empty white area under the Live Board.
 - **Why:** Abdul: "fix these images, make the scroll pin on this section and the tabs change".
