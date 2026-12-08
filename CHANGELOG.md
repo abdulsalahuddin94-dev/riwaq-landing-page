@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 · Arabic hero: the band now sits in the gap between the «ك» and the «ق» · @abdulsalahuddin94-dev
+- **What:** On tablet and desktop the Arabic hero band moved into the empty space between the two lines of the title: its two ends now sit between the end of the «ك» of «أدِر منتجعك» above and the «ق» of «بلا ورق.» below, and it covers neither letter (measured 0% of the ك, 0.3% of the ق). It is smaller too — about 8vw wide instead of 25vw — because the gap between the two letters is only ~119px at desktop size.
+- **Why:** Abdul asked for the band's ends to be between the end of the ك above and the ق below («عايز السوار يتحرك بحيث يكون أطرافة بين نهاية حرف الـ ك فوق و حرف الـق تحت»).
+- **Decisions:** The offset stays a `calc()` built from the type — the band's centre is put at the gap between the two letters (100% − 5.893 × font-size − half the band width) — so it holds as the viewport changes; checked at 1024, 1280, 1590 and 1920 wide. English and phones are untouched.
+- **PR:** none (pushed to `main`)
+
 ## Arabic hero: band nudged left (factor 4.22 → 4.45) to cross the ك edge and the ق tail (Abdul)
 
 

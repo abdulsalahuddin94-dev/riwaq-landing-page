@@ -585,12 +585,17 @@ html:not([dir="rtl"]) .x-hero-band { inset-inline-start: auto; inset-inline-end:
    100% - 5.98·font-size, and the edge must reach 1.76·font-size past that (0.96·font-size of ك,
    since the drawn strap falls short of the band's own -8° bounding box). 1.1·band-width is the
    band's width once that lean is counted. Re-measure the 5.98 if line 1's wording changes. */
+/* Arabic hero (tablet/desktop): the band sits in the gap between the two lines — its two ends
+   reach the end of the «ك» of «منتجعك» above and the top of the «ق» of «ورق» below, without
+   burying either letter (Abdul, 2026-12-08). The drawn strap is ~1.1 × the CSS width tall, so
+   8vw puts the tips in the ~119px gap between the letters at this size. Re-measure if the
+   wording or the type size changes. */
 @media (min-width: 768px) {
   [dir="rtl"] .x-hero-band {
     inset-inline-start: auto;
-    inset-inline-end: calc(100% - 1.1 * clamp(200px, 25vw, 380px) - 4.45 * clamp(56px, 11vw, 168px));
+    inset-inline-end: calc(100% - 5.893 * clamp(56px, 11vw, 168px) - 0.5 * clamp(100px, 8vw, 132px));
     top: 50%;
-    width: clamp(200px, 25vw, 380px);
+    width: clamp(100px, 8vw, 132px);
     translate: 0 -50%;
   }
 }
