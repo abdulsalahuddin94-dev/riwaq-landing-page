@@ -29,11 +29,20 @@ type Link = "online" | "offline";
  * to `link`: the old arcs wind back, the new ones are drawn on one by one, and for offline a
  * slash is drawn through. `time` drives the idle "broadcast" shimmer while online.
  */
-export function drawScreen(ctx: CanvasRenderingContext2D, link: Link, t: number, time: number) {
-  const { width: w, height: h } = ctx.canvas;
-  ctx.clearRect(0, 0, w, h);
+export function drawScreen(
+  ctx: CanvasRenderingContext2D,
+  link: Link,
+  t: number,
+  time: number,
+  view?: { w: number; h: number; m: DOMMatrix2DInit },
+) {
+  // `view` maps the screen as seen from the front (x right, y down) onto however the UVs lie.
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = "#05070b";
-  ctx.fillRect(0, 0, w, h);
+  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  if (view) ctx.setTransform(view.m);
+  const w = view?.w ?? ctx.canvas.width;
+  const h = view?.h ?? ctx.canvas.height;
 
   const s = Math.min(w, h);
   const cx = w / 2;
@@ -104,6 +113,66 @@ export function drawScreen(ctx: CanvasRenderingContext2D, link: Link, t: number,
     ctx.stroke();
   }
   ctx.shadowBlur = 0;
+}
+
+/**
+ * Works out how the Screen mesh's UVs lie relative to its front view (x right, y up in the
+ * model; the module faces +Z), so the icon is drawn upright and unstretched whatever way the
+ * UVs were unwrapped. Fits u,v as a linear function of x,y over all vertices (least squares).
+ */
+function fitScreenView(
+  geo: { getAttribute: (n: string) => { count: number; getX: (i: number) => number; getY: (i: number) => number } | undefined },
+  cw: number,
+  ch: number,
+): { w: number; h: number; m: DOMMatrix2DInit } | undefined {
+  const pos = geo.getAttribute("position");
+  const uv = geo.getAttribute("uv");
+  if (!pos || !uv || pos.count < 3) return undefined;
+  let xmin = Infinity, xmax = -Infinity, ymin = Infinity, ymax = -Infinity;
+  // Normal equations for [x y 1]·k = u (and = v).
+  let Sxx = 0, Sxy = 0, Sx = 0, Syy = 0, Sy = 0, n = 0;
+  let Sxu = 0, Syu = 0, Su = 0, Sxv = 0, Syv = 0, Sv = 0;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i), u = uv.getX(i), v = uv.getY(i);
+    xmin = Math.min(xmin, x); xmax = Math.max(xmax, x); ymin = Math.min(ymin, y); ymax = Math.max(ymax, y);
+    Sxx += x * x; Sxy += x * y; Sx += x; Syy += y * y; Sy += y; n += 1;
+    Sxu += x * u; Syu += y * u; Su += u; Sxv += x * v; Syv += y * v; Sv += v;
+  }
+  // Solve [[Sxx Sxy Sx][Sxy Syy Sy][Sx Sy n]]·k = b by Cramer's rule.
+  const det3 = (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, k: number) =>
+    a * (e * k - f * h) - b * (d * k - f * g) + c * (d * h - e * g);
+  const D = det3(Sxx, Sxy, Sx, Sxy, Syy, Sy, Sx, Sy, n);
+  const solve = (b0: number, b1: number, b2: number): [number, number, number] | null => {
+    if (Math.abs(D) < 1e-30) return null;
+    return [
+      det3(b0, Sxy, Sx, b1, Syy, Sy, b2, Sy, n) / D,
+      det3(Sxx, b0, Sx, Sxy, b1, Sy, Sx, b2, n) / D,
+      det3(Sxx, Sxy, b0, Sxy, Syy, b1, Sx, Sy, b2) / D,
+    ];
+  };
+  const ku = solve(Sxu, Syu, Su);
+  const kv = solve(Sxv, Syv, Sv);
+  const sx = xmax - xmin;
+  const sy = ymax - ymin;
+  if (!ku || !kv || sx <= 0 || sy <= 0) return undefined;
+  // View space: X in [0, w] left→right, Y in [0, h] top→bottom; x = xmin + X/w·sx, y = ymax − Y/h·sy.
+  const w = 512;
+  const h = (512 * sy) / sx;
+  // Canvas pixel: px = cw·u, py = ch·(1 − v) (CanvasTexture flips Y).
+  const e = cw * (ku[0] * xmin + ku[1] * ymax + ku[2]);
+  const f = ch * (1 - (kv[0] * xmin + kv[1] * ymax + kv[2]));
+  return {
+    w,
+    h,
+    m: {
+      a: (cw * ku[0] * sx) / w,
+      b: (-ch * kv[0] * sx) / w,
+      c: (-cw * ku[1] * sy) / h,
+      d: (ch * kv[1] * sy) / h,
+      e,
+      f,
+    },
+  };
 }
 
 export function Band3D({ className, reduce }: { className?: string; reduce: boolean }) {
@@ -194,6 +263,7 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
 
       // The screen: draw on the "Screen" mesh if the model has one; else tint the old icon.
       let screenCtx: CanvasRenderingContext2D | null = null;
+      let screenView: ReturnType<typeof fitScreenView> = undefined;
       let screenTex: InstanceType<typeof THREE.CanvasTexture> | null = null;
       let iconMat: InstanceType<typeof THREE.MeshStandardMaterial> | null = null;
       model.traverse((o) => {
@@ -202,12 +272,10 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
         const mat = mesh.material as InstanceType<typeof THREE.MeshStandardMaterial>;
         const name = `${mesh.name} ${mat?.name ?? ""}`;
         if (/screen/i.test(name) && !screenCtx) {
-          const sb = new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3());
-          const ratio = sb.y > 0 && sb.x > 0 ? sb.y / sb.x : 1;
           const canvas = document.createElement("canvas");
-          canvas.width = 512;
-          canvas.height = Math.round(512 * THREE.MathUtils.clamp(ratio, 0.5, 2.5));
+          canvas.width = canvas.height = 768;
           screenCtx = canvas.getContext("2d");
+          screenView = fitScreenView(mesh.geometry, canvas.width, canvas.height);
           screenTex = new THREE.CanvasTexture(canvas);
           screenTex.colorSpace = THREE.SRGBColorSpace;
           screenTex.anisotropy = 4;
@@ -346,7 +414,7 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
         if (linkT < 1) linkT = Math.min(1, linkT + dt / 1.6);
         const shown = clamp01(linkT);
         if (screenCtx && screenTex) {
-          drawScreen(screenCtx, link, shown, clock.elapsedTime);
+          drawScreen(screenCtx, link, shown, clock.elapsedTime, screenView);
           screenTex.needsUpdate = true;
         }
         if (iconMat) {

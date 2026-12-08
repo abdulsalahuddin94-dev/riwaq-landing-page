@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 · Wristband model v2 on the site: screen drawn upright · @abdulsalahuddin94-dev
+- **What:** The band's screen drawing now reads the `Screen` mesh's UV layout (a least-squares fit of UV against the front view), so the Wi-Fi mark is upright and unstretched on model v2 (`85c0088`, slim keeper, realistic materials, `Screen` mesh). Before, it came out squashed and mirrored.
+- **Why:** Abdul asked for the band to look professional when it turns to face you and goes offline.
+- **Decisions:** It works whatever way a future Blender export unwraps the screen.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Wristband model v2: slim keeper, realistic materials, Screen · @abdulsalahuddin94-dev
 - **What:** New `public/models/riwaq-band.glb` (497 KB, Draco, 16.4k triangles).
   - The keeper loop is now only slightly wider than the strap: 23.8 mm against the 20 mm strap, with 0.6 mm clearance a side, a 1.3 mm wall, 8.5 mm long and soft bevels.
