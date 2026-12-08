@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 · Hero back to the previous design · @abdulsalahuddin94-dev
+- **What:** The hero is the v2 design again: grid background, pulsing dot on the eyebrow, the big wristband, the actions at the end of the lead row, and the IoT / Geofencing / 3D twin / Employee management / AI chips. The 3D-twin proof card and the outcome chips are removed.
+- **Why:** Abdul didn't like the new hero, especially the image in it.
+- **Decisions:** The new line heights are kept (English 1.02, Arabic 1.5) because Abdul asked for the cramped lines to be fixed. So are the spaces between the title lines, so screen readers don't run the words together. Everything else from the last change stays.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Shorter page, Gulf section, modern header, phone menu, Arabic line spacing · @abdulsalahuddin94-dev
 - **What:**
   - Shorter page: the marquee is gone, "The system" has 4 cards instead of 6 (team and AI merged; guests live in the Screens section), the small eyebrows above most headings are gone, and the products pin is 200svh instead of 300.

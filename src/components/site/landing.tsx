@@ -209,8 +209,12 @@ function Hero({ t }: { t: Copy }) {
   }, [reduce]);
   return (
     <section className="x-hero" id="top" ref={ref}>
+      <div className="x-hero-grid" aria-hidden="true" />
       <div className="x-container x-hero-inner">
-        <p className="x-eyebrow x-rise">{t.hero.eyebrow}</p>
+        <p className="x-eyebrow x-rise">
+          <span className="x-live-dot" />
+          {t.hero.eyebrow}
+        </p>
         <h1 className="x-hero-title">
           <span className="x-hero-line x-hero-line-1">{t.hero.line1}</span>{" "}
           <span className="x-hero-band" aria-hidden="true">
@@ -231,41 +235,25 @@ function Hero({ t }: { t: Copy }) {
           </span>
         </h1>
         <div className="x-hero-foot">
-          <div className="x-hero-copy">
-            <p className="x-lead x-rise x-rise-2">{t.hero.lead}</p>
-            <div className="x-hero-actions x-rise x-rise-3">
-              <Button asChild size="lg" className="btn-pill">
-                <a href="#contact">
-                  {t.hero.cta} <Forward t={t} />
-                </a>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="btn-pill">
-                <a href="#system">
-                  {t.hero.cta2} <ArrowDown />
-                </a>
-              </Button>
-            </div>
-            <ul className="x-chips x-rise x-rise-3">
-              {t.hero.chips.map((c) => (
-                <li key={c}>
-                  <Check aria-hidden="true" />
-                  {c}
-                </li>
-              ))}
-            </ul>
+          <p className="x-lead x-rise x-rise-2">{t.hero.lead}</p>
+          <div className="x-hero-actions x-rise x-rise-3">
+            <Button asChild size="lg" className="btn-pill">
+              <a href="#contact">
+                {t.hero.cta} <Forward t={t} />
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="btn-pill">
+              <a href="#system">
+                {t.hero.cta2} <ArrowDown />
+              </a>
+            </Button>
           </div>
-          <a className="x-hero-proof x-rise x-rise-3" href="#twin">
-            <Card tone="photo" padding="none" className="x-hero-proof-card">
-              <img src="/photos/sys-geofence.webp" alt="" loading="eager" />
-              <span className="x-hero-proof-label">
-                <strong>{t.hero.proof}</strong>
-                <span>
-                  {t.hero.proofLink} <Forward t={t} />
-                </span>
-              </span>
-            </Card>
-          </a>
         </div>
+        <ul className="x-chips x-rise x-rise-3">
+          {t.hero.chips.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -19,7 +19,7 @@ export interface Copy {
   dir: "ltr" | "rtl";
   meta: { title: string; description: string };
   nav: { system: string; twin: string; gulf: string; products: string; brand: string; faq: string; demo: string; switchLabel: string; switchHref: string; switchShort: string };
-  hero: { eyebrow: string; line1: string; line2: string; lead: string; cta: string; cta2: string; chips: string[]; proof: string; proofLink: string };
+  hero: { eyebrow: string; line1: string; line2: string; lead: string; cta: string; cta2: string; chips: string[] };
   manifesto: { eyebrow: string; text: string };
   system: { word: string; stretch: [string, string]; lead: string; pillars: Pillar[] };
   twin: { title1: string; title2: string; lead: string; hud: string[]; showcase: string };
@@ -94,9 +94,7 @@ const en: Copy = {
     lead: "IoT wristbands, room sensors, geofenced zones, a living 3D twin of your property and AI that runs the shift. We install it, model it, brand it and run it with you.",
     cta: "Book a demo",
     cta2: "See the system",
-    chips: ["Know where every housekeeper is", "Rooms checked by AI", "Every request tracked", "Your resort in 3D"],
-    proof: "Your resort, as a live 3D twin",
-    proofLink: "See the twin",
+    chips: ["IoT", "Geofencing", "3D digital twin", "Employee management", "AI"],
   },
   manifesto: {
     eyebrow: "Why Riwaq",
@@ -346,9 +344,7 @@ const ar: Copy = {
     lead: "أساور ذكية، حساسات في الغرف، مناطق بسياج جغرافي، نسخة ثلاثية الأبعاد حيّة من منتجعك، وذكاء اصطناعي يدير الوردية. نحن نركّبها، ونبنيها، ونضع عليها اسمك، ونشغّلها معك.",
     cta: "اطلب عرضاً",
     cta2: "اكتشف المنظومة",
-    chips: ["اعرف مكان كل عاملة نظافة", "غرف يفحصها الذكاء الاصطناعي", "كل طلب مسجّل", "منتجعك ثلاثي الأبعاد"],
-    proof: "منتجعك، توأماً رقمياً حيّاً",
-    proofLink: "شاهد التوأم",
+    chips: ["إنترنت الأشياء", "السياج الجغرافي", "توأم رقمي ثلاثي الأبعاد", "إدارة الموظفين", "ذكاء اصطناعي"],
   },
   manifesto: {
     eyebrow: "لماذا رِواق",
