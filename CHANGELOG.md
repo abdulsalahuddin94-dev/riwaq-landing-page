@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-08 · Wristband model v2: slim keeper, realistic materials, Screen · @abdulsalahuddin94-dev
+- **What:** New `public/models/riwaq-band.glb` (497 KB, Draco, 16.4k triangles).
+  - The keeper loop is now only slightly wider than the strap: 23.8 mm against the 20 mm strap, with 0.6 mm clearance a side, a 1.3 mm wall, 8.5 mm long and soft bevels.
+  - Materials:
+    - `Strap`: navy silicone with a baked tiling micro-texture normal map, roughness 0.55–0.70 and a faint navy sheen.
+    - `Module_Metal`: mid-grey spun aluminium with circular brushing baked into colour, roughness (0.30–0.40) and normal maps, plus a clearcoat.
+    - `Module_Rim`: polished, roughness 0.12.
+    - `Sensor_Back` and `Sensor_Window`: clearcoated.
+  - The baked NFC icon is gone. A `Screen` mesh and material replace it, and the hero draws the Wi-Fi mark on them.
+- **Screen:** 12.4 × 20.0 mm rounded rectangle (width:height 0.62, corner radius 2.8 mm), centred on the module face 0.2 mm above the metal. UVs run 0–1: U left to right, V bottom to top, seen from the front with the strap vertical. The module faces +Z in the GLB.
+- **Why:** Abdul said the keeper was far too wide and asked for materials that look real, plus the click-to-offline screen.
+- **Renders:** `docs/references/band-blender-front.png`, `band-blender-keeper.png`, `band-blender-materials.png`.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Click the wristband: it turns to face you and goes offline · @abdulsalahuddin94-dev
 - **What:** Clicking or tapping the hero wristband spins it round once and lands it facing the viewer. The Wi-Fi mark on its screen is then redrawn with an animation as "offline": the orange arcs wind back, come back red one by one, and a red slash is drawn through. Click again to reconnect (orange, with a soft broadcast shimmer) and the band spins on. The screen is a canvas texture drawn on the GLB's `Screen` mesh (coming in the next Blender pass); with the current model the icon's glow shifts from orange to red instead. The hero title lines no longer catch clicks, so the band can be clicked where the words overlap it.
 - **Why:** Abdul wants the band to react like the card in his reference video.
