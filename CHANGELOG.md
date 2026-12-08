@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-08 · Logo: B2 overlay-matched · @abdulsalahuddin94-dev
+- **What:** A second, tighter trace of `riwaq-mark.svg`, made by laying the SVG over Abdul's B2 image until the strokes coincide.
+  - The orange arch now emerges right against the front arch's shoulder and bends as in B2.
+  - The front arch has B2's narrow pointed apex.
+  - The second ink arch runs up under the front arch.
+  - It keeps the colours sampled in the previous entry.
+- **Also changed:** `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` are re-rendered.
+- **Why:** Abdul: «الشعار مش مطابق 100%».
+- **Note:** The lockup PNGs in the project files were made from the previous trace and need re-exporting.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Logo traced to match B2 exactly · @abdulsalahuddin94-dev
 - **What:** `riwaq-mark.svg` was redrawn from Abdul's B2 crop by measuring each stroke. It is an ink pointed arch with its inner line, plus an orange arch stepping out behind it on the right, in the two oranges sampled from the image. The favicons, apple touch icon and lockups were regenerated from it.
 - **Why:** Abdul said the first redraw wasn't a 100% match.

@@ -41,7 +41,7 @@ Scroll-linked through `useScrollVar` (writes `--p` 0→1 on the element) and `us
 | Reasons list | `Card` per reason with a round ink icon (`.x-reason`), used by "Built for Gulf resorts" |
 
 ## Logo (Abdul, 2026-12-08: direction B2 from Google Flow, redrawn as SVG)
-- Mark: `public/riwaq-mark.svg`, traced to match Abdul's B2 image exactly. A pointed arch in ink `#0C1526` (outer line and inner line) with a lit arch stepping out behind it to the right in two oranges (`#D6681A` inner, `#E3801F` outer). Uniform strokes, flat ends, no fills.
+- Mark: `public/riwaq-mark.svg`, traced 1:1 from Abdul's B2 image by laying the SVG over it. A front pointed arch in ink `#0C1526`; a second ink arch behind it, whose top runs under the front arch; and a lit arch further back that the front arch cuts in two, deeper orange `#D6681A` inside and `#E3801F` outside. Uniform flat-cut strokes (43 on a 512-wide box), no fills. The overlap is the logo: don't tidy it into separate full arches.
 - `public/favicon.svg` is the same mark, with the ink strokes turning light in a dark browser theme. `favicon.ico` and `apple-touch-icon.png` are rendered from it.
 - Lockups (EN, AR, bilingual with "SMART HOSPITALITY OS", app icons) are PNGs in the project files under `riwaq-website/logo/`. Wordmark type: Unbounded 700 (Latin) and Alexandria 800 (Arabic).
 - Don't recolour the arches or redraw the curves; change the SVG only to match a new approved image. On dark backgrounds the ink arches become `#F4F6FA`.
