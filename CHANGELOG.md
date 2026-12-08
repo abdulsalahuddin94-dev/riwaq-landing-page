@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-08
-- Arabic «المنظومة»: the kashida grows longer (up to 10) and eases in, in smaller steps, so it stretches smoothly (Abdul).
+- Arabic «المنظومة»: the kashida is one bar that widens continuously with scroll instead of jumping a letter at a time (Abdul).
 
 ## 2026-12-08 · 3D twin: geofence dashes removed, live dots are now travel arrows · @abdulsalahuddin94-dev
 - **What:** The dashed geofence outlines are gone from the 3D twin section, and the three live position dots are Google Maps–style chevron arrows (`WALKER_ARROW` in `landing.tsx`) that turn to face where they are heading (`offset-rotate: auto`). They are then made smaller (2.79em of the map type, ~20px wide on a 1280 screen) and slower (34s / 44s / 26s around their paths).

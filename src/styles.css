@@ -624,3 +624,7 @@ html:not([dir="rtl"]) .x-hero-band { inset-inline-start: auto; inset-inline-end:
 .site :is(p, li, .x-lead) { text-wrap: pretty; }
 .site :is(h1, h2, h3) { text-wrap: balance; }
 .ds-input::placeholder { color: oklch(0.5 0.03 245); }
+
+/* «المنظومة» kashida: a clipped run of tatweel whose width grows smoothly with scroll (--k 0..1). */
+.x-kashida { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: baseline; width: calc(var(--k, 1) * 2.4em); }
+@media (prefers-reduced-motion: reduce) { .x-kashida { width: 2.4em; } }
