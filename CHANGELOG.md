@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 · Arabic hero: the band is back to full size, moved left; Arabic title a step smaller · @abdulsalahuddin94-dev
+- **What:** The Arabic hero band is the same size as the English one again (25vw, not 8vw) and moved left so it stands where the end of the «ك» meets the «ق»: its edge just crosses the end of the ك and its body runs between the two lines. The Arabic hero title is a step smaller (`--ar-hero-fs`: up to 136px instead of 168px).
+- **Why:** Abdul wanted the band moved, not shrunk, so it has the same feel as the English site, and asked for slightly smaller Arabic type.
+- **Decisions:** Offset is still type-relative (100% − 6.9 × font-size − half the band width); checked at 1024, 1590 and 1920 wide. English and phones untouched.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Arabic hero: the band now sits in the gap between the «ك» and the «ق» · @abdulsalahuddin94-dev
 - **What:** On tablet and desktop the Arabic hero band moved into the empty space between the two lines of the title: its two ends now sit between the end of the «ك» of «أدِر منتجعك» above and the «ق» of «بلا ورق.» below, and it covers neither letter (measured 0% of the ك, 0.3% of the ق). It is smaller too — about 8vw wide instead of 25vw — because the gap between the two letters is only ~119px at desktop size.
 - **Why:** Abdul asked for the band's ends to be between the end of the ك above and the ق below («عايز السوار يتحرك بحيث يكون أطرافة بين نهاية حرف الـ ك فوق و حرف الـق تحت»).
