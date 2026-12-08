@@ -3,6 +3,10 @@
 ## 2026-12-08 · Logo traced to match B2 exactly · @abdulsalahuddin94-dev
 - **What:** `riwaq-mark.svg` was redrawn from Abdul's B2 crop by measuring each stroke. It is an ink pointed arch with its inner line, plus an orange arch stepping out behind it on the right, in the two oranges sampled from the image. The favicons, apple touch icon and lockups were regenerated from it.
 - **Why:** Abdul said the first redraw wasn't a 100% match.
+## 2026-12-08 · Footer wordmark fades out towards the bottom · @abdulsalahuddin94-dev
+- **What:** The big «RIWAQ» / «رواق» in the footer is now painted with a vertical gradient clipped to the letters: full orange at the top, 20% orange at the bottom (`src/styles.css`, `.x-footer-word`).
+- **Why:** Abdul wanted the wordmark to sink into the footer instead of sitting at full strength.
+- **Decisions:** `color-mix(in oklab, var(--orange) 20%, transparent)` for the faint end, so the token stays the single source of colour; `background-clip: text` keeps it one gradient over both languages.
 - **PR:** none (pushed to `main`)
 
 ## 2026-12-08 · New Riwaq logo · @abdulsalahuddin94-dev
