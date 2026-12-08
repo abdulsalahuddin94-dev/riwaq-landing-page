@@ -276,21 +276,11 @@ function SystemPillars({ t }: { t: Copy }) {
     end: 0.6,
     onProgress: (p) => setStretch(p),
   });
-  // Arabic stretches with kashida (tatweel), eased and in small steps (up to 10) so it grows smoothly, the way a calligrapher widens a word; English widens its tracking.
-  // The kashida is one clipped bar whose width follows scroll continuously (no letter-by-letter jumps);
-  // zero-width joiners keep the letters on both sides in their joined forms.
+  // Kashida stays real text (so every letter keeps its true shape), eased so it grows evenly.
   const word =
-    t.lang === "ar" ? (
-      <>
-        {t.system.stretch[0] + "\u200d"}
-        <span className="x-kashida" data-k={stretch.toFixed(3)} ref={(el) => el?.style.setProperty("--k", String(1 - Math.pow(1 - stretch, 2)))}>
-          <span>{"ـ".repeat(24)}</span>
-        </span>
-        {"\u200d" + t.system.stretch[1]}
-      </>
-    ) : (
-      t.system.word
-    );
+    t.lang === "ar"
+      ? t.system.stretch[0] + "ـ".repeat(Math.round((1 - Math.pow(1 - stretch, 2)) * 8)) + t.system.stretch[1]
+      : t.system.word;
   const total =
     t.lang === "ar"
       ? arDigits(t.system.pillars.length).padStart(2, "٠")
