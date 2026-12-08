@@ -475,12 +475,12 @@ html:not([dir="rtl"]) .x-giant-stretch span { letter-spacing: calc(-0.05em + var
    card tokens only (PD-11). */
 @media (max-width: 767px) {
   .x-swap-head { display: none; }
-  .x-swaps { display: flex; gap: var(--space-2); margin-top: var(--space-3); margin-inline: calc(var(--space-2) * -1); padding: var(--space-1) var(--space-2) var(--space-2); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-2); scrollbar-width: none; }
+  .x-swaps { display: flex; align-items: flex-start; gap: var(--space-2); margin-top: var(--space-3); margin-inline: calc(var(--space-2) * -1); padding: var(--space-1) var(--space-2) var(--space-2); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-2); scrollbar-width: none; }
   .x-swaps::-webkit-scrollbar { display: none; }
-  .x-swap { flex: 0 0 78%; scroll-snap-align: start; grid-template-columns: 1fr; align-content: space-between; gap: var(--space-3); min-height: calc(var(--space-3) * 5); padding: var(--card-padding); background: var(--card); border: var(--card-border-width) solid var(--card-border-color); border-radius: var(--radius-card); box-shadow: var(--card-shadow); font-size: var(--fs-body); }
-  .x-swap-to { font-size: var(--fs-h3); align-items: flex-start; }
-  .x-swap-from { align-items: flex-start; }
-  .x-swap-from svg, .x-swap-to svg { margin-top: 0.15em; }
+  .x-swap { flex: 0 0 80%; scroll-snap-align: start; grid-template-columns: 1fr; align-content: start; gap: var(--space-1); padding: var(--card-padding); background: var(--card); border: var(--card-border-width) solid var(--card-border-color); border-radius: var(--radius-card); box-shadow: var(--card-shadow); font-size: var(--fs-caption); }
+  .x-swap-from { align-items: flex-start; padding-bottom: var(--space-1); border-bottom: 1px solid var(--border); }
+  .x-swap-to { font-size: var(--fs-body); align-items: flex-start; }
+  .x-swap svg { width: 16px; height: 16px; margin-top: 0.2em; }
 }
 
 /* ── Products ── */

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 · Paperless swipe tiles: compact · @abdulsalahuddin94-dev
+- **What:** The phone tiles no longer stretch: the old item (small, struck through) sits right above the new one, split by a thin line, and each tile is only as tall as its text (80% wide, next tile peeking).
+- **Why:** Abdul: the tiles had a big unexplained white gap («فيه فراغ ابيض كبير مش مفهوم»).
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · "No more paperwork" swipes on phones · @abdulsalahuddin94-dev
 - **What:** On phones (≤767px) the six before → after rows are a horizontal row of tiles with scroll-snap; the next tile peeks in. The "Before / After" header is hidden there (each tile shows ✕ old / ✓ new). Tiles use only the card tokens. Also fixed a stray `}` from the previous commit that broke `bun run build`.
 - **Why:** Abdul: the list took too much vertical space; he asked for swipe left and right.
