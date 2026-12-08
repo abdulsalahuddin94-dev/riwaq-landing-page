@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-08 · 3D twin: geofence dashes removed, live dots are now travel arrows · @abdulsalahuddin94-dev
+- **What:** The dashed geofence outlines are gone from the 3D twin section, and the three live position dots are Google Maps–style chevron arrows (`WALKER_ARROW` in `landing.tsx`) that turn to face where they are heading (`offset-rotate: auto`). They are then made smaller (2.79em of the map type, ~20px wide on a 1280 screen) and slower (34s / 44s / 26s around their paths).
+- **Why:** Abdul asked to remove the dotted lines in that section and make the circles look like the Google Maps arrows, then asked for the arrows smaller and the movement slower because the speed was not believable.
+- **Decisions:** The orange pulse rings stay (they read as a radar ping, not a marker). With motion reduced the arrows keep static spots through `transform`, so the base rules sit above the animated block.
+- **PR:** none (pushed to `main`)
+
+## 2026-12-08 · Arabic hero: same composition as English — kashida line, indented line 2, band crossing both · @abdulsalahuddin94-dev
+- **What:** Arabic hero line 1 is stretched with kashida inside «منتجعك» only («أدِر مـنـتـجـعك»), line 2 is set a step smaller (`0.9em`) so it ends short of the band's side and reads indented like the English line 2, and the whole Arabic desktop composition is measured in `em` (title `max-width: 7.69em`, band `width: 2.79em`, `inset-inline-end: -0.89em`).
+- **Why:** Abdul wanted the Arabic hero to feel exactly like the English one — line 2 indented the same way, and the band crossing the line above and the line below.
+- **Decisions:** Kashida only where a letter joins forward: «أدِر» keeps none (Abdul: those letters do not take it). 2.79em of the Arabic type lands on the same pixel width as English's `clamp(200px, 25vw, 380px)`, so the band stays the same size in both languages. Measured at 1024, 1280, 1590 and 1920 wide: the band crosses 21% of line 1 and 32% of line 2 at every width. English and phones untouched.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Arabic hero mirrors English exactly; line 2 is «بدون أي أوراق.» · @abdulsalahuddin94-dev
 - **What:** Arabic hero line 2 changed from «بلا ورق.» to «بدون أي أوراق.», and on tablet/desktop the Arabic title and band now use the same rules as English (86% title width, band at the end of the lines, full size), mirrored to the left.
 - **Why:** Abdul wanted the Arabic lines to match the English ones in size, and the band to jump to the other side when switching language.

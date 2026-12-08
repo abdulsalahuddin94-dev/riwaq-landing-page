@@ -1,0 +1,5 @@
+# Roadmap
+
+- [x] Arabic hero: second line indented like the English one, band crossing both lines
+- [x] Twin section: smaller arrows, slower movement
+- [x] Arabic hero: no kashida in «أدِر»; stretch only «منتجعك»

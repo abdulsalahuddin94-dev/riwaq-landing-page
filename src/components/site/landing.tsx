@@ -326,6 +326,10 @@ function SystemPillars({ t }: { t: Copy }) {
   );
 }
 
+/* Google Maps–style travel arrow: drawn centred on the origin, pointing along +X,
+   so `offset-rotate: auto` can turn it to face wherever the walker is heading. */
+const WALKER_ARROW = "M11.5 0 L-9 -8 L-4 0 L-9 8 Z";
+
 /* ───────────────────────── 3D twin: zooming render with live geofences and wristbands ───────────────────────── */
 function Twin({ t }: { t: Copy }) {
   const ref = useScrollVar<HTMLElement>({ start: 1, end: 0, rest: 0.5 });
@@ -344,15 +348,10 @@ function Twin({ t }: { t: Copy }) {
           preserveAspectRatio="xMidYMid slice"
           aria-hidden="true"
         >
-          <g className="x-fences">
-            <ellipse cx="1200" cy="420" rx="300" ry="78" />
-            <rect x="960" y="225" width="480" height="135" rx="40" />
-            <rect x="1010" y="590" width="380" height="140" rx="40" />
-          </g>
           <g className="x-walkers">
-            <circle className="x-walker x-walker-1" r="9" />
-            <circle className="x-walker x-walker-2" r="9" />
-            <circle className="x-walker x-walker-3" r="9" />
+            <path className="x-walker x-walker-1" d={WALKER_ARROW} />
+            <path className="x-walker x-walker-2" d={WALKER_ARROW} />
+            <path className="x-walker x-walker-3" d={WALKER_ARROW} />
           </g>
           <circle className="x-ping" cx="1310" cy="300" r="12" />
           <circle className="x-ping x-ping-2" cx="1100" cy="650" r="12" />
