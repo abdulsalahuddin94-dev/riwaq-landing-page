@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 · Hide the desktop section on phones · @abdulsalahuddin94-dev
+- **What:** The "manager's desktop" section (`#desktop`) is hidden at ≤767px; the square-crop rules made for it are removed.
+- **Why:** Abdul: «اخفي السكشن ده من التلفون لأنه مش بيوضح اي حاجة».
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Mobile layout pass · @abdulsalahuddin94-dev
 - **What:** Phones (≤767px) reviewed section by section at 390 and 360 px, English and Arabic.
   - **Hero:** fills the screen; the 3D band now stands behind the first line, in the empty space at the end of the words. Line 1 is drawn with `mix-blend-mode: difference`, so it stays dark on paper and turns light where it crosses the band: no letter is ever hidden (Arabic included). Line 2 keeps its highlighter and stays clear of the band. Buttons go full width.
