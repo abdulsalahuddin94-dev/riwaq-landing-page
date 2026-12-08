@@ -1,21 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { COPY } from "@/components/site/copy";
 import { Landing } from "@/components/site/landing";
 
-const TITLE = "Riwaq · Hotel operations under your hotel's name";
-const DESCRIPTION =
-  "Riwaq runs housekeeping, guest requests and the front desk board for Gulf hotels and resorts: a live 3D dashboard, a housekeeper phone app, an in-room guest page and AI that assigns and inspects rooms. White label.";
+const t = COPY.en;
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
+      { title: t.meta.title },
+      { name: "description", content: t.meta.description },
+      { property: "og:title", content: t.meta.title },
+      { property: "og:description", content: t.meta.description },
+      { property: "og:locale", content: "en" },
       { property: "og:image", content: "/screens/dashboard-live-board.webp" },
       { name: "twitter:image", content: "/screens/dashboard-live-board.webp" },
     ],
+    links: [{ rel: "alternate", hrefLang: "ar", href: "/ar" }],
   }),
-  component: Landing,
+  component: () => <Landing lang="en" />,
 });

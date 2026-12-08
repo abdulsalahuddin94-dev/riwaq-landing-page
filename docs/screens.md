@@ -29,3 +29,10 @@ How to refresh: see the header of `scripts/capture-screens.cjs` (run both produc
 - Guest page categories: Housekeeping, Something not working, Front desk, Emergency (manager + security only). No in-room dining.
 - Items are Included or Paid; paid items post to the room bill; the housekeeper never sees prices.
 - Status dimensions: housekeeping, occupancy, maintenance, availability are separate.
+
+## Photos and media (not screenshots)
+| File | Source | Used in |
+|---|---|---|
+| `public/media/band-spin.mp4` + `band-spin-poster.jpg` | EmG38/hotel-hearth-ops `src/assets/video/` (wristband studio clip) | Hero |
+| `public/photos/resort-twin.webp` | riwaq-hotel `public/maps/resort-overview.webp` (3D render; re-copy after a Blender change) | 3D twin |
+| `public/photos/*.webp` (najdi-walk, fort-tower, courtyard-dusk, palm-garden, room-heritage, royal-terrace, majlis-night, courtyard-dawn) | riwaq-hotel `src/assets/photos/` | System cards, contact |

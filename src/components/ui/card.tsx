@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
  * - `tone="media"`: photo or dark surface; keeps radius and shadow, hides the light border rim.
  * - `tone="media"` is also the screenshot frame: same radius, no rim, `--media-shadow`, clips its picture.
  * - `tone="dark"`: a card on a navy section: translucent white fill and rim, same radius and padding.
+ * - `tone="photo"`: a full-bleed photograph behind white text (the system cards); ink fill, no rim, clips its picture.
  * - `asChild`: render as the child element (section, article, button, li) instead of a div.
  */
 export type CardVariant = "surface" | "inset";
@@ -26,7 +27,7 @@ export type CardPadding = "md" | "sm" | "lg" | "none";
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: CardVariant;
   padding?: CardPadding;
-  tone?: "default" | "media" | "dark";
+  tone?: "default" | "media" | "dark" | "photo";
   asChild?: boolean;
 }
 
