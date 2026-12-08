@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 8 122 148" role="img" aria-label="Riwaq">
+  <!-- Riwaq mark: a portico of pointed arches receding into depth; the last one is lit (orange). -->
+  <style>.ink{stroke:#0B1220}@media (prefers-color-scheme: dark){.ink{stroke:#F4F6FA}}</style>
+  <g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path class="ink" d="M30 150 V70 C30 35.3 57.3 20.7 69.0 14 C80.7 20.7 108 35.3 108 70 V78"/>
+    <path class="ink" d="M54 150 V80 C54 56.4 64.5 46.6 69.0 42 C73.5 46.6 84 56.4 84 80 V150"/>
+    <path stroke="#E8892B" d="M108 150 V80 C108 52.7 119.2 41.3 124.0 36 C128.8 41.3 140 52.7 140 80 V150"/>
+  </g>
+</svg>

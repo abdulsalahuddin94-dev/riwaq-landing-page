@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 · New Riwaq logo · @abdulsalahuddin94-dev
+- **What:** A new mark: a portico of three pointed arches receding into depth, with the last one lit in orange. Abdul picked direction B2 from a Google Flow round, and it was redrawn by hand as a clean SVG (`public/riwaq-mark.svg`). It is used in the site header, `favicon.svg` (which turns light in a dark browser theme), `favicon.ico` and the new `apple-touch-icon.png`. Lockups and app icons are in the project files.
+- **Why:** Abdul wanted a more professional logo than the crenellated arch.
+- **Decisions:** Strokes only, in ink and orange, so the mark reads at 16px. The rules are in `docs/design-system.md` §Logo.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · New section: the manager's desktop, pinned while scroll walks the sidebar · @abdulsalahuddin94-dev
 - **What:** A new section after Screens, «One desk runs the whole resort» («مكتب واحد يدير المنتجع كله»).
   - It pins under the header, and scrolling steps through the dashboard's six sidebar pages (Live Board, Front Desk, Assignments, Team Progress, Reports, Users) inside a desktop window.

@@ -9,7 +9,7 @@ Same rules as the Riwaq product repos (PD-10 one component per job, PD-11 one se
 | `--sky` | Eyebrows on light sections |
 | `--orange` (`--primary`) | The one action colour (buttons). Navy text on it, never white |
 | `--orange-soft` | Feature icon tiles |
-| `--sand`, `--brass` | Riwaq mark, eyebrows on dark sections |
+| `--sand`, `--brass` | Eyebrows on dark sections |
 | `--ink`, `--paper` | Text and page canvas of the v2 site |
 | `--signal` | Only for live / IoT things: geofences, wristbands, live dots |
 
@@ -39,3 +39,9 @@ Scroll-linked through `useScrollVar` (writes `--p` 0→1 on the element) and `us
 | Toast | `sonner` `Toaster` in `__root.tsx` |
 | Header | Floating glass pill bar (`.x-header-bar`); links in one pill track, the section in view gets the ink pill (`aria-current`). Under 1100px a menu button opens a `Sheet` (`src/components/ui/sheet.tsx`, `.x-menu`) |
 | Reasons list | `Card` per reason with a round ink icon (`.x-reason`), used by "Built for Gulf resorts" |
+
+## Logo (Abdul, 2026-12-08: direction B2 from Google Flow, redrawn as SVG)
+- Mark: `public/riwaq-mark.svg`. A portico of three pointed arches receding to the right; the last arch is lit in orange `#E8892B`, the others are ink `#0B1220`. Uniform round-cap strokes, no fills, so it stays crisp from favicon to billboard.
+- `public/favicon.svg` is the same mark, with the ink strokes turning light in a dark browser theme. `favicon.ico` and `apple-touch-icon.png` are rendered from it.
+- Lockups (EN, AR, bilingual with "SMART HOSPITALITY OS", app icons) are PNGs in the project files under `riwaq-website/logo/`. Wordmark type: Unbounded 700 (Latin) and Alexandria 800 (Arabic).
+- Don't recolour the arches or add a fourth one. On dark backgrounds the ink arches become `#F4F6FA`.
