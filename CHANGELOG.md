@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 · Arabic hero: the band crosses the «ك», like the English one crosses the «t» · @abdulsalahuddin94-dev
+- **What:** On tablet and desktop the Arabic hero band moved back onto the title, to the left, so its drawn edge runs through the «ك» of «أدِر منتجعك» and its body sits over the end of «بلا ورق.» — the mirror of the English hero, where the band's edge hides the «t» of "resort". Measured: it covers 80% of the ك (the English band covers 82% of the t), and it holds at 1024, 1280 and 1590 wide.
+- **Why:** Abdul asked for the band to sit at the ك and the ق on the left, exactly where it sits in English, and then for it to cross the ك the way the English band crosses the t.
+- **Decisions:** The offset is a `calc()` in `src/styles.css` worked out from the type (the line's end is at 100% − 5.98 × font-size, and the edge must reach 1.76 × font-size past it), so it tracks the letter as the viewport changes; the 5.98 needs re-measuring if line 1's wording changes. English and phones are untouched.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Arabic hero: the band no longer hides «منتجعك» · @abdulsalahuddin94-dev
 - **What:** On tablet and desktop, the Arabic hero band moved from the middle of the title into the empty corner under «أدر», beside «بلا ورق.». Every letter of «أدر منتجعك» is visible now.
 - **Why:** Abdul pointed out that the ج in «منتجعك» was hidden behind the band, so the word couldn't be read.

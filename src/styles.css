@@ -579,13 +579,20 @@ html:not([dir="rtl"]) .x-hero-band { inset-inline-start: auto; inset-inline-end:
   html:not([dir="rtl"]) .x-hero-title { max-width: none; }
   html:not([dir="rtl"]) .x-hero-band { inset-inline-end: -4%; width: 40vw; top: 18%; }
 }
-/* Arabic hero (tablet/desktop): the band sits in the empty corner under «أدر», beside «بلا ورق.»,
-   so it never covers a letter (Abdul: the ج in «منتجعك» was hidden behind it) */
+/* Arabic hero (tablet/desktop): the band mirrors the English one. There the band's drawn edge hides
+   82% of the «t» of "resort"; here its drawn edge hides 82% of the «ك» of «منتجعك» (Abdul,
+   2026-12-08). Worked out from the type: «أدِر منتجعك» is ~5.98 × font-size wide, so the ك begins at
+   100% - 5.98·font-size, and the edge must reach 1.76·font-size past that (0.96·font-size of ك,
+   since the drawn strap falls short of the band's own -8° bounding box). 1.1·band-width is the
+   band's width once that lean is counted. Re-measure the 5.98 if line 1's wording changes. */
 @media (min-width: 768px) {
-  [dir="rtl"] .x-hero-band { inset-inline-start: 4%; top: 74%; width: clamp(150px, 15vw, 230px); translate: 0 -50%; }
-}
-@media (min-width: 1200px) {
-  [dir="rtl"] .x-hero-band { inset-inline-start: 18%; top: 76%; width: clamp(230px, 19vw, 300px); }
+  [dir="rtl"] .x-hero-band {
+    inset-inline-start: auto;
+    inset-inline-end: calc(100% - 1.1 * clamp(200px, 25vw, 380px) - 4.22 * clamp(56px, 11vw, 168px));
+    top: 50%;
+    width: clamp(200px, 25vw, 380px);
+    translate: 0 -50%;
+  }
 }
 /* Phones: the band stands above the title instead of over it, and the title grows */
 @media (max-width: 767px) {
