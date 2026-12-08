@@ -116,7 +116,7 @@ function Hero({ t }: { t: Copy }) {
           {t.hero.eyebrow}
         </p>
         <h1 className="x-hero-title">
-          <span className="x-hero-line x-hero-line-1">{t.hero.line1}</span>
+          <span className="x-hero-line x-hero-line-1">{t.hero.line1}</span>{" "}
           <span className="x-hero-band" aria-hidden="true">
             <video
               ref={video}
@@ -129,7 +129,7 @@ function Hero({ t }: { t: Copy }) {
               preload="auto"
               disablePictureInPicture
             />
-          </span>
+          </span>{" "}
           <span className="x-hero-line x-hero-line-2">
             <mark className="x-highlight">{t.hero.line2}</mark>
           </span>
@@ -277,7 +277,7 @@ function Twin({ t }: { t: Copy }) {
       <div className="x-container x-twin-copy">
         <p className="x-eyebrow">{t.twin.eyebrow}</p>
         <h2 className="x-giant x-giant-light">
-          <span>{t.twin.title1}</span>
+          <span>{t.twin.title1}</span>{" "}
           <span className="x-outline">{t.twin.title2}</span>
         </h2>
         <p className="x-lead">{t.twin.lead}</p>
@@ -378,6 +378,7 @@ function Products({ t }: { t: Copy }) {
               <h2 className="x-h1">{t.products.title}</h2>
             </div>
             <p className="x-lead x-products-lead">{t.products.lead}</p>
+            {t.products.screensNote && <p className="x-products-note">{t.products.screensNote}</p>}
           </div>
           <Tabs value={active} onValueChange={pick} dir={t.dir} className="x-tabs">
             <div className="x-tabs-bar">
@@ -435,7 +436,7 @@ function YourName({ t }: { t: Copy }) {
         <div className="x-name-copy">
           <p className="x-eyebrow">{t.brand.eyebrow}</p>
           <h2 className="x-giant">
-            <span>{t.brand.title1}</span>
+            <span>{t.brand.title1}</span>{" "}
             <span className="x-outline-dark">{t.brand.title2}</span>
           </h2>
           <p className="x-lead">{t.brand.lead}</p>

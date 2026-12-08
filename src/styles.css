@@ -85,6 +85,8 @@
   --sky-soft: oklch(0.729 0.06 235.2);
   --orange: oklch(0.73 0.154 64.6);
   --orange-hover: oklch(0.682 0.15 61.8);
+  /* Orange for large text on paper: keeps 3:1 contrast */
+  --orange-deep: oklch(0.6 0.15 55);
   --orange-soft: oklch(0.96 0.03 78.8);
   --sand: oklch(0.91 0.056 84);
   --brass: oklch(0.747 0.089 82.4);
@@ -239,7 +241,7 @@ textarea.ds-input { padding: var(--space-1) var(--space-2); min-height: 96px; }
 .x-outline-dark { color: transparent; -webkit-text-stroke: 2px var(--ink); }
 /* Arabic letters overlap at their joins, so an outline shows the seams: Arabic uses a solid accent instead. */
 :lang(ar) .x-outline { color: var(--signal); -webkit-text-stroke: 0; }
-:lang(ar) .x-outline-dark { color: var(--orange-hover); -webkit-text-stroke: 0; }
+:lang(ar) .x-outline-dark { color: var(--orange-deep); -webkit-text-stroke: 0; }
 .x-head { display: grid; gap: var(--space-2); max-width: 760px; margin-bottom: var(--space-3); }
 .x-head .x-eyebrow { margin: 0; }
 
@@ -321,7 +323,7 @@ textarea.ds-input { padding: var(--space-1) var(--space-2); min-height: 96px; }
 .x-manifesto { padding-block: calc(var(--space-section) * 1.5); }
 .x-manifesto-text { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.75rem, 4.2vw, 3.5rem); line-height: 1.18; letter-spacing: -0.03em; max-width: 44ch; }
 :lang(ar) .x-manifesto-text { font-family: var(--font-display-ar); letter-spacing: 0; line-height: 1.5; font-weight: 800; }
-.x-word { color: oklch(0.17 0.035 245 / 0.14); transition: color 300ms ease; }
+.x-word { color: oklch(0.17 0.035 245 / 0.35); transition: color 300ms ease; }
 .x-word.is-lit { color: var(--ink); }
 
 /* ── System: giant word + stacked cards ── */
@@ -341,8 +343,8 @@ html:not([dir="rtl"]) .x-giant-stretch span { letter-spacing: calc(-0.05em + var
 .x-pillar::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, oklch(0.17 0.035 245 / 0.2) 0%, oklch(0.17 0.035 245 / 0.55) 45%, oklch(0.17 0.035 245 / 0.94) 100%); }
 .x-pillar-body { display: grid; gap: var(--space-2); max-width: 760px; }
 .x-pillar-top { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-caption); }
-.x-pillar-no { font-family: var(--font-display); font-weight: 700; color: var(--orange); font-variant-numeric: tabular-nums; }
-.x-pillar-kicker { text-transform: uppercase; letter-spacing: 0.16em; color: oklch(1 0 0 / 0.8); font-size: var(--fs-eyebrow); font-weight: 600; }
+.x-pillar-no { font-family: var(--font-display); font-weight: 700; color: oklch(1 0 0); font-variant-numeric: tabular-nums; }
+.x-pillar-kicker { text-transform: uppercase; letter-spacing: 0.16em; color: oklch(1 0 0 / 0.92); font-size: var(--fs-eyebrow); font-weight: 600; }
 :lang(ar) .x-pillar-kicker { letter-spacing: 0; font-size: var(--fs-caption); }
 .x-pillar-title { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 5.4vw, 4.75rem); line-height: 0.98; letter-spacing: -0.04em; }
 :lang(ar) .x-pillar-title { line-height: 1.2; font-weight: 900; }
@@ -423,6 +425,7 @@ html:not([dir="rtl"]) .x-giant-stretch span { letter-spacing: calc(-0.05em + var
 .x-products-top { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-3); align-items: end; margin-bottom: var(--space-3); }
 .x-products-top .x-head { margin-bottom: 0; }
 .x-products-lead { margin: 0; }
+.x-products-note { margin: 0; grid-column: 1 / -1; font-size: var(--fs-caption); color: var(--muted-foreground); }
 .x-products.is-pinned .x-h1 { font-size: clamp(1.75rem, 3.4vw, 3rem); }
 .x-tabs-bar { display: flex; align-items: center; gap: var(--space-2); }
 .x-tabs-progress { flex: 1; height: 2px; background: var(--border); position: relative; overflow: hidden; border-radius: var(--radius-pill); }

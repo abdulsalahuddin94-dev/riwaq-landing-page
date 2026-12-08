@@ -25,6 +25,7 @@ export interface Copy {
   twin: { eyebrow: string; title1: string; title2: string; lead: string; hud: string[]; showcase: string; tags: string[] };
   paper: { word: string; lead: string; rows: Swap[]; fromLabel: string; toLabel: string };
   products: {
+    screensNote: string;
     eyebrow: string;
     title: string;
     lead: string;
@@ -84,7 +85,7 @@ const en: Copy = {
     demo: "Book a demo",
     switchLabel: "اقرأ بالعربية",
     switchHref: "/ar",
-    switchShort: "ع",
+    switchShort: "عربي",
   },
   hero: {
     eyebrow: "Not software. A complete system.",
@@ -193,6 +194,7 @@ const en: Copy = {
     eyebrow: "What your team touches",
     title: "Three screens. One truth.",
     lead: "Managers, housekeepers and guests each get the screen made for them, all running on the same live system.",
+    screensNote: "",
     tabs: [
       {
         id: "dashboard",
@@ -430,6 +432,7 @@ const ar: Copy = {
     eyebrow: "ما يلمسه فريقك",
     title: "ثلاث شاشات. حقيقة واحدة.",
     lead: "المدير وعاملة النظافة والضيف، لكلٍّ شاشته، وكلها تعمل على المنظومة الحيّة نفسها.",
+    screensNote: "الشاشات معروضة بالإنجليزية كما تعمل في فندق العرض التجريبي.",
     tabs: [
       { id: "dashboard", label: "لوحة المدير", title: "المنتجع كله، لحظياً", text: "جاهزية الغرف، الأجنحة أو الخريطة ثلاثية الأبعاد، تقويم الاستقبال، التوزيع، الفريق والتقارير." },
       { id: "app", label: "تطبيق النظافة", title: "الوردية في يد واحدة", text: "اقتران السوار، الغرف بالترتيب، فحص بالصور، طلبات الضيوف واستغاثة صامتة." },

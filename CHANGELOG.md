@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 · Quick fixes from the first impeccable critique · @abdulsalahuddin94-dev
+- **What:** Headline parts now have spaces between them, so screen readers read "resort without", not "resortwithout". The manifesto's unlit words were 14% ink and are now 35%. The pillar number and kicker are white on the photo, since orange gave only 2.5:1. The Arabic white-label line uses a new `--orange-deep` token for 3:1 contrast. The language switch says «عربي» instead of a lone «ع». The Arabic products section notes that the screens are shown in English (`products.screensNote`).
+- **Why:** Findings F5, F10, F15 and F20 plus contrast findings from the impeccable critique (Abdul asked for improvement suggestions).
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · impeccable skill installed in the repo · @abdulsalahuddin94-dev
 - **What:** Added the impeccable design skill (v4.13.1, Apache-2.0, from github.com/pbakaus/impeccable `plugin/skills/impeccable`) to `.claude/skills/impeccable`, so every Claude Code session on this repo, cloud or local, has `/impeccable critique|audit|polish…`. First critique run: 17/32 ("acceptable"); report in the project files (`riwaq-website/impeccable-critique-2026-12-08.md`).
 - **Why:** Abdul asked for `npx impeccable install` and suggestions to improve the interface.
