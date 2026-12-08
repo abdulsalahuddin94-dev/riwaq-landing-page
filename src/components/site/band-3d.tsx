@@ -90,7 +90,7 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
       model.position.sub(centre);
       pivot.add(model);
       const radius = size.length() / 2;
-      const dist = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.92;
+      const dist = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.08;
       camera.position.set(0, 0, dist);
       camera.near = dist / 100;
       camera.far = dist * 10;

@@ -318,13 +318,13 @@ textarea.ds-input { padding: var(--space-1) var(--space-2); min-height: 96px; }
 .x-band3d { position: relative; display: block; width: 100%; height: 100%; }
 .x-band3d-clip { position: absolute; inset: 0; transition: opacity 0.6s ease; }
 .x-band3d.is-ready .x-band3d-clip { opacity: 0; }
-.x-band3d-canvas { position: absolute; inset: -12%; width: 124% !important; height: 124% !important; pointer-events: auto; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 0.6s ease; }
+.x-band3d-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; pointer-events: auto; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 0.6s ease; }
 .x-band3d.is-ready .x-band3d-canvas { opacity: 1; }
 .x-band3d.is-dragging .x-band3d-canvas, .x-band3d-canvas.is-dragging { cursor: grabbing; }
 .x-hero-band:has(.x-band3d.is-ready) { mix-blend-mode: normal; }
 @media (prefers-reduced-motion: reduce) { .x-band3d-clip, .x-band3d-canvas { transition: none; } }
 @keyframes x-float { 0%, 100% { margin-top: 0; } 50% { margin-top: calc(var(--space-1) * -2); } }
-.x-hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3); }
+.x-hero-foot { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3); }
 .x-hero-foot .x-lead { max-width: 46ch; color: var(--ink); opacity: 0.78; }
 .x-hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-1); }
 .x-chips { display: flex; flex-wrap: wrap; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }

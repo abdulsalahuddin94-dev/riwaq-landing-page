@@ -10,7 +10,7 @@
 ## 2026-12-08 · Interactive 3D wristband in the hero · @abdulsalahuddin94-dev
 - **What:** The hero wristband can now be a real 3D model (`public/models/riwaq-band.glb`, rebuilt in Blender with the same materials and colours as the band video). It spins on its own, leans toward the mouse, and can be dragged to turn it (with a little inertia). `src/components/site/band-3d.tsx` loads three.js only when the model exists, so the page stays light, and shows the band video until the model is ready.
 - **Why:** Abdul wants the band to spin and react to the mouse.
-- **Decisions:** Rendering pauses when the hero is off screen. Under reduced motion the band does not spin or lean, but can still be dragged. Draco decoders are in `public/draco/`. Without the GLB the hero is exactly the previous video.
+- **Decisions:** The model is framed to the same size as the old video and the hero buttons sit above it, so they stay clickable. Rendering pauses when the hero is off screen. Under reduced motion the band does not spin or lean, but can still be dragged. Draco decoders are in `public/draco/`. Without the GLB the hero is exactly the previous video.
 - **PR:** none (pushed to `main`)
 
 ## 2026-12-08 · Hero back to the previous design · @abdulsalahuddin94-dev
