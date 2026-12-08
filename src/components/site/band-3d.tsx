@@ -235,7 +235,7 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
         m.lookAt(0, 0, 0);
         return m;
       };
-      studio.add(room, panel(5, 3.5, 9, -5, 5, 5), panel(1, 8, 3, 7, 0.5, 2), panel(8, 2, 1.2, 0, 8, -1), panel(6, 2, 0.6, 2, -6, 5));
+      studio.add(room, panel(5, 3.5, 9, -5, 5, 5), panel(1, 8, 3, 7, 0.5, 2), panel(8, 2, 1.2, 0, 8, -1), panel(6, 2, 0.6, 2, -6, 5), panel(3.5, 2, 5, -3.2, 3.6, 8));
       scene.environment = pmrem.fromScene(studio, 0.02).texture;
       const key = new THREE.DirectionalLight(0xffffff, 2.2);
       key.position.set(-3, 4, 3); // top-left of the band, as seen from the front

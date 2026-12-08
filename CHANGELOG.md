@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 · Band: top-left highlight on the spun metal · @abdulsalahuddin94-dev
+- **What:** Added a softbox to the band's reflection studio, near the viewer and up to the left. With model v3 (`5748548`), the spun face now catches a bright top-left highlight, as in the band film, instead of reading flat.
+- **Why:** Abdul asked for a light reflection on the metal like the film, with the light coming from the top left.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Wristband model v3: looks like the band film · @abdulsalahuddin94-dev
 - **What:** New `public/models/riwaq-band.glb` (512 KB, Draco, 16.8k triangles), modelled after `public/media/band-spin.mp4`.
   - The module is a rounded rectangle (19.6 × 35 mm, 7 mm corners) instead of a pill. It has a bright polished chrome bevel (roughness 0.07).
