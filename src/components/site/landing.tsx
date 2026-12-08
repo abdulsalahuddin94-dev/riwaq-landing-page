@@ -29,6 +29,7 @@ import { cn } from "@/lib/utils";
 import { COPY, type Copy, type Lang, type Reason } from "./copy";
 import { TextAreaField, TextField } from "./fields";
 import { useInView, useReducedMotion, useScrollVar } from "./motion";
+import { Band3D } from "./band-3d";
 import { BrowserShot, PhoneShot } from "./screens";
 
 /** Where "Book a demo" requests go. Empty = the form is not connected to an inbox yet. */
@@ -199,14 +200,7 @@ function Header({ t }: { t: Copy }) {
 /* ───────────────────────── Hero: giant type around the spinning wristband ───────────────────────── */
 function Hero({ t }: { t: Copy }) {
   const ref = useScrollVar<HTMLElement>({ start: 0, end: 0, rest: 0 });
-  const video = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
-  useEffect(() => {
-    const v = video.current;
-    if (!v) return;
-    if (reduce) v.pause();
-    else void v.play().catch(() => {});
-  }, [reduce]);
   return (
     <section className="x-hero" id="top" ref={ref}>
       <div className="x-hero-grid" aria-hidden="true" />
@@ -217,18 +211,8 @@ function Hero({ t }: { t: Copy }) {
         </p>
         <h1 className="x-hero-title">
           <span className="x-hero-line x-hero-line-1">{t.hero.line1}</span>{" "}
-          <span className="x-hero-band" aria-hidden="true">
-            <video
-              ref={video}
-              src="/media/band-spin.mp4"
-              poster="/media/band-spin-poster.jpg"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              disablePictureInPicture
-            />
+          <span className="x-hero-band">
+            <Band3D reduce={reduce} />
           </span>{" "}
           <span className="x-hero-line x-hero-line-2">
             <mark className="x-highlight">{t.hero.line2}</mark>
