@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-08 · Wristband: mark on the metal, calm spin, top-left key light, no video · @abdulsalahuddin94-dev
+- **What:**
+  - The hero no longer shows the band video first: the 3D model starts loading at once (in parallel with three.js) and fades in. A still photo shows only if WebGL or the model fails.
+  - The contactless mark is printed straight on the metal again (transparent canvas on the `Screen` mesh, cream like the band film, arcs opening to the right). There is no black screen.
+  - Clicking turns the band the short way round until the mark faces you, with no extra spins.
+  - The idle spin is slower (0.14 rad/s) and the mouse lean is gentler.
+  - New studio lighting: a big softbox and key light top-left of the band (bright streak across the brushed metal), a rim strip on the right, and a dim room, so the metal reads as dark gunmetal like the film.
+- **Why:** Abdul wants it to look exactly like the band in the original film and to move calmly.
+- **Decisions:** The offline state stays red with a drawn slash. The gap under the slash is cut out of the mark, so the metal shows through.
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Wristband model v2 on the site: screen drawn upright · @abdulsalahuddin94-dev
 - **What:** The band's screen drawing now reads the `Screen` mesh's UV layout (a least-squares fit of UV against the front view), so the Wi-Fi mark is upright and unstretched on model v2 (`85c0088`, slim keeper, realistic materials, `Screen` mesh). Before, it came out squashed and mirrored.
 - **Why:** Abdul asked for the band to look professional when it turns to face you and goes offline.

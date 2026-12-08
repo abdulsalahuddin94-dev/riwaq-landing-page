@@ -312,17 +312,15 @@ textarea.ds-input { padding: var(--space-1) var(--space-2); min-height: 96px; }
 .x-hero-band { position: absolute; z-index: 2; inset-inline-start: 50%; top: 50%; width: clamp(180px, 24vw, 340px); aspect-ratio: 2 / 3; translate: -50% -50%; transform: translateY(calc(var(--p, 0) * 30%)) rotate(calc(-8deg + var(--p, 0) * 18deg)) scale(calc(1 + var(--p, 0) * 0.15)); pointer-events: none; }
 [dir="rtl"] .x-hero-band { translate: 50% -50%; }
 .x-hero-band { mix-blend-mode: multiply; }
-.x-hero-band video { width: 100%; height: 100%; object-fit: contain; filter: contrast(1.08) saturate(1.05); mask-image: radial-gradient(ellipse 48% 50% at 50% 50%, #000 62%, transparent 100%); }
 @media (prefers-reduced-motion: no-preference) { .x-hero-band { animation: x-float 6s ease-in-out infinite; } }
-/* Interactive 3D wristband (band-3d.tsx): the clip shows until the model is ready, then fades out */
+/* Interactive 3D wristband (band-3d.tsx): fades in once loaded; a still photo only if WebGL fails */
 .x-band3d { position: relative; display: block; width: 100%; height: 100%; }
-.x-band3d-clip { position: absolute; inset: 0; transition: opacity 0.6s ease; }
-.x-band3d.is-ready .x-band3d-clip { opacity: 0; }
-.x-band3d-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; pointer-events: auto; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 0.6s ease; }
+.x-band3d-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mask-image: radial-gradient(ellipse 48% 50% at 50% 50%, #000 62%, transparent 100%); }
+.x-band3d-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; pointer-events: auto; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 0.8s ease; }
 .x-band3d.is-ready .x-band3d-canvas { opacity: 1; }
 .x-band3d.is-dragging .x-band3d-canvas, .x-band3d-canvas.is-dragging { cursor: grabbing; }
-.x-hero-band:has(.x-band3d.is-ready) { mix-blend-mode: normal; }
-@media (prefers-reduced-motion: reduce) { .x-band3d-clip, .x-band3d-canvas { transition: none; } }
+.x-hero-band:has(.x-band3d-canvas) { mix-blend-mode: normal; }
+@media (prefers-reduced-motion: reduce) { .x-band3d-canvas { transition: none; } }
 @keyframes x-float { 0%, 100% { margin-top: 0; } 50% { margin-top: calc(var(--space-1) * -2); } }
 .x-hero-foot { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3); }
 .x-hero-foot .x-lead { max-width: 46ch; color: var(--ink); opacity: 0.78; }

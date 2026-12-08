@@ -4,17 +4,17 @@ import { cn } from "@/lib/utils";
 
 /**
  * The staff wristband as a live 3D model (public/models/riwaq-band.glb, built in Blender).
- * It spins slowly, leans toward the mouse, and can be dragged round. Until the model has loaded,
- * or if WebGL or the file is missing, the studio clip (band-spin.mp4) shows instead.
+ * It spins slowly, leans toward the mouse, and can be dragged round. It fades in as soon as it
+ * loads (no video first). Only if WebGL or the file is missing does a still photo show instead.
  * Under prefers-reduced-motion it does not spin or lean on its own; dragging still works.
  *
- * Click (or tap) the band: it spins round and settles facing you, and the Wi-Fi mark on its
- * screen is redrawn as "offline" in red. Click again to reconnect and let it spin on.
- * The screen is the mesh named "Screen" in the GLB (a canvas texture is drawn on it); older
- * models without it just shift the icon's glow from orange to red.
+ * Click (or tap) the band: it turns the short way round until the mark faces you, and the
+ * contactless mark printed on the metal is redrawn as "offline" in red. Click again to reconnect.
+ * The mark is drawn on a transparent canvas on the GLB's "Screen" mesh; older models without
+ * it just shift the icon's colour to red.
  */
 const MODEL_URL = "/models/riwaq-band.glb";
-const ORANGE = "#ff9a2e";
+const CREAM = "#f6ead6"; // the mark printed on the metal, as in the band film
 const RED = "#ff3b30";
 const TAU = Math.PI * 2;
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -37,31 +37,32 @@ export function drawScreen(
   view?: { w: number; h: number; m: DOMMatrix2DInit },
 ) {
   // `view` maps the screen as seen from the front (x right, y down) onto however the UVs lie.
+  // Transparent: the mark sits straight on the metal.
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = "#05070b";
-  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   if (view) ctx.setTransform(view.m);
   const w = view?.w ?? ctx.canvas.width;
   const h = view?.h ?? ctx.canvas.height;
 
   const s = Math.min(w, h);
-  const cx = w / 2;
-  const cy = h / 2 + s * 0.2;
-  const radii = [0.17, 0.3, 0.43].map((r) => r * s);
-  const line = s * 0.075;
-  const start = -Math.PI * 0.75;
-  const sweep = Math.PI * 0.5;
+  // Arcs open to the right ( •))) ), like the contactless mark on the band in the film.
+  const cx = w / 2 - s * 0.17;
+  const cy = h / 2;
+  const radii = [0.13, 0.23, 0.33].map((r) => r * s);
+  const line = s * 0.06;
+  const start = -Math.PI * 0.27;
+  const sweep = Math.PI * 0.54;
 
   const from: Link = link === "offline" ? "online" : "offline";
   const out = easeInOut(phase(t, 0, 0.3)); // old mark winds back
-  const colour = t < 0.3 ? (from === "online" ? ORANGE : RED) : link === "online" ? ORANGE : RED;
+  const colour = t < 0.3 ? (from === "online" ? CREAM : RED) : link === "online" ? CREAM : RED;
 
   ctx.lineCap = "round";
   ctx.lineWidth = line;
   ctx.strokeStyle = colour;
   ctx.fillStyle = colour;
   ctx.shadowColor = colour;
-  ctx.shadowBlur = s * 0.08;
+  ctx.shadowBlur = s * 0.035;
 
   // Dot
   ctx.beginPath();
@@ -92,20 +93,22 @@ export function drawScreen(
   // Slash through the mark (drawn on when going offline, wound back when reconnecting).
   const slash = link === "offline" ? easeInOut(phase(t, 0.72, 1)) : from === "offline" ? 1 - out : 0;
   if (slash > 0.001) {
-    const x0 = cx - s * 0.36;
-    const y0 = cy - s * 0.5;
-    const x1 = x0 + s * 0.72 * slash;
-    const y1 = y0 + s * 0.62 * slash;
+    const mx = w / 2;
+    const x0 = mx - s * 0.32;
+    const y0 = cy - s * 0.34;
+    const x1 = x0 + s * 0.64 * slash;
+    const y1 = y0 + s * 0.68 * slash;
     ctx.shadowBlur = 0;
-    ctx.strokeStyle = "#05070b";
-    ctx.lineWidth = line * 2.2; // cut a gap through the arcs
+    ctx.globalCompositeOperation = "destination-out"; // cut a clean gap through the arcs
+    ctx.lineWidth = line * 2.4;
     ctx.beginPath();
     ctx.moveTo(x0, y0);
     ctx.lineTo(x1, y1);
     ctx.stroke();
+    ctx.globalCompositeOperation = "source-over";
     ctx.strokeStyle = RED;
     ctx.shadowColor = RED;
-    ctx.shadowBlur = s * 0.08;
+    ctx.shadowBlur = s * 0.035;
     ctx.lineWidth = line;
     ctx.beginPath();
     ctx.moveTo(x0, y0);
@@ -177,17 +180,10 @@ function fitScreenView(
 
 export function Band3D({ className, reduce }: { className?: string; reduce: boolean }) {
   const host = useRef<HTMLDivElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false); // no WebGL or no model: a still photo instead
   const reduceRef = useRef(reduce);
   reduceRef.current = reduce;
-
-  useEffect(() => {
-    const v = video.current;
-    if (!v) return;
-    if (reduce || ready) v.pause();
-    else void v.play().catch(() => {});
-  }, [reduce, ready]);
 
   useEffect(() => {
     const el = host.current;
@@ -196,23 +192,24 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
     let cleanup = () => {};
 
     void (async () => {
-      // Skip quietly when the model hasn't been added yet: the clip stays.
-      const head = await fetch(MODEL_URL, { method: "HEAD" }).catch(() => null);
-      const type = head?.headers.get("content-type") ?? "";
-      if (!head?.ok || type.includes("text/html") || disposed) return;
-
-      const THREE = await import("three");
-      const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
-      const { DRACOLoader } = await import("three/examples/jsm/loaders/DRACOLoader.js");
-      const { MeshoptDecoder } = await import("three/examples/jsm/libs/meshopt_decoder.module.js");
-      const { RoomEnvironment } = await import("three/examples/jsm/environments/RoomEnvironment.js");
+      // Start the model download at once, in parallel with loading three.js.
+      const file = fetch(MODEL_URL).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("model"))));
+      file.catch(() => {});
+      const [THREE, { GLTFLoader }, { DRACOLoader }, { MeshoptDecoder }, { RoomEnvironment }] = await Promise.all([
+        import("three"),
+        import("three/examples/jsm/loaders/GLTFLoader.js"),
+        import("three/examples/jsm/loaders/DRACOLoader.js"),
+        import("three/examples/jsm/libs/meshopt_decoder.module.js"),
+        import("three/examples/jsm/environments/RoomEnvironment.js"),
+      ]);
       if (disposed) return;
 
       let renderer: InstanceType<typeof THREE.WebGLRenderer>;
       try {
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
       } catch {
-        return; // no WebGL: keep the clip
+        setFailed(true); // no WebGL
+        return;
       }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -224,10 +221,27 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
 
       const scene = new THREE.Scene();
       const pmrem = new THREE.PMREMGenerator(renderer);
-      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-      const key = new THREE.DirectionalLight(0xffffff, 1.6);
-      key.position.set(2, 3, 4);
-      scene.add(key, new THREE.AmbientLight(0xffffff, 0.25));
+      // Studio for reflections: a dim room with a big softbox top-left (the key, which draws the
+      // bright streak across the brushed metal), a thin strip on the right for a rim, and a faint top.
+      const studio = new RoomEnvironment();
+      studio.children.slice().forEach((c) => studio.remove(c));
+      const room = new THREE.Mesh(
+        new THREE.BoxGeometry(20, 20, 20),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(0.06, 0.065, 0.075), side: THREE.BackSide }),
+      );
+      const panel = (w: number, h: number, power: number, x: number, y: number, z: number) => {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color().setScalar(power), side: THREE.DoubleSide }));
+        m.position.set(x, y, z);
+        m.lookAt(0, 0, 0);
+        return m;
+      };
+      studio.add(room, panel(5, 3.5, 9, -5, 5, 5), panel(1, 8, 3, 7, 0.5, 2), panel(8, 2, 1.2, 0, 8, -1), panel(6, 2, 0.6, 2, -6, 5));
+      scene.environment = pmrem.fromScene(studio, 0.02).texture;
+      const key = new THREE.DirectionalLight(0xffffff, 2.2);
+      key.position.set(-3, 4, 3); // top-left of the band, as seen from the front
+      const fill = new THREE.DirectionalLight(0xdfe7ff, 0.35);
+      fill.position.set(3, -1, 2);
+      scene.add(key, fill, new THREE.AmbientLight(0xffffff, 0.12));
 
       const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 100);
       const pivot = new THREE.Group();
@@ -237,10 +251,11 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
       const loader = new GLTFLoader().setDRACOLoader(draco).setMeshoptDecoder(MeshoptDecoder);
       let gltf: Awaited<ReturnType<typeof loader.loadAsync>>;
       try {
-        gltf = await loader.loadAsync(MODEL_URL);
+        gltf = await loader.parseAsync(await file, "/models/");
       } catch {
         renderer.dispose();
         renderer.domElement.remove();
+        if (!disposed) setFailed(true);
         return;
       }
       if (disposed) {
@@ -279,13 +294,18 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
           screenTex = new THREE.CanvasTexture(canvas);
           screenTex.colorSpace = THREE.SRGBColorSpace;
           screenTex.anisotropy = 4;
+          // Printed straight on the metal: only the mark is opaque.
           mesh.material = new THREE.MeshStandardMaterial({
             map: screenTex,
             emissiveMap: screenTex,
             emissive: new THREE.Color(0xffffff),
-            emissiveIntensity: 1.6,
-            roughness: 0.18,
+            emissiveIntensity: 0.9,
+            roughness: 0.35,
             metalness: 0,
+            transparent: true,
+            depthWrite: false,
+            polygonOffset: true,
+            polygonOffsetFactor: -2,
           });
         } else if (/nfc|icon/i.test(name) && mat && "emissive" in mat) {
           iconMat = mat.clone();
@@ -294,7 +314,7 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
       });
       let link: Link = "online";
       let linkT = 1; // progress of the current link change
-      const iconOrange = new THREE.Color(ORANGE);
+      const iconOrange = new THREE.Color(CREAM);
       const iconRed = new THREE.Color(RED);
 
       const resize = () => {
@@ -311,7 +331,7 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
       // Spin + lean toward the mouse + drag with inertia.
       let yaw = -0.5;
       let pitch = 0.12;
-      let spin = 0.35; // rad/s when idle
+      const spin = 0.14; // rad/s when idle: slow and calm
       let velocity = 0;
       let leanX = 0;
       let leanY = 0;
@@ -332,13 +352,14 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
       const toggle = () => {
         const still = reduceRef.current;
         if (!focused) {
-          const extra = still ? 0 : TAU; // one full turn for show, then land facing you
-          const to = Math.ceil(yaw / TAU) * TAU + extra;
-          focus = { from: yaw, to, pitchFrom: pitch, t: 0, dur: still ? 0.01 : 1.5 };
+          // Turn the short way round until the mark faces you; no extra spins.
+          const to = Math.round(yaw / TAU) * TAU;
+          const dur = still ? 0.01 : 0.7 + Math.min(1, Math.abs(to - yaw) / Math.PI) * 0.9;
+          focus = { from: yaw, to, pitchFrom: pitch, t: 0, dur };
           focused = true;
           velocity = 0;
           link = "offline";
-          linkT = still ? 1 : -0.9; // starts once the band has nearly landed
+          linkT = still ? 1 : -(dur * 0.75) / 1.6; // starts as the band settles
         } else {
           focused = false;
           link = "online";
@@ -349,8 +370,8 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
 
       const onMove = (e: PointerEvent) => {
         const r = el.getBoundingClientRect();
-        targetLeanX = ((e.clientY - (r.top + r.height / 2)) / window.innerHeight) * 0.6;
-        targetLeanY = ((e.clientX - (r.left + r.width / 2)) / window.innerWidth) * 0.8;
+        targetLeanX = ((e.clientY - (r.top + r.height / 2)) / window.innerHeight) * 0.3;
+        targetLeanY = ((e.clientX - (r.left + r.width / 2)) / window.innerWidth) * 0.4;
         if (!dragging) return;
         const dx = e.clientX - lastX;
         const dy = e.clientY - lastY;
@@ -397,7 +418,7 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
         const still = reduceRef.current;
         if (focus) {
           focus.t = Math.min(1, focus.t + dt / focus.dur);
-          const k = 1 - Math.pow(1 - focus.t, 4); // fast spin, soft landing
+          const k = easeInOut(focus.t); // calm turn, soft landing
           yaw = focus.from + (focus.to - focus.from) * k;
           pitch = focus.pitchFrom * (1 - k);
           if (focus.t >= 1) focus = null;
@@ -407,8 +428,8 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
           yaw += (spinning ? spin : 0) * dt + velocity * dt;
         }
         const lean = still ? 0 : focused ? 0.25 : 1;
-        leanX += (targetLeanX * lean - leanX) * 0.06;
-        leanY += (targetLeanY * lean - leanY) * 0.06;
+        leanX += (targetLeanX * lean - leanX) * 0.03;
+        leanY += (targetLeanY * lean - leanY) * 0.03;
         pivot.rotation.set(pitch + leanX, yaw + leanY, 0);
 
         if (linkT < 1) linkT = Math.min(1, linkT + dt / 1.6);
@@ -441,7 +462,6 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
         renderer.dispose();
         canvas.remove();
       };
-      void spin;
     })();
 
     return () => {
@@ -452,19 +472,7 @@ export function Band3D({ className, reduce }: { className?: string; reduce: bool
 
   return (
     <span className={cn("x-band3d", ready && "is-ready", className)} ref={host}>
-      <video
-        ref={video}
-        className="x-band3d-clip"
-        src="/media/band-spin.mp4"
-        poster="/media/band-spin-poster.jpg"
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-        disablePictureInPicture
-        aria-hidden="true"
-      />
+      {failed && <img className="x-band3d-still" src="/media/band-spin-poster.jpg" alt="" aria-hidden="true" />}
     </span>
   );
 }
