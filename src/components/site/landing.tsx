@@ -299,7 +299,7 @@ function SystemPillars({ t }: { t: Copy }) {
           {t.system.pillars.map((p) => (
             <li key={p.no} className="x-stack-item">
               <Card tone="photo" padding="lg" className="x-pillar">
-                <img className="x-pillar-photo" src={p.photo} alt="" loading="lazy" />
+                <img className="x-pillar-photo" src={p.photo} data-photo={p.photo.split("/").pop()?.replace(".webp", "")} alt="" loading="lazy" />
                 <div className="x-pillar-body">
                   <div className="x-pillar-top">
                     <span className="x-pillar-no">

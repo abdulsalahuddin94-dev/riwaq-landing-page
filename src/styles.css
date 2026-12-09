@@ -714,3 +714,19 @@ html:not([dir="rtl"]) .x-hero-band { inset-inline-start: auto; inset-inline-end:
 }
 /* Phones: the manager's-desktop section is hidden; a desktop screen can't be read at phone width (Abdul, 2026-12-08) */
 @media (max-width: 767px) { .x-desk { display: none; } }
+
+/* ── Phones: the system cards show their photo whole on top, text underneath (Abdul, 2026-12-09) ──
+   Behind the text, a portrait crop of a landscape photo lost its subject (the inspection ticks on
+   the bed, the QR on the side table). On phones the photo is a 4:3 frame at the top of the card,
+   framed on each picture's subject, fading into the ink where the text starts. */
+@media (max-width: 767px) {
+  .x-pillar { min-height: 0; align-items: start; }
+  .x-pillar::after { display: none; }
+  .x-pillar-photo { position: relative; inset: auto; display: block; z-index: 0; max-width: none; width: calc(100% + var(--space-3) * 2); height: auto; aspect-ratio: 4 / 3; margin: calc(var(--space-3) * -1) calc(var(--space-3) * -1) calc(var(--space-3) * -2); mask-image: linear-gradient(180deg, #000 62%, transparent 100%); }
+  .x-pillar-body { position: relative; z-index: 1; }
+  .x-pillar-photo[data-photo="sys-wristband-dock"] { object-position: 45% 50%; }
+  .x-pillar-photo[data-photo="sys-geofence"] { object-position: 50% 50%; }
+  .x-pillar-photo[data-photo="sys-digital-twin"] { object-position: 68% 55%; }
+  .x-pillar-photo[data-photo="sys-ai-vision"] { object-position: 12% 60%; }
+  .x-pillar-photo[data-photo="sys-guest-qr"] { object-position: 66% 60%; }
+}
