@@ -478,15 +478,11 @@ function FlipCard({ from, to, i, t }: { from: string; to: string; i: number; t: 
   const Icon = FLIP_ICONS[i] ?? Check;
   const [peek, setPeek] = useState(false);
   const [touched, setTouched] = useState(false);
-  const timer = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-  // Tap (phones): show the old habit for 2 seconds, then flip back on its own.
+  // Tap (phones): every tap flips the card over, tap again flips it back.
   const onTap = () => {
     if (window.matchMedia("(hover: hover)").matches) return;
-    window.clearTimeout(timer.current);
-    setPeek(true);
+    setPeek((p) => !p);
     setTouched(true);
-    timer.current = window.setTimeout(() => setPeek(false), 2000);
   };
   return (
     <li

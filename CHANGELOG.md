@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-09 · Phones: every tap flips the card
+- What: tapping a flip card now toggles it — one tap shows the old habit, the next tap shows the Riwaq way. The 2s auto-revert is gone. Why: Abdul wanted the card to flip on every tap.
+
 ## 2026-12-09 · Flip cards flip as soon as they are in view
 - What: first-flip delay cut from ~2s to 0.3s (+0.15s per column). Why: Abdul scrolled past before they flipped.
 
