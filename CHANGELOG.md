@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-09 · Desktop section: the cyan highlight ring is gone · @abdulsalahuddin94-dev
+- **What:** The cyan pill outline that sat on the sidebar item of the page being shown inside the Desktop section's mockup is removed (`x-desk-ring` in styles.css, its element in `Desk`). The window frame, the captures and the numbered list are untouched.
+- **Why:** Abdul: «شيل الفريم ده».
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-09 · Guest QR card back in "The system" · @abdulsalahuddin94-dev
 - **What:** "The system" has a fifth card again: Guest experience, «Guests ask. Rooms answer.», with the Flow photo of a guest scanning the room QR (`/photos/sys-guest-qr.webp`). Leads now say five layers. The stacked-card offset got a fifth step.
 - **Why:** Abdul asked why the photo was removed (it went with the 6 → 4 cards cut on 2026-12-08) and chose to bring it back as a fifth card.

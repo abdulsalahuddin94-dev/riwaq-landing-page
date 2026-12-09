@@ -23,7 +23,7 @@ How to refresh: see the header of `scripts/capture-screens.cjs` (run both produc
 | `guest-room-page.webp` | hotel-hearth-ops `/guest/r105` | Products, Guest requests |
 | `guest-items.webp` | hotel-hearth-ops `/guest/r105` → Housekeeping | Guest requests |
 
-The **Desktop** section (`Desk` in landing.tsx) shows the six sidebar pages in a pinned window, in sidebar order. Its live ring sits on the sidebar item of each capture, so the positions in `.x-desk-ring` (styles.css) assume the 1440×900 captures above. If the dashboard sidebar gains, loses or reorders a page, update `t.desk.pages`, `DESK_SHOT` and the ring positions together.
+The **Desktop** section (`Desk` in landing.tsx) shows the six sidebar pages in a pinned window, in sidebar order. If the dashboard sidebar gains, loses or reorders a page, update `t.desk.pages` and `DESK_SHOT` together.
 
 ## Claims to keep in step with the products
 - Housekeeper app languages (today: English + Hindi).

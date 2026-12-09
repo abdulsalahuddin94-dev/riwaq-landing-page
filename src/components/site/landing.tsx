@@ -632,7 +632,6 @@ function Desk({ t }: { t: Copy }) {
                     height={1250}
                   />
                 ))}
-                <span className="x-desk-ring" data-i={active} aria-hidden="true" />
               </div>
             </Card>
             <p className="x-desk-caption" aria-live="polite">

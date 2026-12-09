@@ -359,11 +359,7 @@ textarea.ds-input { padding: var(--space-1) var(--space-2); min-height: 96px; }
 .x-desk-screen { position: relative; aspect-ratio: 2000 / 1250; overflow: hidden; direction: ltr; background: oklch(0.97 0.004 250); }
 .x-desk-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: 0; transform: scale(1.015); transition: opacity 500ms ease, transform 700ms cubic-bezier(.2,.8,.2,1); }
 .x-desk-shot.is-on { opacity: 1; transform: none; }
-/* a live ring on the sidebar item of the page being shown (positions match the 2000×1250 captures) */
-.x-desk-ring { position: absolute; left: 0.85%; width: 17.15%; height: 5.9%; top: 15.05%; border-radius: 1.2vw; border: 2px solid var(--signal); transition: top 500ms cubic-bezier(.2,.8,.2,1); pointer-events: none; }
-.x-desk-ring[data-i="1"] { top: 21.75%; } .x-desk-ring[data-i="2"] { top: 28.4%; } .x-desk-ring[data-i="3"] { top: 35.1%; } .x-desk-ring[data-i="4"] { top: 41.75%; } .x-desk-ring[data-i="5"] { top: 48.4%; }
-@media (prefers-reduced-motion: no-preference) { .x-desk-ring { animation: x-pulse 1.8s ease-out infinite; } }
-@media (prefers-reduced-motion: reduce) { .x-desk-shot, .x-desk-ring, .x-desk-text, .x-desk-item { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .x-desk-shot, .x-desk-text, .x-desk-item { transition: none; } }
 .x-desk-caption { display: none; }
 @media (max-height: 820px) { .x-desk.is-pinned .x-desk-lead { display: none; } .x-desk-list { margin-top: var(--space-2); } }
 @media (max-width: 899px) {
