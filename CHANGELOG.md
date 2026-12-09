@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-09 · Guest QR card back in "The system" · @abdulsalahuddin94-dev
+- **What:** "The system" has a fifth card again: Guest experience, «Guests ask. Rooms answer.», with the Flow photo of a guest scanning the room QR (`/photos/sys-guest-qr.webp`). Leads now say five layers. The stacked-card offset got a fifth step.
+- **Why:** Abdul asked why the photo was removed (it went with the 6 → 4 cards cut on 2026-12-08) and chose to bring it back as a fifth card.
+- **Check:** every claim matches the guest page (QR page in the hotel's brand, housekeeping / repair / front-desk asks incl. taxi, paid items on the folio).
+- **PR:** none (pushed to `main`)
+
 ## 2026-12-08 · Paperless swipe tiles: compact · @abdulsalahuddin94-dev
 - **What:** The phone tiles no longer stretch: the old item (small, struck through) sits right above the new one, split by a thin line, and each tile is only as tall as its text (80% wide, next tile peeking).
 - **Why:** Abdul: the tiles had a big unexplained white gap («فيه فراغ ابيض كبير مش مفهوم»).

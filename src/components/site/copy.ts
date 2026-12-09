@@ -113,7 +113,7 @@ const en: Copy = {
   system: {
     word: "The system",
     stretch: ["The sys", "tem"],
-    lead: "Four layers, one system, installed and run by us.",
+    lead: "Five layers, one system, installed and run by us.",
     pillars: [
       {
         no: "01",
@@ -146,6 +146,14 @@ const en: Copy = {
         text: "Staff sign in on shared phones with their photo and a PIN. Ai Autopilot shares out the rooms, Ai Vision checks the cleaning from four photos and releases the room, and Ask Ai briefs the manager every morning.",
         points: ["Photo + PIN on shared phones", "Ai Autopilot assignments", "Ai Vision photo inspection", "Ask Ai morning briefing"],
         photo: "/photos/sys-ai-vision.webp",
+      },
+      {
+        no: "05",
+        kicker: "Guest experience",
+        title: "Guests ask. Rooms answer.",
+        text: "A QR in every room opens a page in your brand. Towels, a repair or a taxi go straight to the right person, and paid items land on the bill.",
+        points: ["No app for guests", "Straight to the housekeeper", "Extras on the folio"],
+        photo: "/photos/sys-guest-qr.webp",
       },
     ],
   },
@@ -378,7 +386,7 @@ const ar: Copy = {
   system: {
     word: "المنظومة",
     stretch: ["المن", "ظومة"],
-    lead: "أربع طبقات، منظومة واحدة، نركّبها ونشغّلها معك.",
+    lead: "خمس طبقات، منظومة واحدة، نركّبها ونشغّلها معك.",
     pillars: [
       {
         no: "٠١",
@@ -411,6 +419,14 @@ const ar: Copy = {
         text: "يدخل الموظف على هاتف مشترك بصورته ورمز سري. ‏Ai Autopilot يوزّع الغرف، و‏Ai Vision يفحص التنظيف من أربع صور ويسلّم الغرفة، و‏Ask Ai يقدّم للمدير ملخّص كل صباح.",
         points: ["صورة ورمز سري على هواتف مشتركة", "توزيع الغرف بـ Ai Autopilot", "فحص بالصور بـ Ai Vision", "‏Ask Ai وملخّص الصباح"],
         photo: "/photos/sys-ai-vision.webp",
+      },
+      {
+        no: "٠٥",
+        kicker: "تجربة الضيف",
+        title: "الضيف يطلب. الغرفة تستجيب.",
+        text: "رمز QR في كل غرفة يفتح صفحة باسم فندقك. المناشف أو الإصلاح أو التاكسي تصل مباشرة للشخص المناسب، والمدفوع منها يُضاف للفاتورة.",
+        points: ["بلا تطبيق للضيف", "مباشرة لعاملة النظافة", "الإضافات على فاتورة الغرفة"],
+        photo: "/photos/sys-guest-qr.webp",
       },
     ],
   },
