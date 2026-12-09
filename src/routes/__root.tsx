@@ -1,3 +1,4 @@
+import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -134,6 +135,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <SmoothScroll />
       <Outlet />
       <Toaster position="bottom-center" />
     </QueryClientProvider>

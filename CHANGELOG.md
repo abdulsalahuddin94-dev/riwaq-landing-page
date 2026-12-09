@@ -1,4 +1,5 @@
 # Changelog
+- **2026-12-09 · Smooth page scrolling** — mouse-wheel scrolling now glides (Lenis), off under reduced motion; dialogs and carousels keep native scroll (Abdul).
 - **2026-12-09 · Phones: image viewer fills the whole screen** — zoom now uses the full screen instead of a small box (Abdul).
 
 ## 2026-12-09 · Manager's desktop: swipeable on phones · @abdulsalahuddin94-dev

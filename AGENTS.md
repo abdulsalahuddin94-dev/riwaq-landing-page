@@ -31,3 +31,4 @@ use the editor.
 
 - Product screenshot magnification uses the shared ImageView dialog and lazily loaded react-zoom-pan-pinch surface; keep zoom gestures inside that surface to preserve SSR and page scrolling.
 - The manager's desktop uses a mobile-only shared Carousel with independent selection and the desktop's page/shot data; page scrolling must not override a customer's mobile selection.
+- Page scrolling is eased by Lenis in `src/components/site/smooth-scroll.tsx`; it drives native scroll so scroll-linked motion keeps working, and is off under reduced motion.
