@@ -3,6 +3,9 @@
 ## 2026-12-09 · System cards on phones: photo on top, framed on its subject · @abdulsalahuddin94-dev
 - **What:** On phones (≤767px) each system card shows its photo as a 4:3 frame at the top, fading into the ink where the text starts, instead of a portrait crop behind the text. Each photo has its own focal point (`data-photo` + `object-position`), so the subject stays in frame: the hand taking a band from the dock, the fenced resort, the twin, the bed with the Ai Vision ticks next to the phone taking the photo, and the phone scanning the room QR.
 - **Why:** Abdul: on mobile the photos didn't say anything. Card 4 showed only a hand with a phone (no inspection) and card 5 hid the QR.
+## 2026-12-09 · Desktop section: the cyan highlight ring is gone · @abdulsalahuddin94-dev
+- **What:** The cyan pill outline that sat on the sidebar item of the page being shown inside the Desktop section's mockup is removed (`x-desk-ring` in styles.css, its element in `Desk`). The window frame, the captures and the numbered list are untouched.
+- **Why:** Abdul: «شيل الفريم ده».
 - **PR:** none (pushed to `main`)
 
 ## 2026-12-09 · Guest QR card back in "The system" · @abdulsalahuddin94-dev
