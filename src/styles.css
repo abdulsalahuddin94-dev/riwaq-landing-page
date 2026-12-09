@@ -463,11 +463,11 @@ html:not([dir="rtl"]) .x-giant-stretch span { letter-spacing: calc(-0.05em + var
 .x-flip-icon svg { width: 24px; height: 24px; }
 .x-flip-back strong { font-weight: inherit; }
 @media (prefers-reduced-motion: no-preference) {
-  /* The first flip waits ~1.8s after the card arrives so the old habit can be read first. */
+  /* The first flip starts as soon as the card is in view (short stagger per column). */
   .x-flip-inner { transition: transform 900ms cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; }
-  .x-flip.is-in .x-flip-inner { transform: rotateY(180deg); transition-delay: 1800ms; }
-  .x-flip.is-in:nth-child(3n+2) .x-flip-inner { transition-delay: 2100ms; }
-  .x-flip.is-in:nth-child(3n) .x-flip-inner { transition-delay: 2400ms; }
+  .x-flip.is-in .x-flip-inner { transform: rotateY(180deg); transition-delay: 300ms; }
+  .x-flip.is-in:nth-child(3n+2) .x-flip-inner { transition-delay: 450ms; }
+  .x-flip.is-in:nth-child(3n) .x-flip-inner { transition-delay: 600ms; }
   /* Hover (desktop) or tap (phones, 2s): turn back to show the old habit, with no delay. */
   .x-flip.is-in.is-touched .x-flip-inner { transition-delay: 0ms; }
   .x-flip.is-in.is-peek .x-flip-inner { transform: none; transition-delay: 0ms; }

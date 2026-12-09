@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-09 · Flip cards flip as soon as they are in view
+- What: first-flip delay cut from ~2s to 0.3s (+0.15s per column). Why: Abdul scrolled past before they flipped.
+
 ## 2026-12-09 · Flip cards: readable first, hover/tap to look back, phone carousel
 - What: each card waits about 2s before its first flip; hovering (desktop) turns it back to the old habit; on phones the cards are a swipeable carousel and a tap shows the old habit for 2s, then it flips back by itself.
 - Why: Abdul could not read the cards before they flipped.
