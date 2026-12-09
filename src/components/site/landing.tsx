@@ -457,10 +457,44 @@ function PaperStage({ t }: { t: Copy }) {
 }
 
 function FlipCard({ from, to, i, t }: { from: string; to: string; i: number; t: Copy }) {
-  const ref = useInView<HTMLLIElement>(0.55);
+  // In-view state lives in React (not classList) so re-renders from hover/tap keep `is-in`.
+  const ref = useRef<HTMLLIElement | null>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) return setSeen(true);
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          setSeen(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.55 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const Icon = FLIP_ICONS[i] ?? Check;
+  const [peek, setPeek] = useState(false);
+  const [touched, setTouched] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  // Tap (phones): show the old habit for 2 seconds, then flip back on its own.
+  const onTap = () => {
+    if (window.matchMedia("(hover: hover)").matches) return;
+    window.clearTimeout(timer.current);
+    setPeek(true);
+    setTouched(true);
+    timer.current = window.setTimeout(() => setPeek(false), 2000);
+  };
   return (
-    <li className="x-flip" ref={ref}>
+    <li
+      className={cn("x-flip", seen && "is-in", peek && "is-peek", touched && "is-touched")}
+      ref={ref}
+      onClick={onTap}
+      onMouseEnter={() => setTouched(true)}
+    >
       <div className="x-flip-inner">
         <Card className="x-flip-face x-flip-front" aria-hidden="true">
           <span className="x-flip-label">{t.paper.fromLabel}</span>

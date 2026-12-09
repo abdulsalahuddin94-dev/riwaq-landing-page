@@ -463,10 +463,15 @@ html:not([dir="rtl"]) .x-giant-stretch span { letter-spacing: calc(-0.05em + var
 .x-flip-icon svg { width: 24px; height: 24px; }
 .x-flip-back strong { font-weight: inherit; }
 @media (prefers-reduced-motion: no-preference) {
+  /* The first flip waits ~1.8s after the card arrives so the old habit can be read first. */
   .x-flip-inner { transition: transform 900ms cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; }
-  .x-flip:nth-child(3n+2) .x-flip-inner { transition-delay: 120ms; }
-  .x-flip:nth-child(3n) .x-flip-inner { transition-delay: 240ms; }
-  .x-flip.is-in .x-flip-inner { transform: rotateY(180deg); }
+  .x-flip.is-in .x-flip-inner { transform: rotateY(180deg); transition-delay: 1800ms; }
+  .x-flip.is-in:nth-child(3n+2) .x-flip-inner { transition-delay: 2100ms; }
+  .x-flip.is-in:nth-child(3n) .x-flip-inner { transition-delay: 2400ms; }
+  /* Hover (desktop) or tap (phones, 2s): turn back to show the old habit, with no delay. */
+  .x-flip.is-in.is-touched .x-flip-inner { transition-delay: 0ms; }
+  .x-flip.is-in.is-peek .x-flip-inner { transform: none; transition-delay: 0ms; }
+  @media (hover: hover) { .x-flip.is-in:hover .x-flip-inner { transform: none; transition-delay: 0ms; } }
 }
 /* Reduced motion: no flip, just the Riwaq side. */
 @media (prefers-reduced-motion: reduce) {
@@ -474,7 +479,12 @@ html:not([dir="rtl"]) .x-giant-stretch span { letter-spacing: calc(-0.05em + var
   .x-flip-back { transform: none; }
 }
 @media (max-width: 1023px) { .x-flips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .x-flips { grid-template-columns: 1fr; } .x-flip { min-height: 200px; } }
+/* Phones: a swipeable carousel; the next card peeks in so the swipe is obvious. Tap a card to see the old habit. */
+@media (max-width: 767px) {
+  .x-flips { display: flex; gap: var(--space-2); margin-inline: calc(var(--space-2) * -1); padding: var(--space-1) var(--space-2) var(--space-2); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-2); scrollbar-width: none; }
+  .x-flips::-webkit-scrollbar { display: none; }
+  .x-flip { flex: 0 0 80%; scroll-snap-align: start; min-height: 220px; cursor: pointer; }
+}
 
 /* ── Products ── */
 .x-products { background: oklch(1 0 0); }

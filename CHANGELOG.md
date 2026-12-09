@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09 · Flip cards: readable first, hover/tap to look back, phone carousel
+- What: each card waits about 2s before its first flip; hovering (desktop) turns it back to the old habit; on phones the cards are a swipeable carousel and a tap shows the old habit for 2s, then it flips back by itself.
+- Why: Abdul could not read the cards before they flipped.
+
 ## 2026-12-09 · "No more paperwork": flip cards
 - What: replaced the strike-through stage with six cards. The front shows the old habit faded with a ✕; as each card enters view it flips to the Riwaq replacement with its icon. Reduced motion shows only the Riwaq side.
 - Why: Abdul asked to try idea 2.
