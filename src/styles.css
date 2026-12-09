@@ -766,3 +766,13 @@ html:not([dir="rtl"]) .x-hero-band { inset-inline-start: auto; inset-inline-end:
   .x-pillar-photo[data-photo="sys-ai-vision"] { object-position: 12% 60%; }
   .x-pillar-photo[data-photo="sys-guest-qr"] { object-position: 66% 60%; }
 }
+/* Phones: the viewer fills the whole screen so zoom isn't boxed in. */
+@media (max-width: 767px) {
+  .image-view-dialog { inset: 0; top: 0; left: 0; transform: none; width: 100vw; height: 100dvh; max-width: none; display: flex; align-items: center; justify-content: center; }
+  .image-view-surface.image-view-surface { width: 100vw !important; height: 100dvh !important; max-width: none; }
+  .image-view-content { width: 100vw !important; height: 100dvh !important; display: flex !important; align-items: center; justify-content: center; }
+  .image-view-photo { max-width: 100vw; max-height: 100dvh; }
+  .image-view-close.image-view-close { position: fixed; top: var(--space-2); bottom: auto; inset-inline-end: var(--space-2); z-index: 2; }
+  .image-view-tools { position: fixed; top: auto; bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); z-index: 2; }
+}
+@media (max-width: 767px) { .image-view-overlay { background: var(--ink); } }

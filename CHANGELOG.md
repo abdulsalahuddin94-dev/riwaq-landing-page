@@ -1,4 +1,5 @@
 # Changelog
+- **2026-12-09 · Phones: image viewer fills the whole screen** — zoom now uses the full screen instead of a small box (Abdul).
 
 ## 2026-12-09 · Manager's desktop: swipeable on phones · @abdulsalahuddin94-dev
 - What: the previously hidden section now shows all six dashboard pages in a mobile swipe carousel, with page selection, previous/next controls, matching descriptions and tap-to-zoom screenshots. Desktop presentation is unchanged.
