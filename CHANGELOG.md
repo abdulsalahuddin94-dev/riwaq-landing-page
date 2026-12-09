@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09 · Manager's desktop: swipeable on phones · @abdulsalahuddin94-dev
+- What: the previously hidden section now shows all six dashboard pages in a mobile swipe carousel, with page selection, previous/next controls, matching descriptions and tap-to-zoom screenshots. Desktop presentation is unchanged.
+- Why: Abdul wanted an acceptable phone presentation without squeezing the desktop layout into a narrow screen.
+
 ## 2026-12-09 · Product screenshots: open, zoom and inspect · @abdulsalahuddin94-dev
 - What: screenshots in the three-screen section open in an accessible image viewer, with pinch/wheel zoom, panning, zoom/fit controls, and close by ×, backdrop or Escape in both languages.
 - Why: Abdul wanted customers to inspect the screenshots, especially on mobile, without leaving the site.

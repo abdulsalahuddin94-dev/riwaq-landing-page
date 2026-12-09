@@ -729,8 +729,27 @@ html:not([dir="rtl"]) .x-hero-band { inset-inline-start: auto; inset-inline-end:
   .x-products.is-pinned .x-duo { height: var(--mh); }
   .x-products.is-pinned .x-duo .shot { height: 100%; aspect-ratio: auto; }
 }
-/* Phones: the manager's-desktop section is hidden; a desktop screen can't be read at phone width (Abdul, 2026-12-08) */
-@media (max-width: 767px) { .x-desk { display: none; } }
+/* Phones: deliberate swipe navigation replaces the tall pinned desktop presentation. */
+.x-desk-mobile { display: none; }
+@media (max-width: 767px) {
+  .x-desk, .x-desk.is-pinned { display: block; height: auto; padding-block: var(--space-section); }
+  .x-desk .x-desk-stage, .x-desk.is-pinned .x-desk-stage { display: none; }
+  .x-desk-mobile { display: block; min-width: 0; }
+  .x-desk-mobile .x-h1 { font-size: 2rem; line-height: 1.2; margin-bottom: var(--space-2); }
+  .x-desk-mobile-nav { display: flex; gap: var(--space-half); overflow-x: auto; margin-bottom: var(--space-2); padding-bottom: var(--space-1); scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  .x-desk-mobile-nav button { flex-shrink: 0; min-height: 44px; font-size: var(--fs-caption); }
+  .x-desk-mobile-track.x-desk-mobile-track { margin: 0; touch-action: pan-y pinch-zoom; }
+  .x-desk-mobile-slide.x-desk-mobile-slide { padding: 0; }
+  .x-desk-mobile .shot { aspect-ratio: 2000 / 1250; height: auto; object-fit: contain; }
+  .x-desk-mobile .browser-bar span { font-size: var(--fs-eyebrow); }
+  .x-desk-mobile-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; margin-top: var(--space-2); }
+  .x-desk-mobile-count { color: var(--muted-foreground); font-size: var(--fs-caption); font-variant-numeric: tabular-nums; text-align: start; }
+  .x-desk-mobile-arrows { display: flex; gap: var(--space-1); }
+  .x-desk-mobile-arrows button { width: 44px; height: 44px; }
+  .x-desk-mobile-description { margin-top: var(--space-2); min-height: 10rem; }
+  .x-desk-mobile-description h3 { font-size: var(--fs-h3); font-weight: 700; margin: 0 0 var(--space-1); }
+  .x-desk-mobile-description p { font-size: var(--fs-body); line-height: 1.6; margin: 0; color: var(--muted-foreground); }
+}
 
 /* ── Phones: the system cards show their photo whole on top, text underneath (Abdul, 2026-12-09) ──
    Behind the text, a portrait crop of a landscape photo lost its subject (the inspection ticks on

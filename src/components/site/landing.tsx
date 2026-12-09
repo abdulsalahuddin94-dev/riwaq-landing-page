@@ -37,6 +37,7 @@ import { TextAreaField, TextField } from "./fields";
 import { useInView, useReducedMotion, useScrollVar } from "./motion";
 import { Band3D } from "./band-3d";
 import { BrowserShot, PhoneShot } from "./screens";
+import { DeskMobile } from "./desk-mobile";
 
 /** Where "Book a demo" requests go. Empty = the form is not connected to an inbox yet. */
 const CONTACT_EMAIL = "";
@@ -628,6 +629,7 @@ function Desk({ t }: { t: Copy }) {
   const current = pages[active]!;
   return (
     <section ref={ref} className={cn("x-section x-desk", !reduce && "is-pinned")} id="desktop">
+      <DeskMobile t={t} shots={DESK_SHOT} />
       <div className="x-desk-stage">
         <div className="x-container x-desk-inner">
           <div className="x-desk-copy">
