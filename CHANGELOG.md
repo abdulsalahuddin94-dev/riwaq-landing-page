@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09 · "No more paperwork": flip cards
+- What: replaced the strike-through stage with six cards. The front shows the old habit faded with a ✕; as each card enters view it flips to the Riwaq replacement with its icon. Reduced motion shows only the Riwaq side.
+- Why: Abdul asked to try idea 2.
+
 ## 2026-12-09 · "No more paperwork": one habit at a time, struck out on scroll
 - What: the before/after table is now a pinned stage. Each old habit shows in giant type, an orange line strikes through it as you scroll, then the Riwaq replacement takes its place (6 steps, counter 01/06). Both languages; reduced motion gets a plain list.
 - Why: Abdul picked idea 1 of 4 for a stronger section.

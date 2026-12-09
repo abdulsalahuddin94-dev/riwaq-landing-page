@@ -4,7 +4,14 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
+  BadgeCheck,
   Check,
+  History,
+  ListChecks,
+  QrCode,
+  Radio,
+  ScanEye,
+  X,
   Landmark,
   Languages,
   Map as MapIcon,
@@ -434,56 +441,40 @@ function Paperless({ t }: { t: Copy }) {
   );
 }
 
-/** Pinned stage: one habit at a time is struck out in orange, then its Riwaq replacement takes its place. */
+const FLIP_ICONS = [ScanEye, Radio, ListChecks, BadgeCheck, QrCode, History];
+
+/** Six cards: the old habit on the front (faded, ✕); each flips to its Riwaq replacement as it enters view. */
 function PaperStage({ t }: { t: Copy }) {
-  const rows = t.paper.rows;
-  const n = rows.length;
-  const reduce = useReducedMotion();
-  const [active, setActive] = useState(0);
-  const ref = useScrollVar<HTMLDivElement>({
-    start: 0,
-    end: 1,
-    onProgress: (p) => setActive(Math.min(n - 1, Math.floor(p * n))),
-  });
-  if (reduce) {
-    return (
-      <div className="x-container">
-        <ul className="x-strikes-static">
-          {rows.map((r) => (
-            <li key={r.from}>
-              <s>{r.from}</s>
-              <strong>{r.to}</strong>
-            </li>
-          ))}
-        </ul>
-      </div>
-    );
-  }
   return (
-    <div className="x-strikes" ref={ref} data-n={n}>
-      <div className="x-strikes-stage">
-        <div className="x-container x-strikes-inner">
-          <p className="x-strikes-count" aria-hidden="true">
-            {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
-          </p>
-          <ul className="x-strikes-list">
-            {rows.map((r, i) => (
-              <li key={r.from} className={`x-strike x-strike-${i}`} data-on={i === active || undefined}>
-                <span className="x-strike-label" aria-hidden="true">{t.paper.fromLabel}</span>
-                <span className="x-strike-from">
-                  <s>{r.from}</s>
-                  <span className="sr-only">{t.lang === "ar" ? " (انتهى)" : " (gone)"}</span>
-                </span>
-                <span className="x-strike-to">
-                  <span className="x-strike-label" aria-hidden="true">{t.paper.toLabel}</span>
-                  <strong>{r.to}</strong>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+    <div className="x-container">
+      <ul className="x-flips">
+        {t.paper.rows.map((r, i) => (
+          <FlipCard key={r.from} from={r.from} to={r.to} i={i} t={t} />
+        ))}
+      </ul>
     </div>
+  );
+}
+
+function FlipCard({ from, to, i, t }: { from: string; to: string; i: number; t: Copy }) {
+  const ref = useInView<HTMLLIElement>(0.55);
+  const Icon = FLIP_ICONS[i] ?? Check;
+  return (
+    <li className="x-flip" ref={ref}>
+      <div className="x-flip-inner">
+        <Card className="x-flip-face x-flip-front" aria-hidden="true">
+          <span className="x-flip-label">{t.paper.fromLabel}</span>
+          <X className="x-flip-x" />
+          <s>{from}</s>
+        </Card>
+        <Card className="x-flip-face x-flip-back">
+          <span className="x-flip-label">{t.paper.toLabel}</span>
+          <span className="x-flip-icon" aria-hidden="true"><Icon /></span>
+          <strong>{to}</strong>
+          <span className="sr-only">{(t.lang === "ar" ? "بدلاً من: " : "Instead of: ") + from}</span>
+        </Card>
+      </div>
+    </li>
   );
 }
 

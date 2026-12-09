@@ -445,36 +445,36 @@ html:not([dir="rtl"]) .x-giant-stretch span { letter-spacing: calc(-0.05em + var
 /* ── No more paperwork ── */
 .x-paper .x-giant { display: block; font-size: clamp(2.75rem, 9vw, 8.5rem); }
 .x-paper-lead { margin-top: var(--space-2); }
-/* Strike-through stage (Abdul, 2026-12-09): the track is one screen per habit; the stage pins under
-   the header and shows one habit at a time. --p (0→1, motion.ts) gives each row a local --q 0→1:
-   0–0.4 the orange strike draws, 0.45–0.6 the old words fade, 0.55–0.75 the Riwaq words rise in. */
-.x-strikes { --n: 6; position: relative; height: calc(var(--n) * 80vh + 100vh); margin-top: var(--space-3); }
-.x-strikes-stage { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); display: grid; align-items: center; overflow: hidden; }
-.x-strikes-inner { display: grid; gap: var(--space-2); width: 100%; }
-.x-strikes-count { margin: 0; font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: 0.16em; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
-.x-strikes-list { list-style: none; margin: 0; padding: 0; display: grid; }
-.x-strike { grid-area: 1 / 1; display: grid; align-content: center; gap: var(--space-1); min-height: 2.6em; font-family: var(--font-display); font-size: clamp(2.25rem, 7vw, 6.5rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; visibility: hidden;
-  --q: clamp(0, calc(var(--p, 0) * var(--n) - var(--i)), 1); }
-:lang(ar) .x-strike { font-family: var(--font-display-ar); line-height: 1.45; letter-spacing: 0; font-size: clamp(2rem, 6vw, 5.5rem); }
-.x-strike[data-on] { visibility: visible; }
-.x-strike:nth-child(1) { --i: 0; } .x-strike:nth-child(2) { --i: 1; } .x-strike:nth-child(3) { --i: 2; }
-.x-strike:nth-child(4) { --i: 3; } .x-strike:nth-child(5) { --i: 4; } .x-strike:nth-child(6) { --i: 5; }
-.x-strike-label { display: block; font-family: var(--font-sans); font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted-foreground); line-height: 1.4; }
-:lang(ar) .x-strike-label { letter-spacing: 0; font-size: var(--fs-caption); }
-.x-strike-from, .x-strike-to { grid-area: 2 / 1; text-wrap: balance; }
-.x-strike > .x-strike-label { grid-area: 1 / 1; opacity: calc(1 - clamp(0, (var(--q) - 0.42) / 0.13, 1)); }
-.x-strike-from { color: var(--ink); opacity: calc(1 - clamp(0, (var(--q) - 0.42) / 0.13, 1)); }
-.x-strike-from s { position: relative; text-decoration: none; }
-.x-strike-from s::after { content: ""; position: absolute; inset-inline: -0.04em; top: 52%; height: 0.11em; border-radius: 999px; background: var(--orange); transform: scaleX(clamp(0, var(--q) / 0.4, 1)); transform-origin: left center; }
-[dir="rtl"] .x-strike-from s::after { transform-origin: right center; top: 58%; }
-.x-strike-to { grid-row: 1 / span 2; align-self: end; opacity: clamp(0, (var(--q) - 0.6) / 0.15, 1); transform: translateY(calc((1 - clamp(0, (var(--q) - 0.6) / 0.15, 1)) * 0.3em)); }
-.x-strike-to strong { display: block; font-weight: inherit; }
-.x-strike-to .x-strike-label { color: var(--orange); }
-/* Reduced motion: no pinning, a plain list of struck habits and their replacements. */
-.x-strikes-static { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-3); }
-.x-strikes-static li { display: grid; gap: var(--space-half); font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 3rem); line-height: 1.1; }
-:lang(ar) .x-strikes-static li { font-family: var(--font-display-ar); line-height: 1.45; }
-.x-strikes-static s { color: var(--muted-foreground); text-decoration-color: var(--orange); text-decoration-thickness: 0.08em; }
+/* Flip cards (Abdul, 2026-12-09): front = the old habit, faded with a ✕; it flips to the Riwaq
+   replacement once in view (useInView adds .is-in). Cards stagger by column. */
+.x-flips { list-style: none; margin: var(--space-section) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.x-flip { perspective: 1200px; min-height: 240px; }
+.x-flip-inner { position: relative; height: 100%; display: grid; }
+.x-flip-face { grid-area: 1 / 1; display: flex; flex-direction: column; gap: var(--space-2); justify-content: space-between; align-items: flex-start; text-align: start; backface-visibility: hidden; font-family: var(--font-display); font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 700; line-height: 1.15; }
+:lang(ar) .x-flip-face { font-family: var(--font-display-ar); line-height: 1.45; }
+.x-flip-label { font-family: var(--font-sans); font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted-foreground); }
+:lang(ar) .x-flip-label { letter-spacing: 0; font-size: var(--fs-caption); }
+.x-flip-front { color: var(--muted-foreground); opacity: 0.7; }
+.x-flip-front s { text-decoration-color: var(--red); text-decoration-thickness: 0.08em; }
+.x-flip-x { width: 32px; height: 32px; color: var(--red); }
+.x-flip-back { color: var(--ink); transform: rotateY(180deg); }
+.x-flip-back .x-flip-label { color: var(--orange); }
+.x-flip-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px; background: var(--orange); color: var(--ink); }
+.x-flip-icon svg { width: 24px; height: 24px; }
+.x-flip-back strong { font-weight: inherit; }
+@media (prefers-reduced-motion: no-preference) {
+  .x-flip-inner { transition: transform 900ms cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; }
+  .x-flip:nth-child(3n+2) .x-flip-inner { transition-delay: 120ms; }
+  .x-flip:nth-child(3n) .x-flip-inner { transition-delay: 240ms; }
+  .x-flip.is-in .x-flip-inner { transform: rotateY(180deg); }
+}
+/* Reduced motion: no flip, just the Riwaq side. */
+@media (prefers-reduced-motion: reduce) {
+  .x-flip-front { display: none; }
+  .x-flip-back { transform: none; }
+}
+@media (max-width: 1023px) { .x-flips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .x-flips { grid-template-columns: 1fr; } .x-flip { min-height: 200px; } }
 
 /* ── Products ── */
 .x-products { background: oklch(1 0 0); }
