@@ -25,6 +25,8 @@ How to refresh: see the header of `scripts/capture-screens.cjs` (run both produc
 
 The **Desktop** section (`Desk` in landing.tsx) shows the six sidebar pages in a pinned window, in sidebar order. If the dashboard sidebar gains, loses or reorders a page, update `t.desk.pages` and `DESK_SHOT` together.
 
+In **Three screens. One truth.**, each visible dashboard, housekeeper and guest screenshot opens its original full capture in an image viewer. Supports wheel/pinch zoom, drag to pan, zoom/fit controls, and dismissal by close button, backdrop or Escape. Viewer controls follow the page language; opening a new image resets its zoom.
+
 ## Claims to keep in step with the products
 - Housekeeper app languages (today: English + Hindi).
 - Sign-in: job → photo → 4-digit PIN; shared Android phones.

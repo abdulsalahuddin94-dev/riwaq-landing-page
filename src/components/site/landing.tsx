@@ -564,19 +564,19 @@ function Products({ t }: { t: Copy }) {
                 <div className="x-tabs-media">
                   {tab.id === "dashboard" ? (
                     <div className="x-duo">
-                      <BrowserShot src="/screens/dashboard-live-board.webp" alt={t.alt.dashboard} />
-                      <BrowserShot src="/screens/dashboard-3d-map-wing.webp" alt={t.alt.map} />
+                      <BrowserShot src="/screens/dashboard-live-board.webp" alt={t.alt.dashboard} lang={t.lang} />
+                      <BrowserShot src="/screens/dashboard-3d-map-wing.webp" alt={t.alt.map} lang={t.lang} />
                     </div>
                   ) : tab.id === "app" ? (
                     <div className="x-phones">
-                      <PhoneShot src="/screens/app-wristband-pairing.webp" alt={t.alt.appBand} />
-                      <PhoneShot src="/screens/app-rooms.webp" alt={t.alt.appRooms} />
-                      <PhoneShot src="/screens/app-room-ai-inspection.webp" alt={t.alt.appRoom} />
+                      <PhoneShot src="/screens/app-wristband-pairing.webp" alt={t.alt.appBand} lang={t.lang} />
+                      <PhoneShot src="/screens/app-rooms.webp" alt={t.alt.appRooms} lang={t.lang} />
+                      <PhoneShot src="/screens/app-room-ai-inspection.webp" alt={t.alt.appRoom} lang={t.lang} />
                     </div>
                   ) : (
                     <div className="x-phones x-phones-2">
-                      <PhoneShot src="/screens/guest-room-page.webp" alt={t.alt.guest} />
-                      <PhoneShot src="/screens/guest-items.webp" alt={t.alt.guestItems} />
+                      <PhoneShot src="/screens/guest-room-page.webp" alt={t.alt.guest} lang={t.lang} />
+                      <PhoneShot src="/screens/guest-items.webp" alt={t.alt.guestItems} lang={t.lang} />
                     </div>
                   )}
                 </div>

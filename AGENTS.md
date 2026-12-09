@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Product screenshot magnification uses the shared ImageView dialog and lazily loaded react-zoom-pan-pinch surface; keep zoom gestures inside that surface to preserve SSR and page scrolling.

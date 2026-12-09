@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09 · Product screenshots: open, zoom and inspect · @abdulsalahuddin94-dev
+- What: screenshots in the three-screen section open in an accessible image viewer, with pinch/wheel zoom, panning, zoom/fit controls, and close by ×, backdrop or Escape in both languages.
+- Why: Abdul wanted customers to inspect the screenshots, especially on mobile, without leaving the site.
+
 ## 2026-12-09 · Phones: every tap flips the card
 - What: tapping a flip card now toggles it — one tap shows the old habit, the next tap shows the Riwaq way. The 2s auto-revert is gone. Why: Abdul wanted the card to flip on every tap.
 

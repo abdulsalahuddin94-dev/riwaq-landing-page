@@ -520,6 +520,21 @@ html:not([dir="rtl"]) .x-giant-stretch span { letter-spacing: calc(-0.05em + var
 .browser-bar span { margin-inline: auto; font-size: var(--fs-eyebrow); color: var(--muted-foreground); direction: ltr; }
 .shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
 .phone-shot { display: block; width: 100%; height: auto; filter: drop-shadow(0 20px 32px rgb(1 41 71 / .22)); }
+/* Product image viewer: no decorative frame; the original capture is the surface. */
+:root { --image-view-backdrop: color-mix(in oklch, var(--ink) 92%, transparent); }
+.image-view-trigger.image-view-trigger { display: block; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: zoom-in; overflow: hidden; }
+.image-view-thumb { display: block; width: 100%; height: 100%; object-fit: inherit; object-position: inherit; }
+.image-view-trigger.phone-shot { aspect-ratio: 755 / 1600; }
+.image-view-trigger.phone-shot .image-view-thumb { object-fit: contain; }
+.image-view-overlay { position: fixed; inset: 0; z-index: 100; background: var(--image-view-backdrop); }
+.image-view-dialog { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 101; width: max-content; max-width: calc(100vw - var(--space-3)); outline: none; }
+.image-view-close.image-view-close { position: absolute; inset-inline-end: 0; bottom: calc(100% + var(--space-2)); width: 44px; height: 44px; }
+.image-view-tools { position: absolute; top: calc(100% + var(--space-2)); left: 50%; transform: translateX(-50%); display: flex; gap: var(--space-1); }
+.image-view-tools button { width: 44px; height: 44px; }
+.image-view-surface.image-view-surface { max-width: 100%; cursor: grab; touch-action: none; }
+.image-view-surface:active { cursor: grabbing; }
+.image-view-photo { display: block; width: auto; height: auto; max-width: min(calc(100vw - var(--space-3)), 1600px); max-height: calc(100dvh - 160px); object-fit: contain; user-select: none; }
+.image-view-loading { color: var(--secondary-foreground); margin: var(--space-3); }
 /* Dashboard: two frames of the same height, the Live Board wider */
 .x-duo { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-2); height: var(--mh); }
 .x-duo > .ds-card { display: flex; flex-direction: column; min-height: 0; }
