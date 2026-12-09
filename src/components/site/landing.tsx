@@ -11,7 +11,6 @@ import {
   Menu,
   SunMedium,
   Users,
-  X,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -429,37 +428,62 @@ function Paperless({ t }: { t: Copy }) {
           <mark className="x-highlight">{t.paper.word}</mark>
         </h2>
         <p className="x-lead x-paper-lead">{t.paper.lead}</p>
-        <div className="x-swap-head" aria-hidden="true">
-          <span>{t.paper.fromLabel}</span>
-          <span>{t.paper.toLabel}</span>
-        </div>
-        <ul className="x-swaps">
-          {t.paper.rows.map((r) => (
-            <SwapRow key={r.from} from={r.from} to={r.to} t={t} />
-          ))}
-        </ul>
       </div>
+      <PaperStage t={t} />
     </section>
   );
 }
 
-function SwapRow({ from, to, t }: { from: string; to: string; t: Copy }) {
-  const ref = useInView<HTMLLIElement>(0.6);
+/** Pinned stage: one habit at a time is struck out in orange, then its Riwaq replacement takes its place. */
+function PaperStage({ t }: { t: Copy }) {
+  const rows = t.paper.rows;
+  const n = rows.length;
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const ref = useScrollVar<HTMLDivElement>({
+    start: 0,
+    end: 1,
+    onProgress: (p) => setActive(Math.min(n - 1, Math.floor(p * n))),
+  });
+  if (reduce) {
+    return (
+      <div className="x-container">
+        <ul className="x-strikes-static">
+          {rows.map((r) => (
+            <li key={r.from}>
+              <s>{r.from}</s>
+              <strong>{r.to}</strong>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
   return (
-    <li className="x-swap" ref={ref}>
-      <span className="x-swap-from">
-        <X aria-hidden="true" />
-        <s>{from}</s>
-        <span className="sr-only">{t.lang === "ar" ? " (انتهى)" : " (gone)"}</span>
-      </span>
-      <span className="x-swap-arrow" aria-hidden="true">
-        <Forward t={t} />
-      </span>
-      <span className="x-swap-to">
-        <Check aria-hidden="true" />
-        {to}
-      </span>
-    </li>
+    <div className="x-strikes" ref={ref} data-n={n}>
+      <div className="x-strikes-stage">
+        <div className="x-container x-strikes-inner">
+          <p className="x-strikes-count" aria-hidden="true">
+            {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+          </p>
+          <ul className="x-strikes-list">
+            {rows.map((r, i) => (
+              <li key={r.from} className={`x-strike x-strike-${i}`} data-on={i === active || undefined}>
+                <span className="x-strike-label" aria-hidden="true">{t.paper.fromLabel}</span>
+                <span className="x-strike-from">
+                  <s>{r.from}</s>
+                  <span className="sr-only">{t.lang === "ar" ? " (انتهى)" : " (gone)"}</span>
+                </span>
+                <span className="x-strike-to">
+                  <span className="x-strike-label" aria-hidden="true">{t.paper.toLabel}</span>
+                  <strong>{r.to}</strong>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
   );
 }
 

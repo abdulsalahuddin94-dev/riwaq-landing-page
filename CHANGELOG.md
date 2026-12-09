@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09 · "No more paperwork": one habit at a time, struck out on scroll
+- What: the before/after table is now a pinned stage. Each old habit shows in giant type, an orange line strikes through it as you scroll, then the Riwaq replacement takes its place (6 steps, counter 01/06). Both languages; reduced motion gets a plain list.
+- Why: Abdul picked idea 1 of 4 for a stronger section.
+
 ## 2026-12-09 · System cards on phones: photo on top, framed on its subject · @abdulsalahuddin94-dev
 - **What:** On phones (≤767px) each system card shows its photo as a 4:3 frame at the top, fading into the ink where the text starts, instead of a portrait crop behind the text. Each photo has its own focal point (`data-photo` + `object-position`), so the subject stays in frame: the hand taking a band from the dock, the fenced resort, the twin, the bed with the Ai Vision ticks next to the phone taking the photo, and the phone scanning the room QR.
 - **Why:** Abdul: on mobile the photos didn't say anything. Card 4 showed only a hand with a phone (no inspection) and card 5 hid the QR.
